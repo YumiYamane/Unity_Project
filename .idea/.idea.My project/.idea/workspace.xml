@@ -5,17 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b80190d2-ba0f-4520-a3c4-e7ff7dd8939d" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/Assets/Mryotaisu/Models/Material.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Mryotaisu/Models/Material.mat" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Mryotaisu/Models/Materials/Body.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Mryotaisu/Models/Materials/Body.mat" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Mryotaisu/Models/Materials/Face.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Mryotaisu/Models/Materials/Face.mat" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Mryotaisu/Models/Materials/Hair.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Mryotaisu/Models/Materials/Hair.mat" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Mryotaisu/Models/Materials/Level.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Mryotaisu/Models/Materials/Level.mat" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Mryotaisu/Models/Materials/New Material 1.mat" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Mryotaisu/Models/Materials/New Material 1.mat.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Mryotaisu/Models/Materials/New Material.mat" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Mryotaisu/Models/Materials/New Material.mat.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.My project/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.My project/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Level1 Falling Stars.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Level1 Falling Stars.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Settings/DefaultVolumeProfile.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Settings/DefaultVolumeProfile.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,6 +17,7 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/FollowPlayer.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/StarSpawner.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Library/PackageCache/com.unity.render-pipelines.universal@ec146228694a/Shaders/Lit.shader" root0="SKIP_HIGHLIGHTING" />
   </component>
@@ -131,7 +123,7 @@
       <workItem from="1762077141533" duration="880000" />
       <workItem from="1762095945170" duration="3332000" />
       <workItem from="1763445205212" duration="26000" />
-      <workItem from="1763584639972" duration="315000" />
+      <workItem from="1763584639972" duration="3574000" />
     </task>
     <servers />
   </component>
