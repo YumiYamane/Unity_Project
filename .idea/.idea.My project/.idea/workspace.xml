@@ -6,6 +6,9 @@
   <component name="ChangeListManager">
     <list default="true" id="b80190d2-ba0f-4520-a3c4-e7ff7dd8939d" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.My project/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.My project/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/BOXOPHOBIC/Skybox Cubemap Extended/Demo/Demo Night/LightingData.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/BOXOPHOBIC/Skybox Cubemap Extended/Demo/Demo Night/LightingData.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Mryotaisu/Models/Material.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Mryotaisu/Models/Material.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Mryotaisu/Scripts/MuryotaisuController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Mryotaisu/Scripts/MuryotaisuController.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Level1 Falling Stars.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Level1 Falling Stars.unity" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -21,6 +24,7 @@
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/StarSpawner.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Library/PackageCache/com.unity.render-pipelines.universal@ec146228694a/Shaders/Lit.shader" root0="SKIP_HIGHLIGHTING" />
   </component>
+  <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProjectColorInfo">{
   &quot;customColor&quot;: &quot;&quot;,
   &quot;associatedIndex&quot;: 5
@@ -124,12 +128,16 @@
       <workItem from="1762095945170" duration="3332000" />
       <workItem from="1763445205212" duration="26000" />
       <workItem from="1763584639972" duration="3574000" />
+      <workItem from="1763620073131" duration="23000" />
+      <workItem from="1763748981675" duration="916000" />
+      <workItem from="1763750632987" duration="2775000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
+  <component name="UnityCheckinConfiguration" checkUnsavedScenes="true" />
   <component name="UnityProjectConfiguration" hasMinimizedUI="true" />
   <component name="UnityProjectDiscoverer">
     <option name="hasUnityReference" value="true" />

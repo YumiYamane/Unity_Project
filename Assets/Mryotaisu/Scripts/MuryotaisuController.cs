@@ -88,76 +88,31 @@ namespace Muryotaisu
                     animator.SetBool("idleFlag", true);
                 }
 
-                if (Input.GetKey("up") || Input.GetKey("w"))
-                {
-                    float angleDiff = Mathf.DeltaAngle(transform.localEulerAngles.y, 180);
-                    if (angleDiff == 0)
-                    {
-                        controller.Move (this.gameObject.transform.forward * speed * Time.deltaTime);
-                    } else if (angleDiff < -1f)
-                    {
-                        transform.Rotate(0, rotas * -1, 0);
-                    } else if (angleDiff > 1f)
-                    {
-                        transform.Rotate(0, rotas * 1, 0);
-                    } else {
-                        transform.rotation = Quaternion.Euler(0.0f, 180, 0.0f);
-                    }
-                }
+                float h = Input.GetAxisRaw("Horizontal");
+                float v = Input.GetAxisRaw("Vertical");
 
-                if (Input.GetKey("right") || Input.GetKey("d"))
-                {
-                    float angleDiff = Mathf.DeltaAngle(transform.localEulerAngles.y, -90);
-                    if (angleDiff == 0)
-                    {
-                        controller.Move (this.gameObject.transform.forward * speed * Time.deltaTime);
-                    } else if (angleDiff < -1f) 
-                    {
-                        transform.Rotate( 0,rotas * -1, 0);
-                    } else if (angleDiff > 1f) 
-                    {
-                        transform.Rotate( 0,rotas * 1, 0);
-                    } else 
-                    {
-                        transform.rotation = Quaternion.Euler(0.0f, -90, 0.0f);
-                    }
-                }
+                // direction based on camera orientation
+                Vector3 camForward = Camera.main.transform.forward;
+                Vector3 camRight = Camera.main.transform.right;
 
-                if (Input.GetKey("down") || Input.GetKey("s")) 
-                {
-                    float angleDiff = Mathf.DeltaAngle(transform.localEulerAngles.y, 0);
-                    if (angleDiff == 0) 
-                    {
-                        controller.Move (this.gameObject.transform.forward * speed * Time.deltaTime);
-                    } else if (angleDiff < -1f) 
-                    {
-                        transform.Rotate( 0,rotas * -1, 0);
-                    } else if (angleDiff > 1f) 
-                    {
-                        transform.Rotate( 0,rotas * 1, 0);
-                    } else 
-                    {
-                        transform.rotation = Quaternion.identity;
-                    }
-                }
+                // remove vertical tilt
+                camForward.y = 0;
+                camRight.y = 0;
 
-                if (Input.GetKey("left") || Input.GetKey("a")) 
+                camForward.Normalize();
+                camRight.Normalize();
+
+                // final movement direction
+                Vector3 moveDir = (camForward * v + camRight * h).normalized;
+
+                if (moveDir.magnitude > 0.1f)
                 {
-                    float angleDiff = Mathf.DeltaAngle(transform.localEulerAngles.y, 90);
-                    //Debug.Log($"left: {angleDiff}");
-                    if (angleDiff == 0) 
-                    {
-                        controller.Move (this.gameObject.transform.forward * speed * Time.deltaTime);
-                    } else if (angleDiff < -1f) 
-                    {
-                        transform.Rotate( 0,rotas * -1, 0);
-                    } else if (angleDiff > 1f) 
-                    {
-                        transform.Rotate( 0,rotas * 1, 0);
-                    } else 
-                    {
-                        transform.rotation = Quaternion.Euler(0.0f, 90, 0.0f);
-                    }
+                    // rotate player toward movement direction
+                    Quaternion targetRot = Quaternion.LookRotation(moveDir);
+                    transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, rotas * Time.deltaTime);
+
+                    // move player
+                    controller.Move(moveDir * speed * Time.deltaTime);
                 }
     
                 if (Input.GetKeyDown("space"))
