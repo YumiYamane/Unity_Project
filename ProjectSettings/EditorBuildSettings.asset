@@ -14,6 +14,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Level2 Place of Reunion.unity
     guid: f4a49de6ec857c349aabcc0cce52cb48
+  - enabled: 1
+    path: Assets/Scenes/Level3 Echo of the Light.unity
+    guid: cec2655a40aef014ba38bb3184db11fe
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
