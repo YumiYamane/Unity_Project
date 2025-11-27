@@ -10,6 +10,7 @@ public class Level2Manager : MonoBehaviour {
     public Cauldron cauldron;
     public AudioClip cauldronSound;
     public AudioSource audioSource;
+    public GameObject cave;
 
     void Awake() {
         Instance = this;
@@ -24,6 +25,8 @@ public class Level2Manager : MonoBehaviour {
     }
 
     private void ActivateCauldron() {
+        cave.SetActive(true); // now visible
+        Debug.Log("Cave is revealed!");
         cauldron.Activate();
         Debug.Log("Cauldron is ready!");
     }
