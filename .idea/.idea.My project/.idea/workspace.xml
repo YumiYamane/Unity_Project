@@ -7,7 +7,10 @@
     <list default="true" id="b80190d2-ba0f-4520-a3c4-e7ff7dd8939d" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.My project/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.My project/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Level2 Place of Reunion.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Level2 Place of Reunion.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level2Manager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level2Manager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Level3 Echo of the Light.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Level3 Echo of the Light.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Envelope.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Envelope.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -135,7 +138,9 @@
       <workItem from="1763961663592" duration="3877000" />
       <workItem from="1764103968800" duration="54000" />
       <workItem from="1764104032561" duration="5402000" />
-      <workItem from="1764270810750" duration="1961000" />
+      <workItem from="1764270810750" duration="2732000" />
+      <workItem from="1764433348527" duration="3910000" />
+      <workItem from="1764531021196" duration="1093000" />
     </task>
     <servers />
   </component>

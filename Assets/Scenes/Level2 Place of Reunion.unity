@@ -446,6 +446,10 @@ PrefabInstance:
 
         Touch the stone arch, and the path will open.'
       objectReference: {fileID: 0}
+    - target: {fileID: 4092850285108437291, guid: a260043a106e63241898b206b50a0eee, type: 3}
+      propertyPath: envelopeIndex
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 5111652900576579905, guid: a260043a106e63241898b206b50a0eee, type: 3}
       propertyPath: m_Name
       value: Envelope (4)
@@ -455,6 +459,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a260043a106e63241898b206b50a0eee, type: 3}
+--- !u!114 &47579630 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4092850285108437291, guid: a260043a106e63241898b206b50a0eee, type: 3}
+  m_PrefabInstance: {fileID: 47579629}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e511d14f39bcd5245a9d3ee3b8e001e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &58954527
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2260,6 +2275,14 @@ PrefabInstance:
       value: "Find the stones shaped by time \u2014 three of them stand like silent
         watchers.\nBehind them the ground dips, following an unseen path."
       objectReference: {fileID: 0}
+    - target: {fileID: 4092850285108437291, guid: a260043a106e63241898b206b50a0eee, type: 3}
+      propertyPath: nextEnvelope
+      value: 
+      objectReference: {fileID: 766254552}
+    - target: {fileID: 4092850285108437291, guid: a260043a106e63241898b206b50a0eee, type: 3}
+      propertyPath: envelopeIndex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5111652900576579905, guid: a260043a106e63241898b206b50a0eee, type: 3}
       propertyPath: m_Name
       value: Envelope (1)
@@ -2269,6 +2292,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a260043a106e63241898b206b50a0eee, type: 3}
+--- !u!114 &375724032 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4092850285108437291, guid: a260043a106e63241898b206b50a0eee, type: 3}
+  m_PrefabInstance: {fileID: 375724031}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e511d14f39bcd5245a9d3ee3b8e001e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &376526331
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4681,6 +4715,14 @@ PrefabInstance:
         Follow
         that line, and your steps will not betray you.'
       objectReference: {fileID: 0}
+    - target: {fileID: 4092850285108437291, guid: a260043a106e63241898b206b50a0eee, type: 3}
+      propertyPath: nextEnvelope
+      value: 
+      objectReference: {fileID: 1785227793}
+    - target: {fileID: 4092850285108437291, guid: a260043a106e63241898b206b50a0eee, type: 3}
+      propertyPath: envelopeIndex
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 5111652900576579905, guid: a260043a106e63241898b206b50a0eee, type: 3}
       propertyPath: m_Name
       value: Envelope (2)
@@ -4690,6 +4732,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a260043a106e63241898b206b50a0eee, type: 3}
+--- !u!114 &766254552 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4092850285108437291, guid: a260043a106e63241898b206b50a0eee, type: 3}
+  m_PrefabInstance: {fileID: 766254551}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e511d14f39bcd5245a9d3ee3b8e001e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &795526051
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10216,6 +10269,14 @@ PrefabInstance:
 
         Stone lies ahead.'
       objectReference: {fileID: 0}
+    - target: {fileID: 4092850285108437291, guid: a260043a106e63241898b206b50a0eee, type: 3}
+      propertyPath: nextEnvelope
+      value: 
+      objectReference: {fileID: 47579630}
+    - target: {fileID: 4092850285108437291, guid: a260043a106e63241898b206b50a0eee, type: 3}
+      propertyPath: envelopeIndex
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 5111652900576579905, guid: a260043a106e63241898b206b50a0eee, type: 3}
       propertyPath: m_Name
       value: Envelope (3)
@@ -10225,6 +10286,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a260043a106e63241898b206b50a0eee, type: 3}
+--- !u!114 &1785227793 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4092850285108437291, guid: a260043a106e63241898b206b50a0eee, type: 3}
+  m_PrefabInstance: {fileID: 1785227792}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e511d14f39bcd5245a9d3ee3b8e001e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1805512127
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12075,6 +12147,10 @@ PrefabInstance:
 
         Something waits in the stillness.'
       objectReference: {fileID: 0}
+    - target: {fileID: 4092850285108437291, guid: a260043a106e63241898b206b50a0eee, type: 3}
+      propertyPath: nextEnvelope
+      value: 
+      objectReference: {fileID: 375724032}
     - target: {fileID: 5111652900576579905, guid: a260043a106e63241898b206b50a0eee, type: 3}
       propertyPath: m_Name
       value: Envelope
