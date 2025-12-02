@@ -284,10 +284,10 @@ MonoBehaviour:
   player: {fileID: 1988245995}
   dialogueManager: {fileID: 1317160196}
   circleRadius: 1
-  circleSpeed: 50
+  circleSpeed: 80
   heightOffset: 1.5
   numberOfCircles: 2
-  approachSpeed: 2
+  approachSpeed: 1
   finalDistance: 1
 --- !u!4 &18410336
 Transform:
@@ -8236,7 +8236,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1317160195}
-  - {fileID: 1902681030}
+  - {fileID: 1129596899}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -9379,6 +9379,108 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4572783783184152, guid: f61b2bee68d853c4ab7baf6062cda8d4, type: 3}
   m_PrefabInstance: {fileID: 1125426566}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1129596898
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1129596899}
+  - component: {fileID: 1129596902}
+  - component: {fileID: 1129596901}
+  - component: {fileID: 1129596900}
+  m_Layer: 5
+  m_Name: ChoicePanel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &1129596899
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1129596898}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 880626621}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 800, y: 400}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1129596900
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1129596898}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Padding:
+    m_Left: 50
+    m_Right: 50
+    m_Top: 50
+    m_Bottom: 50
+  m_ChildAlignment: 4
+  m_Spacing: 20
+  m_ChildForceExpandWidth: 1
+  m_ChildForceExpandHeight: 1
+  m_ChildControlWidth: 1
+  m_ChildControlHeight: 0
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
+--- !u!114 &1129596901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1129596898}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.05, g: 0.05, b: 0.1, a: 0.9490196}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1129596902
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1129596898}
+  m_CullTransparentMesh: 1
 --- !u!1001 &1133058606
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9897,8 +9999,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 28
-  m_fontSizeBase: 28
+  m_fontSize: 32
+  m_fontSizeBase: 32
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -10212,14 +10314,111 @@ MonoBehaviour:
   hikariSprite: {fileID: 1518827373}
   koSprite: {fileID: 1336598}
   continueIndicator: {fileID: 1784194859}
+  choicePanel: {fileID: 1129596898}
+  choiceButtonPrefab: {fileID: 6020766685444591050, guid: c43757e80006a53468e61fad05afee65, type: 3}
+  choiceContainer: {fileID: 1129596899}
   dialogue:
   - speaker: "K\u014D"
     text: Hmm... you're interesting...
+    hasChoices: 0
+    choices: []
+    jumpToNextLine: 0
+    jumpToIndex: -1
   - speaker: Hikari
     text: Who are you?
+    hasChoices: 0
+    choices: []
+    jumpToNextLine: 0
+    jumpToIndex: -1
   - speaker: "K\u014D"
     text: I am born from the stars you gathered...
+    hasChoices: 0
+    choices: []
+    jumpToNextLine: 0
+    jumpToIndex: -1
+  - speaker: "K\u014D"
+    text: So... What drove you here?
+    hasChoices: 0
+    choices: []
+    jumpToNextLine: 0
+    jumpToIndex: -1
+  - speaker: "K\u014D"
+    text: Tell me, messenger... what is it you seek?
+    hasChoices: 1
+    choices:
+    - choiceText: I seek to fulfill my duty.
+      nextDialogueIndex: 5
+      choiceTag: duty
+    - choiceText: I seek to understand the unknown.
+      nextDialogueIndex: 7
+      choiceTag: curiosity
+    jumpToNextLine: 0
+    jumpToIndex: -1
+  - speaker: Hikari
+    text: I was sent here. It's my duty to deliver this message.
+    hasChoices: 0
+    choices: []
+    jumpToNextLine: 0
+    jumpToIndex: -1
+  - speaker: "K\u014D"
+    text: Duty... A noble path.
+    hasChoices: 0
+    choices: []
+    jumpToNextLine: 1
+    jumpToIndex: 9
+  - speaker: Hikari
+    text: I wanted to understand. To know what lies beyond.
+    hasChoices: 0
+    choices: []
+    jumpToNextLine: 0
+    jumpToIndex: -1
+  - speaker: "K\u014D"
+    text: Curiosity... The flame that lights the darkness. Admirable.
+    hasChoices: 0
+    choices: []
+    jumpToNextLine: 1
+    jumpToIndex: 9
+  - speaker: "K\u014D"
+    text: You have traveled far. One more question remains...
+    hasChoices: 0
+    choices: []
+    jumpToNextLine: 0
+    jumpToIndex: -1
+  - speaker: "K\u014D"
+    text: When you look at the stars, what do you feel?
+    hasChoices: 1
+    choices:
+    - choiceText: Hope for the future.
+      nextDialogueIndex: 11
+      choiceTag: hopeful
+    - choiceText: Wonder at their beauty.
+      nextDialogueIndex: 12
+      choiceTag: wonder
+    - choiceText: Peace in their silence.
+      nextDialogueIndex: 13
+      choiceTag: peaceful
+    jumpToNextLine: 0
+    jumpToIndex: -1
+  - speaker: "K\u014D"
+    text: Hope... a light that never fades. Thank you, messenger.
+    hasChoices: 0
+    choices: []
+    jumpToNextLine: 1
+    jumpToIndex: -1
+  - speaker: "K\u014D"
+    text: Wonder... the spark of all discovery. Thank you, messenger.
+    hasChoices: 0
+    choices: []
+    jumpToNextLine: 1
+    jumpToIndex: -1
+  - speaker: "K\u014D"
+    text: Peace... a gentle wisdom. Thank you, messenger.
+    hasChoices: 0
+    choices: []
+    jumpToNextLine: 1
+    jumpToIndex: -1
   typingSpeed: 0.03
+  nextSceneName: Final Scene
 --- !u!114 &1317160197
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12570,81 +12769,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7a4e041ab060e0043a131d10421bdfda, type: 3}
---- !u!1 &1902681029
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1902681030}
-  - component: {fileID: 1902681032}
-  - component: {fileID: 1902681031}
-  m_Layer: 5
-  m_Name: Background
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1902681030
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1902681029}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 880626621}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1902681031
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1902681029}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.5882353}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!222 &1902681032
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1902681029}
-  m_CullTransparentMesh: 1
 --- !u!1001 &1914889605
 PrefabInstance:
   m_ObjectHideFlags: 0
