@@ -6,8 +6,10 @@
   <component name="ChangeListManager">
     <list default="true" id="b80190d2-ba0f-4520-a3c4-e7ff7dd8939d" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.My project/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.My project/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Final Scene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Final Scene.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Level3 Echo of the Light.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Level3 Echo of the Light.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/DialogueManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/DialogueManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/GameProgress.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/GameProgress.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -140,6 +142,9 @@
       <workItem from="1764531021196" duration="1093000" />
       <workItem from="1764607247336" duration="2472000" />
       <workItem from="1764612825242" duration="1488000" />
+      <workItem from="1764650599135" duration="1103000" />
+      <workItem from="1764874435857" duration="89000" />
+      <workItem from="1764874568990" duration="1182000" />
     </task>
     <servers />
   </component>
