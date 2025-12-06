@@ -1,47 +1,149 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
-public class Level2Manager : MonoBehaviour {
+public class Level2Manager : MonoBehaviour
+{
     public static Level2Manager Instance;
-
+    
+    [Header("Level Settings")]
     public int totalEnvelopes = 5;
-    private int envelopesRead = 0;
-
+    
+    [Header("References")]
     public Cauldron cauldron;
-    public AudioClip cauldronSound;
-    public AudioSource audioSource;
     public GameObject cave;
-
-    void Awake() {
+    public AudioSource audioSource;
+    public AudioClip cauldronSound;
+    
+    [Header("Scene Transition")]
+    public string nextSceneName = "Level3 Echo of the Light";
+    public float waitTimeAfterMusic = 3f;
+    
+    private int envelopesRead = 0;
+    private float startTime;
+    private bool levelComplete = false;
+    private bool musicPlayed = false;
+    
+    void Awake()
+    {
         Instance = this;
     }
-
-    public void ReadEnvelope(string text) {
+    
+    void Start()
+    {
+        startTime = Time.time;
+        
+        // Initialize GameProgress
+        if (GameProgress.Instance != null)
+        {
+            GameProgress.Instance.totalEnvelopes = totalEnvelopes;
+            GameProgress.Instance.envelopesFound = 0;
+        }
+        
+        // Make sure cave is hidden at start
+        if (cave != null)
+        {
+            cave.SetActive(false);
+        }
+    }
+    
+    public void ReadEnvelope(string text)
+    {
         envelopesRead++;
-
-        if (envelopesRead >= totalEnvelopes) {
+        Debug.Log($"Envelope read! Total: {envelopesRead}/{totalEnvelopes}");
+        
+        // Update GameProgress
+        if (GameProgress.Instance != null)
+        {
+            GameProgress.Instance.AddEnvelope();
+        }
+        
+        // Check if all envelopes found
+        if (envelopesRead >= totalEnvelopes)
+        {
             ActivateCauldron();
         }
     }
-
-    private void ActivateCauldron() {
-        cave.SetActive(true); // now visible
-        Debug.Log("Cave is revealed!");
-        cauldron.Activate();
-        Debug.Log("Cauldron is ready!");
+    
+    private void ActivateCauldron()
+    {
+        if (cave != null)
+        {
+            cave.SetActive(true);
+            Debug.Log("Cave is revealed!");
+        }
+        
+        if (cauldron != null)
+        {
+            cauldron.Activate();
+            Debug.Log("Cauldron is ready!");
+        }
     }
-
-    public void TryPlaceStars() {
-        if (envelopesRead < totalEnvelopes) return;
+    
+    public void TryPlaceStars()
+    {
+        if (levelComplete) return;
+        
+        if (envelopesRead < totalEnvelopes)
+        {
+            Debug.Log("You need to find all envelopes first!");
+            return;
+        }
         
         StartCoroutine(PlayCauldronSequence());
     }
-
-    private System.Collections.IEnumerator PlayCauldronSequence() {
-        audioSource.PlayOneShot(cauldronSound);
-
-        yield return new WaitForSeconds(3f);
-
-        SceneManager.LoadScene("Level3 Echo of the Light");
+    
+    private IEnumerator PlayCauldronSequence()
+    {
+        if (levelComplete) yield break;
+        levelComplete = true;
+        musicPlayed = true;
+        
+        Debug.Log("Playing cauldron sequence...");
+        
+        // Play music
+        if (audioSource != null && cauldronSound != null)
+        {
+            audioSource.PlayOneShot(cauldronSound);
+        }
+        
+        // Record that music was played
+        if (GameProgress.Instance != null)
+        {
+            GameProgress.Instance.SetMusicPlayed();
+        }
+        
+        // Wait for music to finish
+        yield return new WaitForSeconds(waitTimeAfterMusic);
+        
+        // Calculate completion time
+        float completionTime = Time.time - startTime;
+        
+        // Record Level 2 stats in GameProgress
+        if (GameProgress.Instance != null)
+        {
+            GameProgress.Instance.RecordLevel2Stats(
+                envelopesRead,
+                totalEnvelopes,
+                completionTime,
+                musicPlayed
+            );
+            
+            Debug.Log($"Level 2 Complete! Time: {completionTime:F1}s, Envelopes: {envelopesRead}/{totalEnvelopes}");
+        }
+        
+        // Load next scene
+        SceneManager.LoadScene(nextSceneName);
+    }
+    
+    // Public getter for UI or other scripts
+    public int GetEnvelopesRead()
+    {
+        return envelopesRead;
+    }
+    
+    public bool IsLevelComplete()
+    {
+        return levelComplete;
     }
 }

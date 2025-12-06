@@ -6990,7 +6990,7 @@ Transform:
   m_GameObject: {fileID: 1288181174}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -28.03, y: 0.487, z: 29.283}
+  m_LocalPosition: {x: -11.3, y: 0.487, z: 29.283}
   m_LocalScale: {x: 1, y: 0.42328, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11480,9 +11480,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   totalEnvelopes: 5
   cauldron: {fileID: 1288181179}
-  cauldronSound: {fileID: 8300000, guid: 01237d3003f5bce4880199db58ed110d, type: 3}
-  audioSource: {fileID: 2044089218}
   cave: {fileID: 812778646}
+  audioSource: {fileID: 2044089218}
+  cauldronSound: {fileID: 8300000, guid: 01237d3003f5bce4880199db58ed110d, type: 3}
+  nextSceneName: Level3 Echo of the Light
+  waitTimeAfterMusic: 3
 --- !u!82 &2044089218
 AudioSource:
   m_ObjectHideFlags: 0

@@ -6359,7 +6359,7 @@ Transform:
   m_GameObject: {fileID: 455403203}
   serializedVersion: 2
   m_LocalRotation: {x: -0.013760095, y: 0.0015128257, z: 0.00010768155, w: 0.99990416}
-  m_LocalPosition: {x: 0.49, y: 1.54, z: -12.67}
+  m_LocalPosition: {x: 0.05, y: 0.63, z: 7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -9732,9 +9732,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   starsCollected: 0
   totalStars: 0
-  completionTime: 0
+  level1CompletionTime: 0
   envelopesFound: 0
+  totalEnvelopes: 0
+  level2CompletionTime: 0
+  musicPlayed: 0
   dialogueChoices: []
+  level3CompletionTime: 0
+  totalGameTime: 0
 --- !u!4 &1149086758
 Transform:
   m_ObjectHideFlags: 0
@@ -13005,7 +13010,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6056368292886912940, guid: a4b094a1121a3494faf58d5fde5ff54d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 7.49
+      value: 10.6
       objectReference: {fileID: 0}
     - target: {fileID: 6056368292886912940, guid: a4b094a1121a3494faf58d5fde5ff54d, type: 3}
       propertyPath: m_LocalRotation.w
