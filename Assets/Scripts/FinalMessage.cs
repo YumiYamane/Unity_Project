@@ -7,27 +7,47 @@ using System.Collections.Generic;
 
 public class FinalMessage : MonoBehaviour
 {
-    [Header("UI References")]
+    [Header("UI References - Page 1 (Message)")]
+    public GameObject messagePage;
     public TextMeshProUGUI titleText;
     public TextMeshProUGUI messageText;
+    public Button continueButton1;
+    
+    [Header("UI References - Page 2 (Stats)")]
+    public GameObject statsPage;
+    public TextMeshProUGUI statsTitle;
     public TextMeshProUGUI statsText;
-    public GameObject messagePanel;
-    public Button continueButton;
+    public Button continueButton2;
     
     [Header("Settings")]
     public float typingSpeed = 0.05f;
-    public string mainMenuScene = "MainMenu"; // Optional
-    public float level1TimeLimit = 180f; // Should match Level1Manager.levelTimeLimit
-    public float level2ExpectedTime = 120f; // Expected time for Level 2 (adjust based on your level)
+    public string mainMenuScene = "Main Menu"; 
+    public float level1TimeLimit = 180f;
+    public float level2ExpectedTime = 120f;
     
     private string fullMessage = "";
+    private bool onStatsPage = false;
     
     void Start()
     {
-        if (continueButton != null)
+        // Setup pages
+        if (messagePage != null)
+            messagePage.SetActive(true);
+        
+        if (statsPage != null)
+            statsPage.SetActive(false);
+        
+        // Setup buttons
+        if (continueButton1 != null)
         {
-            continueButton.gameObject.SetActive(false);
-            continueButton.onClick.AddListener(OnContinue);
+            continueButton1.gameObject.SetActive(false);
+            continueButton1.onClick.AddListener(OnContinueToStats);
+        }
+        
+        if (continueButton2 != null)
+        {
+            continueButton2.gameObject.SetActive(false);
+            continueButton2.onClick.AddListener(OnFinalContinue);
         }
         
         StartCoroutine(RevealMessage());
@@ -35,10 +55,10 @@ public class FinalMessage : MonoBehaviour
     
     IEnumerator RevealMessage()
     {
-        // Fade in panel
-        CanvasGroup canvasGroup = messagePanel.GetComponent<CanvasGroup>();
+        // Fade in message page
+        CanvasGroup canvasGroup = messagePage.GetComponent<CanvasGroup>();
         if (canvasGroup == null)
-            canvasGroup = messagePanel.AddComponent<CanvasGroup>();
+            canvasGroup = messagePage.AddComponent<CanvasGroup>();
         
         canvasGroup.alpha = 0f;
         float elapsed = 0f;
@@ -64,16 +84,67 @@ public class FinalMessage : MonoBehaviour
         
         yield return new WaitForSeconds(0.5f);
         
-        // Show stats
+        // Show first continue button
+        if (continueButton1 != null)
+        {
+            continueButton1.gameObject.SetActive(true);
+        }
+    }
+    
+    void OnContinueToStats()
+    {
+        StartCoroutine(TransitionToStatsPage());
+    }
+    
+    IEnumerator TransitionToStatsPage()
+    {
+        // Fade out message page
+        CanvasGroup messageCanvas = messagePage.GetComponent<CanvasGroup>();
+        if (messageCanvas != null)
+        {
+            float elapsed = 0f;
+            while (elapsed < 0.5f)
+            {
+                elapsed += Time.deltaTime;
+                messageCanvas.alpha = 1f - (elapsed / 0.5f);
+                yield return null;
+            }
+        }
+        
+        // Hide message page
+        messagePage.SetActive(false);
+        
+        // Show stats page
+        statsPage.SetActive(true);
+        
+        // Fade in stats page
+        CanvasGroup statsCanvas = statsPage.GetComponent<CanvasGroup>();
+        if (statsCanvas == null)
+            statsCanvas = statsPage.AddComponent<CanvasGroup>();
+        
+        statsCanvas.alpha = 0f;
+        float elapsed2 = 0f;
+        while (elapsed2 < 0.5f)
+        {
+            elapsed2 += Time.deltaTime;
+            statsCanvas.alpha = elapsed2 / 0.5f;
+            yield return null;
+        }
+        
+        yield return new WaitForSeconds(0.3f);
+        
+        // Display stats
         DisplayStats();
         
         yield return new WaitForSeconds(0.5f);
         
-        // Show continue button
-        if (continueButton != null)
+        // Show second continue button
+        if (continueButton2 != null)
         {
-            continueButton.gameObject.SetActive(true);
+            continueButton2.gameObject.SetActive(true);
         }
+        
+        onStatsPage = true;
     }
     
     void GeneratePersonalizedMessage()
@@ -94,11 +165,10 @@ public class FinalMessage : MonoBehaviour
         bool seeksWonder = choices.Contains("wonder");
         bool seeksPeace = choices.Contains("peaceful");
         
-        // Performance analysis - Level 1 (Stars)
+        // Performance analysis
         float level1Time = GameProgress.Instance.level1CompletionTime;
         float level1TimePercentage = (level1Time / level1TimeLimit) * 100f;
         
-        // Performance analysis - Level 2 (Envelopes)
         float level2Time = GameProgress.Instance.level2CompletionTime;
         float level2TimePercentage = (level2Time / level2ExpectedTime) * 100f;
         
@@ -170,49 +240,49 @@ public class FinalMessage : MonoBehaviour
         }
         
         // Level 1: Comment on star collection speed
-        if (level1TimePercentage <= 40f) // Very fast
+        if (level1TimePercentage <= 40f)
         {
             level1Journey = "You moved through the night with remarkable speed, " +
                           "gathering every star before the first hint of dawn. ";
         }
-        else if (level1TimePercentage <= 60f) // Fast
+        else if (level1TimePercentage <= 60f)
         {
             level1Journey = "You collected the stars with confident efficiency, " +
                           "never rushing yet never hesitating. ";
         }
-        else if (level1TimePercentage <= 80f) // Moderate
+        else if (level1TimePercentage <= 80f)
         {
             level1Journey = "You took your time gathering each star with care, " +
                           "savoring the darkness before dawn's arrival. ";
         }
-        else if (level1TimePercentage < 100f) // Close call
+        else if (level1TimePercentage < 100f)
         {
             level1Journey = "You raced against the breaking dawn, gathering the final stars " +
                           "just as the first light touched the horizon. ";
         }
-        else // Edge case
+        else
         {
             level1Journey = "Against all odds, you gathered every star, " +
                           "defying time itself in your quest. ";
         }
         
         // Level 2: Comment on envelope search approach
-        if (level2TimePercentage <= 50f) // Very thorough and fast
+        if (level2TimePercentage <= 50f)
         {
             level2Journey = "In the Place of Reunion, you swiftly uncovered every hidden message, " +
                           "your keen eye missing nothing. ";
         }
-        else if (level2TimePercentage <= 80f) // Steady exploration
+        else if (level2TimePercentage <= 80f)
         {
             level2Journey = "You explored the Place of Reunion with measured steps, " +
                           "finding each envelope through careful observation. ";
         }
-        else if (level2TimePercentage <= 120f) // Thoughtful search
+        else if (level2TimePercentage <= 120f)
         {
             level2Journey = "You searched the Place of Reunion with patience and attention, " +
                           "taking time to understand each message you discovered. ";
         }
-        else // Thorough and deliberate
+        else
         {
             level2Journey = "You left no corner unexplored in the Place of Reunion, " +
                           "your thoroughness revealing every secret it held. ";
@@ -228,7 +298,7 @@ public class FinalMessage : MonoBehaviour
                              "its ancient song awakened—a melody that still echoes through eternity. ";
         }
         
-        // Overall assessment based on combined performance
+        // Overall assessment
         string overallNote = GetOverallAssessment(level1TimePercentage, level2TimePercentage);
         
         // Closing
@@ -245,22 +315,22 @@ public class FinalMessage : MonoBehaviour
     {
         float averagePerformance = (level1Percentage + level2Percentage) / 2f;
         
-        if (averagePerformance <= 50f) // Exceptional speed
+        if (averagePerformance <= 50f)
         {
             return "Your journey was swift as starlight, decisive as the rising sun. " +
                    "Such clarity of purpose is rare and precious.";
         }
-        else if (averagePerformance <= 75f) // Balanced approach
+        else if (averagePerformance <= 75f)
         {
             return "You balanced speed with mindfulness, action with reflection. " +
                    "This harmony defines true wisdom.";
         }
-        else if (averagePerformance <= 100f) // Thorough and patient
+        else if (averagePerformance <= 100f)
         {
             return "You embraced the journey itself, knowing that some things " +
                    "cannot be rushed. Patience is its own form of courage.";
         }
-        else // Extremely thorough
+        else
         {
             return "You explored every possibility, leaving nothing to chance. " +
                    "Such dedication speaks to the depth of your commitment.";
@@ -275,39 +345,52 @@ public class FinalMessage : MonoBehaviour
             return;
         }
         
-        string stats = "━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n";
+        string stats = "";
         
         // Level 1 stats
+        stats += "✦ Falling Stars ✦\n\n";
         stats += $"Stars Collected: {GameProgress.Instance.starsCollected} / {GameProgress.Instance.totalStars}\n";
         
         int l1Minutes = Mathf.FloorToInt(GameProgress.Instance.level1CompletionTime / 60f);
         int l1Seconds = Mathf.FloorToInt(GameProgress.Instance.level1CompletionTime % 60f);
-        stats += $"Star Collection Time: {l1Minutes}m {l1Seconds}s\n";
+        stats += $"Collection Time: {l1Minutes}m {l1Seconds}s\n";
         
         stats += "\n";
         
         // Level 2 stats
+        stats += "✦ Place of Reunion ✦\n\n";
         stats += $"Envelopes Found: {GameProgress.Instance.envelopesFound} / {GameProgress.Instance.totalEnvelopes}\n";
         
         int l2Minutes = Mathf.FloorToInt(GameProgress.Instance.level2CompletionTime / 60f);
         int l2Seconds = Mathf.FloorToInt(GameProgress.Instance.level2CompletionTime % 60f);
-        stats += $"Envelope Search Time: {l2Minutes}m {l2Seconds}s\n";
+        stats += $"Search Time: {l2Minutes}m {l2Seconds}s\n";
+        
+        if (GameProgress.Instance.musicPlayed)
+        {
+            stats += "Cauldron Song: ♪ Awakened ♪\n";
+        }
+        
+        stats += "\n";
+        
+        // Level 3 stats
+        stats += "✦ Echo of the Light ✦\n\n";
+        stats += $"Dialogue Choices: {GameProgress.Instance.dialogueChoices.Count}\n";
+        stats += $"Your Path: {GameProgress.Instance.GetPlayerPersonality()}\n";
         
         stats += "\n";
         
         // Total time
+        stats += "✦ Total Journey ✦\n\n";
         float totalTime = GameProgress.Instance.level1CompletionTime + 
                          GameProgress.Instance.level2CompletionTime;
         int minutes = Mathf.FloorToInt(totalTime / 60f);
         int seconds = Mathf.FloorToInt(totalTime % 60f);
-        stats += $"Total Journey Time: {minutes}m {seconds}s\n";
-        
-        stats += "━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
+        stats += $"Time: {minutes}m {seconds}s\n";
         
         statsText.text = stats;
     }
     
-    void OnContinue()
+    void OnFinalContinue()
     {
         #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;

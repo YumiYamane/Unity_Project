@@ -9701,60 +9701,6 @@ ReflectionProbe:
   m_UseOcclusionCulling: 1
   m_Importance: 1
   m_CustomBakedTexture: {fileID: 0}
---- !u!1 &1149086756
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1149086758}
-  - component: {fileID: 1149086757}
-  m_Layer: 0
-  m_Name: GameProgress
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1149086757
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1149086756}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ab8115d589356374ba448f0b0ece604b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  starsCollected: 0
-  totalStars: 0
-  level1CompletionTime: 0
-  envelopesFound: 0
-  totalEnvelopes: 0
-  level2CompletionTime: 0
-  musicPlayed: 0
-  dialogueChoices: []
-  level3CompletionTime: 0
-  totalGameTime: 0
---- !u!4 &1149086758
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1149086756}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.0695043, y: -0.9914301, z: 1.8146547}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1174796534
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10472,7 +10418,6 @@ MonoBehaviour:
     jumpToNextLine: 1
     jumpToIndex: -1
   typingSpeed: 0.03
-  nextSceneName: Final Scene
 --- !u!114 &1317160197
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10790,6 +10735,55 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4004468145395006, guid: a0ac4c6540ad663468d86b7d6bb07c9d, type: 3}
   m_PrefabInstance: {fileID: 1352828817}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1373054175
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1373054177}
+  - component: {fileID: 1373054176}
+  m_Layer: 0
+  m_Name: Level3Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1373054176
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1373054175}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27b6407cbe7896840a3926957611a7aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  koCuriosity: {fileID: 18410335}
+  dialogueManager: {fileID: 1317160196}
+  nextSceneName: Final Scene
+  fadeOutDuration: 2
+  waitAfterDialogue: 1
+--- !u!4 &1373054177
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1373054175}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.80678463, y: -1.3963016, z: 13.074275}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1421697740
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13010,7 +13004,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6056368292886912940, guid: a4b094a1121a3494faf58d5fde5ff54d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 10.6
+      value: 11.18
       objectReference: {fileID: 0}
     - target: {fileID: 6056368292886912940, guid: a4b094a1121a3494faf58d5fde5ff54d, type: 3}
       propertyPath: m_LocalRotation.w
@@ -13713,4 +13707,4 @@ SceneRoots:
   - {fileID: 18410336}
   - {fileID: 880626621}
   - {fileID: 1805226752}
-  - {fileID: 1149086758}
+  - {fileID: 1373054177}

@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.SceneManagement;
 using TMPro;
 using System.Collections;
 using System.Collections.Generic;
@@ -10,23 +9,23 @@ public class DialogueManager : MonoBehaviour
     [System.Serializable]
     public class DialogueLine
     {
-        public string speaker; // "Hikari" or "Kō"
+        public string speaker;
         [TextArea(2, 4)]
         public string text;
-        public bool hasChoices = false; // Does this line have player choices?
-        public List<Choice> choices = new List<Choice>(); // Choices for THIS line
+        public bool hasChoices = false;
+        public List<Choice> choices = new List<Choice>();
         
         [Header("Manual Jump (optional)")]
-        public bool jumpToNextLine = false; // NEW!
-        public int jumpToIndex = -1; // NEW! Where to jump after this line
+        public bool jumpToNextLine = false;
+        public int jumpToIndex = -1;
     }
 
     [System.Serializable]
     public class Choice
     {
         public string choiceText;
-        public int nextDialogueIndex; // Which dialogue line to jump to
-        public string choiceTag; // Tag for tracking (e.g., "kind", "curious", "brave")
+        public int nextDialogueIndex;
+        public string choiceTag;
     }
 
     [Header("UI References")]
@@ -38,16 +37,15 @@ public class DialogueManager : MonoBehaviour
     public GameObject continueIndicator;
 
     [Header("Choice System")]
-    public GameObject choicePanel; // Panel that holds choice buttons
-    public GameObject choiceButtonPrefab; // Button prefab for choices
-    public Transform choiceContainer; // Where buttons spawn
+    public GameObject choicePanel;
+    public GameObject choiceButtonPrefab;
+    public Transform choiceContainer;
 
     [Header("Dialogue")]
     public List<DialogueLine> dialogue;
 
     [Header("Settings")]
     public float typingSpeed = 0.03f;
-    public string nextSceneName = "Final Scene";
 
     private int currentLine = 0;
     private bool isTyping = false;
@@ -60,7 +58,7 @@ public class DialogueManager : MonoBehaviour
     void Update()
     {
         if (!dialogueStarted || waitingForChoice) return;
-    
+        
         if (Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Space))
         {
             if (isTyping)
@@ -69,7 +67,7 @@ public class DialogueManager : MonoBehaviour
                 StopAllCoroutines();
                 dialogueText.text = dialogue[currentLine].text;
                 isTyping = false;
-            
+                
                 if (dialogue[currentLine].hasChoices)
                 {
                     ShowChoices();
@@ -93,7 +91,7 @@ public class DialogueManager : MonoBehaviour
                         if (dialogue[currentLine].jumpToIndex == -1)
                         {
                             // Jump to -1 means END dialogue
-                            StartCoroutine(EndDialogue());
+                            EndDialogue();
                             return;
                         }
                         else if (dialogue[currentLine].jumpToIndex >= 0)
@@ -118,17 +116,17 @@ public class DialogueManager : MonoBehaviour
             else
             {
                 // End dialogue (reached last line)
-                StartCoroutine(EndDialogue());
+                EndDialogue();
             }
         }
     }
-    
+
     public void StartDialogue()
     {
         dialogueStarted = true;
         dialogueBox.SetActive(true);
         choicePanel.SetActive(false);
-        playerChoices.Clear(); // Reset choices for new playthrough
+        playerChoices.Clear();
         StartCoroutine(ShowLine());
     }
 
@@ -136,10 +134,10 @@ public class DialogueManager : MonoBehaviour
     {
         continueIndicator.SetActive(false);
         waitingForChoice = false;
-    
+        
         DialogueLine line = dialogue[currentLine];
         speakerNameText.text = line.speaker;
-    
+        
         // Highlight speaker
         if (line.speaker == "Hikari")
         {
@@ -151,19 +149,19 @@ public class DialogueManager : MonoBehaviour
             hikariSprite.color = new Color(1f, 1f, 1f, 0.5f);
             koSprite.color = Color.white;
         }
-    
+        
         // Type text
         dialogueText.text = "";
         isTyping = true;
-    
+        
         foreach (char c in line.text)
         {
             dialogueText.text += c;
             yield return new WaitForSeconds(typingSpeed);
         }
-    
+        
         isTyping = false;
-    
+        
         // Check if this line has choices
         if (line.hasChoices)
         {
@@ -206,7 +204,7 @@ public class DialogueManager : MonoBehaviour
                 
                 // Add click listener
                 Button button = buttonObj.GetComponent<Button>();
-                Choice capturedChoice = choice; // Capture for lambda
+                Choice capturedChoice = choice;
                 button.onClick.AddListener(() => OnChoiceSelected(capturedChoice));
             }
         }
@@ -231,11 +229,11 @@ public class DialogueManager : MonoBehaviour
         else
         {
             // End dialogue if no valid next index
-            StartCoroutine(EndDialogue());
+            EndDialogue();
         }
     }
 
-    IEnumerator EndDialogue()
+    void EndDialogue()
     {
         continueIndicator.SetActive(false);
         
@@ -243,23 +241,16 @@ public class DialogueManager : MonoBehaviour
         if (GameProgress.Instance != null)
         {
             GameProgress.Instance.RecordDialogueChoices(playerChoices);
+            Debug.Log("Dialogue choices saved to GameProgress");
         }
         
-        yield return new WaitForSeconds(1f);
-        
-        // Fade out (optional)
-        CanvasGroup canvasGroup = GetComponent<CanvasGroup>();
-        if (canvasGroup != null)
+        if (Level3Manager.Instance != null)
         {
-            float elapsed = 0f;
-            while (elapsed < 1f)
-            {
-                elapsed += Time.deltaTime;
-                canvasGroup.alpha = 1f - elapsed;
-                yield return null;
-            }
+            Level3Manager.Instance.OnDialogueComplete();
         }
-        
-        SceneManager.LoadScene(nextSceneName);
+        else
+        {
+            Debug.LogError("Level3Manager not found! Cannot complete level.");
+        }
     }
 }
