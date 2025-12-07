@@ -392,12 +392,12 @@ public class FinalMessage : MonoBehaviour
     
     void OnFinalContinue()
     {
-        #if UNITY_EDITOR
-            UnityEditor.EditorApplication.isPlaying = false;
-        #else
-            Application.Quit();
-        #endif
+        // #if UNITY_EDITOR
+        //     UnityEditor.EditorApplication.isPlaying = false;
+        // #else
+        //     Application.Quit();
+        // #endif
         
-        // SceneManager.LoadScene(mainMenuScene);
+        SceneManager.LoadScene(mainMenuScene);
     }
 }

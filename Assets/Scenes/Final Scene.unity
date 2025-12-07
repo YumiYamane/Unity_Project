@@ -1706,7 +1706,7 @@ MonoBehaviour:
   statsText: {fileID: 2099251143}
   continueButton2: {fileID: 524082078}
   typingSpeed: 0.05
-  mainMenuScene: MainMenu
+  mainMenuScene: Main Menu
   level1TimeLimit: 180
   level2ExpectedTime: 120
 --- !u!4 &2098559727
