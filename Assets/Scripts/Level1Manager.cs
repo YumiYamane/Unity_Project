@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using TMPro;
 using UnityEngine.SceneManagement;
+using Muryotaisu;
 
 public class Level1Manager : MonoBehaviour
 {
@@ -186,8 +187,15 @@ public class Level1Manager : MonoBehaviour
     
         Debug.Log("Level 1 Complete!");
     
-        // DISABLE PLAYER MOVEMENT
-        DisablePlayerMovement();
+        if (playerMovementScript != null)
+        {
+            MuryotaisuController controller = playerMovementScript as MuryotaisuController;
+            if (controller == null)
+                controller = playerMovementScript.GetComponent<MuryotaisuController>();
+
+            if (controller != null)
+                controller.movementLocked = true;
+        }
     
         // Stop spawning stars
         if (starSpawner != null)
@@ -243,8 +251,15 @@ public class Level1Manager : MonoBehaviour
     
         Debug.Log("Level 1 Failed - Daybreak arrived!");
     
-        // DISABLE PLAYER MOVEMENT
-        DisablePlayerMovement();
+        if (playerMovementScript != null)
+        {
+            MuryotaisuController controller = playerMovementScript as MuryotaisuController;
+            if (controller == null)
+                controller = playerMovementScript.GetComponent<MuryotaisuController>();
+
+            if (controller != null)
+                controller.movementLocked = true;
+        }
     
         // Stop spawning
         if (starSpawner != null)
@@ -263,14 +278,5 @@ public class Level1Manager : MonoBehaviour
     
         // Restart SAME level
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-    }
-
-    void DisablePlayerMovement()
-    {
-        if (playerMovementScript != null)
-        {
-            playerMovementScript.enabled = false;
-            Debug.Log("Player movement script disabled");
-        }
     }
 }

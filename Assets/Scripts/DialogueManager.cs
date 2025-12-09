@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using TMPro;
 using System.Collections;
 using System.Collections.Generic;
+using Muryotaisu;
 
 public class DialogueManager : MonoBehaviour
 {
@@ -46,6 +47,9 @@ public class DialogueManager : MonoBehaviour
 
     [Header("Settings")]
     public float typingSpeed = 0.03f;
+    
+    [Header("Player Control")]
+    public MonoBehaviour playerMovementScript;
 
     private int currentLine = 0;
     private bool isTyping = false;
@@ -127,6 +131,17 @@ public class DialogueManager : MonoBehaviour
         dialogueBox.SetActive(true);
         choicePanel.SetActive(false);
         playerChoices.Clear();
+        
+        if (playerMovementScript != null)
+        {
+            MuryotaisuController controller = playerMovementScript as MuryotaisuController;
+            if (controller == null)
+                controller = playerMovementScript.GetComponent<MuryotaisuController>();
+
+            if (controller != null)
+                controller.movementLocked = true;
+        }
+        
         StartCoroutine(ShowLine());
     }
 
@@ -236,6 +251,15 @@ public class DialogueManager : MonoBehaviour
     void EndDialogue()
     {
         continueIndicator.SetActive(false);
+        if (playerMovementScript != null)
+        {
+            MuryotaisuController controller = playerMovementScript as MuryotaisuController;
+            if (controller == null)
+                controller = playerMovementScript.GetComponent<MuryotaisuController>();
+
+            if (controller != null)
+                controller.movementLocked = false;
+        }
         
         // Save choices to GameProgress
         if (GameProgress.Instance != null)

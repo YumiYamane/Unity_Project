@@ -24,6 +24,8 @@ namespace Muryotaisu
 
         private CharacterController controller;
         private Vector3 moveDirection = Vector3.zero;
+        
+        public bool movementLocked = false;
 
         // Start is called before the first frame update
         void Start()
@@ -35,6 +37,16 @@ namespace Muryotaisu
         // Update is called once per frame
         void Update()
         {
+            if (movementLocked)
+            {
+                if (animator != null)
+                {
+                    animator.SetBool("walkFlag", false);
+                    animator.SetBool("jumpFlag", false);
+                    animator.SetBool("idleFlag", true);
+                }
+                return;
+            }
 
             // Smile
             if (Input.GetKey("q"))
