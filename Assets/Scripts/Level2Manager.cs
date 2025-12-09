@@ -33,6 +33,14 @@ public class Level2Manager : MonoBehaviour
     {
         startTime = Time.time;
         
+        // RESTORE PROGRESS IF RESUMING
+        SaveData save = SaveSystem.LoadGame();
+        if (save != null && save.currentLevel == 2 && GameProgress.Instance != null)
+        {
+            Debug.Log("Restoring Level 2 progress...");
+            SaveSystem.RestoreGameProgress(save);
+        }
+        
         // Initialize GameProgress
         if (GameProgress.Instance != null)
         {
@@ -131,6 +139,9 @@ public class Level2Manager : MonoBehaviour
             
             Debug.Log($"Level 2 Complete! Time: {completionTime:F1}s, Envelopes: {envelopesRead}/{totalEnvelopes}");
         }
+        
+        // AUTO-SAVE before transitioning
+        SaveSystem.SaveGame(nextSceneName, 3); // Level 3 is next
         
         // Load next scene
         SceneManager.LoadScene(nextSceneName);

@@ -24,6 +24,14 @@ public class Level3Manager : MonoBehaviour
     
     void Start()
     {
+        // RESTORE PROGRESS IF RESUMING
+        SaveData save = SaveSystem.LoadGame();
+        if (save != null && save.currentLevel == 3 && GameProgress.Instance != null)
+        {
+            Debug.Log("Restoring Level 3 progress...");
+            SaveSystem.RestoreGameProgress(save);
+        }
+        
         // Auto-find components if not assigned
         if (koCuriosity == null)
         {
@@ -51,8 +59,8 @@ public class Level3Manager : MonoBehaviour
         
         Debug.Log("Level 3 dialogue complete!");
         
-        // Save dialogue choices to GameProgress (already done in DialogueManager.EndDialogue())
-        // No time tracking needed - this is just a story moment
+        // AUTO-SAVE before final scene
+        SaveSystem.SaveGame(nextSceneName, 4); // Final scene is next
         
         // Start transition to final scene
         StartCoroutine(TransitionToFinalScene());

@@ -54,6 +54,14 @@ public class Level1Manager : MonoBehaviour
         timeRemaining = levelTimeLimit;
         startTime = Time.time;
         
+        // RESTORE PROGRESS IF RESUMING
+        SaveData save = SaveSystem.LoadGame();
+        if (save != null && save.currentLevel == 1)
+        {
+            Debug.Log("Restoring Level 1 progress...");
+            // Level 1 always starts fresh, but we track it's a resume
+        }
+        
         // Initialize UI
         UpdateColorCounter();
         UpdateTimer();
@@ -198,13 +206,16 @@ public class Level1Manager : MonoBehaviour
             );
         }
     
+        // AUTO-SAVE before transitioning
+        SaveSystem.SaveGame(nextSceneName, 2); // Level 2 is next
+    
         // Show success message
         if (messageText != null)
         {
             messageText.gameObject.SetActive(true);
+            messageText.text = "All Stars Collected!\n\nYou've gathered them before dawn!";
+            messageText.color = Color.cyan;
         }
-    
-        yield return new WaitForSeconds(2f);
     
         // Fade out to black (going to next level)
         if (fadePanel != null)

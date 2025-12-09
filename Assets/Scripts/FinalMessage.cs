@@ -1,42 +1,29 @@
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.SceneManagement;
 using TMPro;
 using System.Collections;
-using System.Collections.Generic;
 
 public class FinalMessage : MonoBehaviour
 {
-    [Header("UI References - Page 1 (Message)")]
-    public GameObject messagePage;
+    [Header("Page 1 - Message")]
     public TextMeshProUGUI titleText;
     public TextMeshProUGUI messageText;
     public Button continueButton1;
     
-    [Header("UI References - Page 2 (Stats)")]
-    public GameObject statsPage;
+    [Header("Page 2 - Stats")]
     public TextMeshProUGUI statsTitle;
     public TextMeshProUGUI statsText;
     public Button continueButton2;
     
     [Header("Settings")]
     public float typingSpeed = 0.05f;
-    public string mainMenuScene = "Main Menu"; 
     public float level1TimeLimit = 180f;
     public float level2ExpectedTime = 120f;
     
     private string fullMessage = "";
-    private bool onStatsPage = false;
     
     void Start()
     {
-        // Setup pages
-        if (messagePage != null)
-            messagePage.SetActive(true);
-        
-        if (statsPage != null)
-            statsPage.SetActive(false);
-        
         // Setup buttons
         if (continueButton1 != null)
         {
@@ -56,9 +43,9 @@ public class FinalMessage : MonoBehaviour
     IEnumerator RevealMessage()
     {
         // Fade in message page
-        CanvasGroup canvasGroup = messagePage.GetComponent<CanvasGroup>();
+        CanvasGroup canvasGroup = FinalSceneManager.Instance.messagePage.GetComponent<CanvasGroup>();
         if (canvasGroup == null)
-            canvasGroup = messagePage.AddComponent<CanvasGroup>();
+            canvasGroup = FinalSceneManager.Instance.messagePage.AddComponent<CanvasGroup>();
         
         canvasGroup.alpha = 0f;
         float elapsed = 0f;
@@ -93,58 +80,35 @@ public class FinalMessage : MonoBehaviour
     
     void OnContinueToStats()
     {
-        StartCoroutine(TransitionToStatsPage());
+        if (continueButton1 != null)
+            continueButton1.interactable = false;
+        
+        if (FinalSceneManager.Instance != null)
+        {
+            FinalSceneManager.Instance.TransitionToStatsPage();
+        }
     }
     
-    IEnumerator TransitionToStatsPage()
+    public void DisplayStatsOnPage()
     {
-        // Fade out message page
-        CanvasGroup messageCanvas = messagePage.GetComponent<CanvasGroup>();
-        if (messageCanvas != null)
-        {
-            float elapsed = 0f;
-            while (elapsed < 0.5f)
-            {
-                elapsed += Time.deltaTime;
-                messageCanvas.alpha = 1f - (elapsed / 0.5f);
-                yield return null;
-            }
-        }
-        
-        // Hide message page
-        messagePage.SetActive(false);
-        
-        // Show stats page
-        statsPage.SetActive(true);
-        
-        // Fade in stats page
-        CanvasGroup statsCanvas = statsPage.GetComponent<CanvasGroup>();
-        if (statsCanvas == null)
-            statsCanvas = statsPage.AddComponent<CanvasGroup>();
-        
-        statsCanvas.alpha = 0f;
-        float elapsed2 = 0f;
-        while (elapsed2 < 0.5f)
-        {
-            elapsed2 += Time.deltaTime;
-            statsCanvas.alpha = elapsed2 / 0.5f;
-            yield return null;
-        }
-        
-        yield return new WaitForSeconds(0.3f);
-        
-        // Display stats
         DisplayStats();
         
-        yield return new WaitForSeconds(0.5f);
-        
-        // Show second continue button
+        // Show second continue button after stats are displayed
         if (continueButton2 != null)
         {
             continueButton2.gameObject.SetActive(true);
         }
+    }
+    
+    void OnFinalContinue()
+    {
+        if (continueButton2 != null)
+            continueButton2.interactable = false;
         
-        onStatsPage = true;
+        if (FinalSceneManager.Instance != null)
+        {
+            FinalSceneManager.Instance.ReturnToMainMenu();
+        }
     }
     
     void GeneratePersonalizedMessage()
@@ -388,16 +352,5 @@ public class FinalMessage : MonoBehaviour
         stats += $"Time: {minutes}m {seconds}s\n";
         
         statsText.text = stats;
-    }
-    
-    void OnFinalContinue()
-    {
-        // #if UNITY_EDITOR
-        //     UnityEditor.EditorApplication.isPlaying = false;
-        // #else
-        //     Application.Quit();
-        // #endif
-        
-        SceneManager.LoadScene(mainMenuScene);
     }
 }
