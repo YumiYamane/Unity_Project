@@ -10,7 +10,7 @@ namespace Muryotaisu
 
         public float speed = 2; // Walking speed
         public float jumpSpeed = 2; // Jump speed
-        public float gravity = 1; //gravity
+        public float gravity = 3; //gravity
 
         public float rotas = 5; // Speed of rotation
 
@@ -82,6 +82,7 @@ namespace Muryotaisu
                     animator.SetBool("jumpFlag", true);
                     animator.SetBool("walkFlag", false);
                     animator.SetBool("idleFlag", false);
+                    moveDirection.y = jumpSpeed;
                 } else if ((Input.GetKey("up")) || (Input.GetKey("right")) || (Input.GetKey("down")) || (Input.GetKey("left"))|| Input.GetKey("w") || Input.GetKey("d") || Input.GetKey("s") || Input.GetKey("a"))
                 {
                     animator.SetBool("jumpFlag", false);
@@ -99,44 +100,37 @@ namespace Muryotaisu
                     animator.SetBool("walkFlag", false);
                     animator.SetBool("idleFlag", true);
                 }
+            }
+            
+            float h = Input.GetAxisRaw("Horizontal");
+            float v = Input.GetAxisRaw("Vertical");
 
-                float h = Input.GetAxisRaw("Horizontal");
-                float v = Input.GetAxisRaw("Vertical");
+            // direction based on camera orientation
+            Vector3 camForward = Camera.main.transform.forward;
+            Vector3 camRight = Camera.main.transform.right;
 
-                // direction based on camera orientation
-                Vector3 camForward = Camera.main.transform.forward;
-                Vector3 camRight = Camera.main.transform.right;
+            // remove vertical tilt
+            camForward.y = 0;
+            camRight.y = 0;
 
-                // remove vertical tilt
-                camForward.y = 0;
-                camRight.y = 0;
+            camForward.Normalize();
+            camRight.Normalize();
 
-                camForward.Normalize();
-                camRight.Normalize();
+            // final movement direction
+            Vector3 moveDir = (camForward * v + camRight * h).normalized;
 
-                // final movement direction
-                Vector3 moveDir = (camForward * v + camRight * h).normalized;
+            if (moveDir.magnitude > 0.1f)
+            {
+                // rotate player toward movement direction
+                Quaternion targetRot = Quaternion.LookRotation(moveDir);
+                transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, rotas * Time.deltaTime);
 
-                if (moveDir.magnitude > 0.1f)
-                {
-                    // rotate player toward movement direction
-                    Quaternion targetRot = Quaternion.LookRotation(moveDir);
-                    transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, rotas * Time.deltaTime);
-
-                    // move player
-                    controller.Move(moveDir * speed * Time.deltaTime);
-                }
-    
-                if (Input.GetKeyDown("space"))
-                {
-                    moveDirection.y = jumpSpeed;
-                }
-
+                // move player
+                controller.Move(moveDir * speed * Time.deltaTime);
             }
 
             moveDirection.y -= gravity * Time.deltaTime;
             controller.Move(moveDirection * Time.deltaTime);
-
         }
     }
 

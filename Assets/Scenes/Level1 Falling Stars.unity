@@ -1569,6 +1569,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: fd472472335a5d34caf99825a905ca87, type: 2}
+    - target: {fileID: 2417772026295376521, guid: a4b094a1121a3494faf58d5fde5ff54d, type: 3}
+      propertyPath: gravity
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 5764900390875015803, guid: a4b094a1121a3494faf58d5fde5ff54d, type: 3}
       propertyPath: fadePanel
       value: 
