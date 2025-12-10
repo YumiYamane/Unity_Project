@@ -184,6 +184,9 @@ public class Level1Manager : MonoBehaviour
     {
         if (levelComplete) yield break;
         levelComplete = true;
+        
+        if (timerText != null)
+            timerText.gameObject.SetActive(false);
     
         Debug.Log("Level 1 Complete!");
     
@@ -218,12 +221,12 @@ public class Level1Manager : MonoBehaviour
         SaveSystem.SaveGame(nextSceneName, 2); // Level 2 is next
     
         // Show success message
-        if (messageText != null)
-        {
-            messageText.gameObject.SetActive(true);
-            messageText.text = "All Stars Collected!\n\nYou've gathered them before dawn!";
-            messageText.color = Color.cyan;
-        }
+        // if (messageText != null)
+        // {
+        //     messageText.gameObject.SetActive(true);
+        //     messageText.text = "All Stars Collected!\n\nYou've gathered them before dawn!";
+        //     messageText.color = Color.cyan;
+        // }
     
         // Fade out to black (going to next level)
         if (fadePanel != null)

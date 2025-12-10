@@ -67,15 +67,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   collectedColors: []
-  totalColors: 5
   collectEffect: {fileID: 7097213659380836345, guid: 7100c11b6daef964b95e0738ea82fdc3, type: 3}
   collectSound: {fileID: 8300000, guid: 2f387c34043ee0f4ea0e41cf520c7dce, type: 3}
-  colorCounterText: {fileID: 0}
-  starSpawner: {fileID: 0}
-  fadePanel: {fileID: 0}
-  messageText: {fileID: 0}
-  fadeDuration: 2
-  waitBeforeNextLevel: 3
+  level1Manager: {fileID: 0}
 --- !u!1001 &6018554725736904775
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -128,6 +122,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: fd472472335a5d34caf99825a905ca87, type: 2}
+    - target: {fileID: -6503083162544785926, guid: 14df923b9101bb14abca861595b99a5f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 9f49074afb7769b49b0198bcd18a29f6, type: 2}
     - target: {fileID: -5484086988388651146, guid: 14df923b9101bb14abca861595b99a5f, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -140,6 +138,14 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 4e5eba59f08ff9f4e9fe9b539f7e69ca, type: 2}
+    - target: {fileID: 4481395683357958783, guid: 14df923b9101bb14abca861595b99a5f, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5241284212654878085, guid: 14df923b9101bb14abca861595b99a5f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: fd472472335a5d34caf99825a905ca87, type: 2}
     - target: {fileID: 5866666021909216657, guid: 14df923b9101bb14abca861595b99a5f, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -219,6 +225,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 2
   jumpSpeed: 2
-  gravity: 1
+  gravity: 3
   rotas: 5
   startKocchi: 2
+  movementLocked: 0
