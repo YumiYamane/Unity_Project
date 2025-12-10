@@ -312,7 +312,7 @@ public class FinalMessage : MonoBehaviour
         string stats = "";
         
         // Level 1 stats
-        stats += "✦ Falling Stars ✦\n\n";
+        stats += "Falling Stars\n\n";
         stats += $"Stars Collected: {GameProgress.Instance.starsCollected} / {GameProgress.Instance.totalStars}\n";
         
         int l1Minutes = Mathf.FloorToInt(GameProgress.Instance.level1CompletionTime / 60f);
@@ -322,7 +322,7 @@ public class FinalMessage : MonoBehaviour
         stats += "\n";
         
         // Level 2 stats
-        stats += "✦ Place of Reunion ✦\n\n";
+        stats += "Place of Reunion\n\n";
         stats += $"Envelopes Found: {GameProgress.Instance.envelopesFound} / {GameProgress.Instance.totalEnvelopes}\n";
         
         int l2Minutes = Mathf.FloorToInt(GameProgress.Instance.level2CompletionTime / 60f);
@@ -337,14 +337,14 @@ public class FinalMessage : MonoBehaviour
         stats += "\n";
         
         // Level 3 stats
-        stats += "✦ Echo of the Light ✦\n\n";
+        stats += "Echo of the Light\n\n";
         stats += $"Dialogue Choices: {GameProgress.Instance.dialogueChoices.Count}\n";
         stats += $"Your Path: {GameProgress.Instance.GetPlayerPersonality()}\n";
         
         stats += "\n";
         
         // Total time
-        stats += "✦ Total Journey ✦\n\n";
+        stats += "Total Journey\n\n";
         float totalTime = GameProgress.Instance.level1CompletionTime + 
                          GameProgress.Instance.level2CompletionTime;
         int minutes = Mathf.FloorToInt(totalTime / 60f);

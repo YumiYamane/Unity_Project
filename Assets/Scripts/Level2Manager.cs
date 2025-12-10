@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
+using Muryotaisu;
 
 public class Level2Manager : MonoBehaviour
 {
@@ -14,10 +15,11 @@ public class Level2Manager : MonoBehaviour
     public GameObject cave;
     public AudioSource audioSource;
     public AudioClip cauldronSound;
+    public MonoBehaviour playerMovementScript;
     
     [Header("Scene Transition")]
     public string nextSceneName = "Level3 Echo of the Light";
-    public float waitTimeAfterMusic = 3f;
+    public float waitTimeAfterMusic = 26f;
     
     private int envelopesRead = 0;
     private float startTime;
@@ -98,6 +100,16 @@ public class Level2Manager : MonoBehaviour
             return;
         }
         
+        if (playerMovementScript != null)
+        {
+            MuryotaisuController controller = playerMovementScript as MuryotaisuController;
+            if (controller == null)
+                controller = playerMovementScript.GetComponent<MuryotaisuController>();
+
+            if (controller != null)
+                controller.movementLocked = true;
+        }
+        
         StartCoroutine(PlayCauldronSequence());
     }
     
@@ -108,6 +120,12 @@ public class Level2Manager : MonoBehaviour
         musicPlayed = true;
         
         Debug.Log("Playing cauldron sequence...");
+        
+        // Pause background music
+        if (MusicManager.Instance != null)
+        {
+            MusicManager.Instance.PauseMusic();
+        }
         
         // Play music
         if (audioSource != null && cauldronSound != null)
@@ -123,6 +141,12 @@ public class Level2Manager : MonoBehaviour
         
         // Wait for music to finish
         yield return new WaitForSeconds(waitTimeAfterMusic);
+        
+        // Resume background music
+        if (MusicManager.Instance != null)
+        {
+            MusicManager.Instance.ResumeMusic();
+        }
         
         // Calculate completion time
         float completionTime = Time.time - startTime;
