@@ -32,6 +32,28 @@ public class FinalSceneManager : MonoBehaviour
         
         if (statsPage != null)
             statsPage.SetActive(false);
+        
+        CanvasGroup messageCanvas = messagePage.GetComponent<CanvasGroup>();
+        if (messageCanvas == null)
+            messageCanvas = messagePage.AddComponent<CanvasGroup>();
+
+        messageCanvas.alpha = 0f;
+        StartCoroutine(FadeInMessageText(messageCanvas, 1.2f));
+    }
+    
+    public IEnumerator FadeInMessageText(CanvasGroup canvas, float duration)
+    {
+        canvas.alpha = 0f;
+
+        float elapsed = 0f;
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            canvas.alpha = Mathf.Lerp(0f, 1f, elapsed / duration);
+            yield return null;
+        }
+
+        canvas.alpha = 1f;
     }
     
     public void TransitionToStatsPage()
