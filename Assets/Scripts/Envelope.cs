@@ -3,27 +3,97 @@ using UnityEngine;
 public class Envelope : MonoBehaviour
 {
     [TextArea(2, 4)]
-    public string noteText; 
+    public string noteText;
+
+    public int envelopeIndex;
+
+    public EnvelopeType envelopeType = EnvelopeType.Normal;
+
+    // Normal flow
+    public Envelope nextEnvelope;
+
+    // Branch flow
+    public Envelope goodEnvelope;
+    public Envelope badEnvelope;
+
+    public GameObject mirrorPrefab; // Only used by BAD envelopes
     
-    public int envelopeIndex; // 0, 1, 2, 3, 4
-    public Envelope nextEnvelope; // reference to the next envelope in sequence
+    private bool waitingForClose = false;
     
-    private void Start() {
-        // Hide all envelopes except the first one
-        if (envelopeIndex != 0) {
+    [Header("Choice Linking")]
+    public Envelope pairedEnvelope;
+
+    private void Start()
+    {
+        if (envelopeIndex != 0)
             gameObject.SetActive(false);
-        }
     }
-    
-    public void Collect() {
+
+    public void Collect()
+    {
         EnvelopeUI.Instance.Show(noteText);
         Level2Manager.Instance.ReadEnvelope(noteText);
-        
-        // Reveal next envelope
-        if (nextEnvelope != null) {
-            nextEnvelope.gameObject.SetActive(true);
+
+        switch (envelopeType)
+        {
+            case EnvelopeType.Normal:
+                RevealNext();
+                break;
+
+            case EnvelopeType.Branch:
+                waitingForClose = true;
+                EnvelopeUI.OnEnvelopeClosed += OnEnvelopeClosed;
+                break;
+
+            case EnvelopeType.Good:
+                if (pairedEnvelope != null)
+                    pairedEnvelope.gameObject.SetActive(false);
+                RevealNext();
+                break;
+
+            case EnvelopeType.Bad:
+                TriggerMirror();
+                break;
         }
-        
+
         Destroy(gameObject);
+    }
+    
+    void OnEnvelopeClosed()
+    {
+        if (!waitingForClose) return;
+
+        waitingForClose = false;
+        EnvelopeUI.OnEnvelopeClosed -= OnEnvelopeClosed;
+
+        RevealBranch();
+    }
+
+    void RevealNext()
+    {
+        if (nextEnvelope != null)
+            nextEnvelope.gameObject.SetActive(true);
+    }
+
+    void RevealBranch()
+    {
+        if (ChoiceMessageUI.Instance != null)
+        {
+            ChoiceMessageUI.Instance.Show(
+                "Two paths unfold before you.\nOnly one carries the true message."
+            );
+        }
+
+        if (goodEnvelope != null)
+            goodEnvelope.gameObject.SetActive(true);
+
+        if (badEnvelope != null)
+            badEnvelope.gameObject.SetActive(true);
+    }
+
+    void TriggerMirror()
+    {
+        if (mirrorPrefab != null)
+            Instantiate(mirrorPrefab, transform.position + Vector3.forward * 1f, Quaternion.identity);
     }
 }

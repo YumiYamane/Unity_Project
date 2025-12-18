@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using System;
 
 public class EnvelopeUI : MonoBehaviour
 {
@@ -7,6 +8,7 @@ public class EnvelopeUI : MonoBehaviour
 
     public GameObject panel;
     public TMP_Text text;
+    public static event Action OnEnvelopeClosed;
 
     void Awake() {
         Instance = this;
@@ -21,5 +23,7 @@ public class EnvelopeUI : MonoBehaviour
     public void Hide() {
         panel.SetActive(false);
         Time.timeScale = 1f;
+        
+        OnEnvelopeClosed?.Invoke();
     }
 }
