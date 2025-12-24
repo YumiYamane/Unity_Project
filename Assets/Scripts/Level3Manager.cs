@@ -63,7 +63,16 @@ public class Level3Manager : MonoBehaviour
         SaveSystem.SaveGame(nextSceneName, 4); // Final scene is next
         
         // Start transition to final scene
-        StartCoroutine(TransitionToFinalScene());
+        // StartCoroutine(TransitionToFinalScene());
+        
+        if (FateWheelManager.Instance != null)
+        {
+            FateWheelManager.Instance.ShowWheel();
+        }
+        else
+        {
+            Debug.LogError("FateWheelManager not found!");
+        }
     }
     
     IEnumerator TransitionToFinalScene()

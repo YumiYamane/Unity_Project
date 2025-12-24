@@ -6,18 +6,9 @@
   <component name="ChangeListManager">
     <list default="true" id="b80190d2-ba0f-4520-a3c4-e7ff7dd8939d" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.My project/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.My project/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/BOXOPHOBIC/Skybox Cubemap Extended/Demo/Materials/Skybox Cubemap Extended Night.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/BOXOPHOBIC/Skybox Cubemap Extended/Demo/Materials/Skybox Cubemap Extended Night.mat" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Materials/EyeColor.mat" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Materials/EyeColor.mat.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Materials/EyeLash.mat" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Materials/EyeLash.mat.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Materials/StarsSkybox.mat" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Materials/StarsSkybox.mat.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Level2 Place of Reunion.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Level2 Place of Reunion.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Envelope.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Envelope.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/EnvelopeUI.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/EnvelopeUI.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Level3 Echo of the Light.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Level3 Echo of the Light.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/DialogueManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/DialogueManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level3Manager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level3Manager.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -169,7 +160,11 @@
       <workItem from="1765990180340" duration="2506000" />
       <workItem from="1766039458775" duration="3299000" />
       <workItem from="1766046384504" duration="355000" />
-      <workItem from="1766049962339" duration="831000" />
+      <workItem from="1766049962339" duration="1033000" />
+      <workItem from="1766293607168" duration="3142000" />
+      <workItem from="1766416213586" duration="5751000" />
+      <workItem from="1766583121738" duration="1222000" />
+      <workItem from="1766589452941" duration="1381000" />
     </task>
     <servers />
   </component>

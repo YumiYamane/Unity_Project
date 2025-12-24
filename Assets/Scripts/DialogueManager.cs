@@ -251,15 +251,15 @@ public class DialogueManager : MonoBehaviour
     void EndDialogue()
     {
         continueIndicator.SetActive(false);
-        if (playerMovementScript != null)
-        {
-            MuryotaisuController controller = playerMovementScript as MuryotaisuController;
-            if (controller == null)
-                controller = playerMovementScript.GetComponent<MuryotaisuController>();
-
-            if (controller != null)
-                controller.movementLocked = false;
-        }
+        // if (playerMovementScript != null)
+        // {
+        //     MuryotaisuController controller = playerMovementScript as MuryotaisuController;
+        //     if (controller == null)
+        //         controller = playerMovementScript.GetComponent<MuryotaisuController>();
+        //
+        //     if (controller != null)
+        //         controller.movementLocked = false;
+        // }
         
         // Save choices to GameProgress
         if (GameProgress.Instance != null)
