@@ -106,7 +106,7 @@ public class FateWheelManager : MonoBehaviour
         GameProgress.Instance.dialogueChoices.Clear();
         GameProgress.Instance.level3CompletionTime = 0f;
 
-        SaveSystem.SaveGame("Level2", 2);
+        SaveSystem.SaveGame("Level2 Place of Reunion", 2);
         UnityEngine.SceneManagement.SceneManager.LoadScene("Level2 Place of Reunion");
     }
 

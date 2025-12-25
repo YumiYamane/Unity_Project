@@ -10,7 +10,7 @@ namespace Muryotaisu
 
         public float speed = 2; // Walking speed
         public float jumpSpeed = 2; // Jump speed
-        public float gravity = 3; //gravity
+        public float gravity = 3; // gravity
 
         public float rotas = 5; // Speed of rotation
 
@@ -26,6 +26,11 @@ namespace Muryotaisu
         private Vector3 moveDirection = Vector3.zero;
         
         public bool movementLocked = false;
+        
+        // Wind
+        private Vector3 windDir = Vector3.zero;
+        private float windStrength = 0f;
+        private Vector3 windVelocity;
 
         // Start is called before the first frame update
         void Start()
@@ -116,22 +121,51 @@ namespace Muryotaisu
             camForward.Normalize();
             camRight.Normalize();
 
-            // final movement direction
-            Vector3 moveDir = (camForward * v + camRight * h).normalized;
-
-            if (moveDir.magnitude > 0.1f)
+            // final movement direction (player's intended direction)
+            Vector3 playerIntendedDir = (camForward * v + camRight * h).normalized;
+            
+            // Calculate wind effect on horizontal plane
+            Vector3 windEffect = windDir.normalized * windStrength;
+            windEffect.y = 0; // Keep wind horizontal only
+            
+            // Combine player movement with wind
+            Vector3 finalMovement = Vector3.zero;
+            
+            if (playerIntendedDir.magnitude > 0.1f)
             {
-                // rotate player toward movement direction
-                Quaternion targetRot = Quaternion.LookRotation(moveDir);
+                // Player is trying to move - combine their speed with wind
+                finalMovement = (playerIntendedDir * speed + windEffect) * Time.deltaTime;
+                
+                // Rotate player toward their INTENDED direction (not the final movement)
+                // This makes it feel like they're struggling against or being helped by wind
+                Quaternion targetRot = Quaternion.LookRotation(playerIntendedDir);
                 transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, rotas * Time.deltaTime);
-
-                // move player
-                controller.Move(moveDir * speed * Time.deltaTime);
+                
+                // Apply the combined horizontal movement
+                controller.Move(finalMovement);
+            }
+            else if (windStrength > 0.1f)
+            {
+                // Player is idle - wind pushes them slowly
+                finalMovement = windEffect * Time.deltaTime;
+                controller.Move(finalMovement);
             }
 
+            // Apply gravity separately
             moveDirection.y -= gravity * Time.deltaTime;
-            controller.Move(moveDirection * Time.deltaTime);
+            controller.Move(new Vector3(0, moveDirection.y, 0) * Time.deltaTime);
+        }
+        
+        public void EnterWind(Vector3 dir, float strength)
+        {
+            windDir = dir;
+            windStrength = strength;
+        }
+
+        public void ExitWind()
+        {
+            windDir = Vector3.zero;
+            windStrength = 0f;
         }
     }
-
 }

@@ -27,8 +27,8 @@ public class StarSpawner : MonoBehaviour
         int index = Random.Range(0, starPrefabs.Length);
         GameObject star = Instantiate(starPrefabs[index], pos, Quaternion.identity);
         
-        // Destroy after 10 seconds if not collected
-        Destroy(star, 10f);
+        // Destroy after 3 seconds if not collected
+        Destroy(star, 3f);
     }
     
     public void StopSpawning()

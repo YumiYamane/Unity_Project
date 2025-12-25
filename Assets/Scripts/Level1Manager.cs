@@ -27,6 +27,9 @@ public class Level1Manager : MonoBehaviour
     public Color nightColor = new Color(0.2f, 0.2f, 0.4f); // Dark blue
     public Color dayColor = Color.white; // Bright white
     
+    [Header("Environment")]
+    public WindZone windZone;
+    
     [Header("Scene Transition")]
     public float fadeDuration = 2f;
     public float waitBeforeNextLevel = 2f;
@@ -125,6 +128,12 @@ public class Level1Manager : MonoBehaviour
                 -30f,
                 0f
             );
+        }
+        
+        // Increase wind slightly near dawn
+        if (windZone != null)
+        {
+            windZone.windStrength = Mathf.Lerp(5f, 10f, progress);
         }
     }
     
