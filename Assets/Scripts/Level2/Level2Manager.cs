@@ -127,6 +127,16 @@ public class Level2Manager : MonoBehaviour
             MusicManager.Instance.PauseMusic();
         }
         
+        // Make Hikari face the gamer and dance
+        if (playerMovementScript != null)
+        {
+            MuryotaisuController controller =
+                playerMovementScript.GetComponent<MuryotaisuController>();
+
+            if (controller != null)
+                controller.FaceCameraAndDance();
+        }
+        
         // Play music
         if (audioSource != null && cauldronSound != null)
         {

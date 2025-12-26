@@ -44,7 +44,7 @@ namespace Muryotaisu
         {
             if (movementLocked)
             {
-                if (animator != null)
+                if (animator != null && !animator.GetBool("danceFlag"))
                 {
                     animator.SetBool("walkFlag", false);
                     animator.SetBool("jumpFlag", false);
@@ -166,6 +166,42 @@ namespace Muryotaisu
         {
             windDir = Vector3.zero;
             windStrength = 0f;
+        }
+        
+        public void FaceCameraAndDance()
+        {
+            if (animator != null)
+            {
+                animator.SetBool("walkFlag", false);
+                animator.SetBool("jumpFlag", false);
+                animator.SetBool("idleFlag", false);
+                animator.SetBool("danceFlag", true);
+            }
+
+            StartCoroutine(FaceCameraSmoothly());
+        }
+
+        private IEnumerator FaceCameraSmoothly()
+        {
+            Transform cam = Camera.main.transform;
+
+            while (true)
+            {
+                Vector3 lookDir = cam.position - transform.position;
+                lookDir.y = 0f; // keep upright
+
+                if (lookDir.sqrMagnitude > 0.001f)
+                {
+                    Quaternion targetRot = Quaternion.LookRotation(lookDir);
+                    transform.rotation = Quaternion.Slerp(
+                        transform.rotation,
+                        targetRot,
+                        Time.deltaTime * rotas
+                    );
+                }
+
+                yield return null;
+            }
         }
     }
 }
