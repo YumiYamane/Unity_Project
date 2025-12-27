@@ -57,21 +57,22 @@ public class Level3Manager : MonoBehaviour
         if (dialogueComplete) return;
         dialogueComplete = true;
         
-        Debug.Log("Level 3 dialogue complete!");
+        Debug.Log("Level 3 dialogue complete! Opening Fate Wheels...");
         
-        // AUTO-SAVE before final scene
-        SaveSystem.SaveGame(nextSceneName, 4); // Final scene is next
+        // AUTO-SAVE before fate wheels
+        SaveSystem.SaveGame("Level3 Echo of the Light", 3);
         
-        // Start transition to final scene
-        // StartCoroutine(TransitionToFinalScene());
-        
-        if (FateWheelManager.Instance != null)
+        // Show the three-wheel fate system
+        if (ThreeWheelFateManager.Instance != null)
         {
-            FateWheelManager.Instance.ShowWheel();
+            ThreeWheelFateManager.Instance.ShowWheel();
         }
         else
         {
-            Debug.LogError("FateWheelManager not found!");
+            Debug.LogError("ThreeWheelFateManager not found! Falling back to direct scene transition.");
+            // Fallback: go directly to final scene
+            SaveSystem.SaveGame(nextSceneName, 4);
+            SceneManager.LoadScene(nextSceneName);
         }
     }
     
@@ -79,10 +80,9 @@ public class Level3Manager : MonoBehaviour
     {
         Debug.Log("Starting transition to Final Scene...");
         
-        // Wait a moment
         yield return new WaitForSeconds(waitAfterDialogue);
         
-        // Fade out (get canvas group from DialogueBox)
+        // Fade out effect (optional)
         CanvasGroup canvasGroup = null;
         if (dialogueManager != null && dialogueManager.dialogueBox != null)
         {
@@ -107,7 +107,6 @@ public class Level3Manager : MonoBehaviour
         
         yield return new WaitForSeconds(0.5f);
         
-        // Load next scene
         Debug.Log($"Loading scene: {nextSceneName}");
         SceneManager.LoadScene(nextSceneName);
     }
