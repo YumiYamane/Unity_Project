@@ -3,46 +3,50 @@ using UnityEngine;
 public class StarSpawner : MonoBehaviour
 {
     public GameObject[] starPrefabs;
+    public GameObject meteorPrefab;
+
     public float spawnAreaSize = 5f;
     public float spawnInterval = 2f;
     public float spawnHeight = 5f;
-    
+
+    [Range(0f, 1f)]
+    public float meteorChance = 0.30f; // 30% chance to spawn meteor
+
     private bool isSpawning = true;
-    
+
     void Start()
     {
-        InvokeRepeating(nameof(SpawnStar), 1f, spawnInterval);
+        InvokeRepeating(nameof(SpawnObject), 1f, spawnInterval);
     }
-    
-    void SpawnStar()
+
+    void SpawnObject()
     {
         if (!isSpawning) return;
-        
+
         Vector3 pos = new Vector3(
             Random.Range(-spawnAreaSize, spawnAreaSize),
             spawnHeight,
             Random.Range(-spawnAreaSize, spawnAreaSize)
         );
-        
-        int index = Random.Range(0, starPrefabs.Length);
-        GameObject star = Instantiate(starPrefabs[index], pos, Quaternion.identity);
-        
-        // Destroy after 3 seconds if not collected
-        Destroy(star, 3f);
+
+        bool spawnMeteor = Random.value < meteorChance;
+
+        if (spawnMeteor && meteorPrefab != null)
+        {
+            GameObject meteor = Instantiate(meteorPrefab, pos, Quaternion.identity);
+            Destroy(meteor, 6f);
+        }
+        else
+        {
+            int index = Random.Range(0, starPrefabs.Length);
+            GameObject star = Instantiate(starPrefabs[index], pos, Quaternion.identity);
+            Destroy(star, 3f);
+        }
     }
-    
+
     public void StopSpawning()
     {
         isSpawning = false;
-        CancelInvoke(nameof(SpawnStar));
-    }
-    
-    public void StartSpawning()
-    {
-        if (!isSpawning)
-        {
-            isSpawning = true;
-            InvokeRepeating(nameof(SpawnStar), 0f, spawnInterval);
-        }
+        CancelInvoke(nameof(SpawnObject));
     }
 }

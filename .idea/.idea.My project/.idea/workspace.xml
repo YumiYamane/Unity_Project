@@ -6,11 +6,26 @@
   <component name="ChangeListManager">
     <list default="true" id="b80190d2-ba0f-4520-a3c4-e7ff7dd8939d" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.My project/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.My project/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Mryotaisu/Animators/Muryotaisu.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Mryotaisu/Animators/Muryotaisu.controller" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Materials/EnvelopeMat.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Materials/EnvelopeMat.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Mirror.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Mirror.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Level1 Falling Stars.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Level1 Falling Stars.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Level2 Place of Reunion.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Level2 Place of Reunion.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Level3 Echo of the Light.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Level3 Echo of the Light.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level3/Level3Manager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level3/Level3Manager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level1/Level1Manager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level1/Level1Manager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level1/StarCollector.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level1/StarCollector.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level1/StarSpawner.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level1/StarSpawner.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level1/WindZone.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level1/WindZone.cs.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level2/ChoiceMessageUI.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level2/ChoiceMessageUI.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level2/Envelope.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level2/Envelope.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level2/EnvelopeCollector.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level2/EnvelopeCollector.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level2/Level2Manager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level2/Level2Manager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level2/Mirror.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level2/Mirror.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level3/ThreeWheelFateManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level3/ThreeWheelFateManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/wheel 1.PNG" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/wheel 1.PNG.meta" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/wheel.PNG" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/wheel.PNG" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/TagManager.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/TagManager.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -21,11 +36,9 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Cauldron.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Level1Manager.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/New Terrain 1.asset" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Level2/River.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/MusicManager.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Assets/Scripts/StarSpawner.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Assets/Scripts/WindZone.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Library/PackageCache/com.unity.render-pipelines.universal@ec146228694a/Shaders/Lit.shader" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
@@ -173,7 +186,12 @@
       <workItem from="1766682808974" duration="5264000" />
       <workItem from="1766731087768" duration="3385000" />
       <workItem from="1766741673008" duration="286000" />
-      <workItem from="1766814314686" duration="609000" />
+      <workItem from="1766814314686" duration="4086000" />
+      <workItem from="1766819971883" duration="2333000" />
+      <workItem from="1766823696894" duration="5007000" />
+      <workItem from="1766834369062" duration="1843000" />
+      <workItem from="1766836790539" duration="5741000" />
+      <workItem from="1766846189288" duration="5604000" />
     </task>
     <servers />
   </component>

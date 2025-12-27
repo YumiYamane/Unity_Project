@@ -8,6 +8,19 @@ public class Mirror : MonoBehaviour
     public float pullDuration = 3f;
 
     private bool activated = false;
+    
+    [Header("Audio")]
+    public AudioSource audioSource;
+    public AudioClip appearFailSound;
+    
+    void OnEnable()
+    {
+        if (audioSource == null)
+            audioSource = GetComponent<AudioSource>();
+
+        if (audioSource != null && appearFailSound != null)
+            audioSource.PlayOneShot(appearFailSound);
+    }
 
     private void OnTriggerEnter(Collider other)
     {

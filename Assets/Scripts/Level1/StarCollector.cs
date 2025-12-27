@@ -49,5 +49,24 @@ public class StarCollector : MonoBehaviour
             // Destroy star
             Destroy(other.gameObject);
         }
+        
+        if (other.CompareTag("Meteor"))
+        {
+            Debug.Log("Meteor collected! Stars reset!");
+
+            if (level1Manager != null)
+                level1Manager.OnMeteorCollected();
+            
+            if (level1Manager != null && level1Manager.meteorHitSound != null)
+            {
+                AudioSource.PlayClipAtPoint(
+                    level1Manager.meteorHitSound,
+                    other.transform.position,
+                    0.8f
+                );
+            }
+
+            Destroy(other.gameObject);
+        }
     }
 }

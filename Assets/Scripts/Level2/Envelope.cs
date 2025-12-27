@@ -56,7 +56,7 @@ public class Envelope : MonoBehaviour
                 break;
         }
 
-        Destroy(gameObject);
+        gameObject.SetActive(false);
     }
     
     void OnEnvelopeClosed()

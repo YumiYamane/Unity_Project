@@ -40,6 +40,13 @@ public class Level1Manager : MonoBehaviour
     private float startTime;
     private bool levelComplete = false;
     private bool levelFailed = false;
+    
+    [Header("Audio")]
+    public AudioSource audioSource;
+
+    public AudioClip meteorHitSound;
+    public AudioClip levelCompleteSound;
+    public AudioClip levelFailSound;
 
     void Start()
     {
@@ -129,12 +136,6 @@ public class Level1Manager : MonoBehaviour
                 0f
             );
         }
-        
-        // Increase wind slightly near dawn
-        if (windZone != null)
-        {
-            windZone.windStrength = Mathf.Lerp(5f, 10f, progress);
-        }
     }
     
     public void OnStarCollected(string color)
@@ -154,6 +155,37 @@ public class Level1Manager : MonoBehaviour
         {
             StartCoroutine(LevelCompleteSequence());
         }
+    }
+    
+    public void OnMeteorCollected()
+    {
+        if (levelComplete || levelFailed) return;
+
+        // Reset star progress
+        if (starCollector != null)
+            starCollector.collectedColors.Clear();
+
+        if (GameProgress.Instance != null)
+            GameProgress.Instance.starsCollected = 0;
+
+        UpdateColorCounter();
+        
+        if (messageText != null)
+        {
+            StopAllCoroutines();
+            StartCoroutine(ShowMeteorWarning());
+        }
+    }
+
+    IEnumerator ShowMeteorWarning()
+    {
+        messageText.gameObject.SetActive(true);
+        messageText.text = "A Meteor Burned the Stars!\nProgress Lost";
+        messageText.color = Color.red;
+
+        yield return new WaitForSeconds(3f);
+
+        messageText.gameObject.SetActive(false);
     }
     
     void UpdateColorCounter()
@@ -207,6 +239,12 @@ public class Level1Manager : MonoBehaviour
 
             if (controller != null)
                 controller.movementLocked = true;
+        }
+        
+        // Play success sound
+        if (audioSource != null && levelCompleteSound != null)
+        {
+            audioSource.PlayOneShot(levelCompleteSound);
         }
     
         // Stop spawning stars
@@ -271,6 +309,12 @@ public class Level1Manager : MonoBehaviour
 
             if (controller != null)
                 controller.movementLocked = true;
+        }
+        
+        // Play failure sound
+        if (audioSource != null && levelFailSound != null)
+        {
+            audioSource.PlayOneShot(levelFailSound);
         }
     
         // Stop spawning

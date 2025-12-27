@@ -22,7 +22,15 @@ public class ThreeWheelFateManager : MonoBehaviour
         [HideInInspector] public bool isSpinning;
         [HideInInspector] public bool isCompleted;
         [HideInInspector] public WheelOutcome outcome;
+        
+        [Header("Audio")]
+        public AudioSource spinAudio;
+        public float minPitch = 0.8f;
+        public float maxPitch = 1.6f;
     }
+    
+    [Header("Audio")]
+    public AudioSource allGreenAudio;
 
     public enum WheelOutcome
     {
@@ -75,6 +83,12 @@ public class ThreeWheelFateManager : MonoBehaviour
             if (wheel.isSpinning && wheel.wheelTransform != null)
             {
                 wheel.wheelTransform.Rotate(0, 0, wheel.currentSpeed * Time.deltaTime);
+            }
+            
+            if (wheel.spinAudio != null)
+            {
+                float speed01 = Mathf.InverseLerp(0f, wheel3SpinSpeed + 200f, wheel.currentSpeed);
+                wheel.spinAudio.pitch = Mathf.Lerp(wheel.minPitch, wheel.maxPitch, speed01);
             }
         }
     }
@@ -214,8 +228,7 @@ public class ThreeWheelFateManager : MonoBehaviour
     public void SpinCurrentWheel()
     {
         WheelData currentWheel = wheels[currentWheelIndex];
-        
-        // Set speed based on wheel number
+
         float baseSpeed = 0f;
         switch (currentWheelIndex)
         {
@@ -223,31 +236,51 @@ public class ThreeWheelFateManager : MonoBehaviour
             case 1: baseSpeed = wheel2SpinSpeed; break;
             case 2: baseSpeed = wheel3SpinSpeed; break;
         }
-        
-        // Add random variation
+
         currentWheel.currentSpeed = baseSpeed + Random.Range(0, 200f);
         currentWheel.isSpinning = true;
-        
-        if (currentWheel.spinButton != null)
-            currentWheel.spinButton.interactable = false;
-        
-        if (currentWheel.stopButton != null)
-            currentWheel.stopButton.interactable = true;
-        
-        Debug.Log($"Wheel {currentWheelIndex + 1} spinning at speed: {currentWheel.currentSpeed}");
+
+        if (currentWheel.spinAudio != null)
+        {
+            currentWheel.spinAudio.pitch = currentWheel.minPitch;
+            currentWheel.spinAudio.volume = 1f;
+            currentWheel.spinAudio.Play();
+        }
+
+        currentWheel.spinButton.interactable = false;
+        currentWheel.stopButton.interactable = true;
     }
 
     public void StopCurrentWheel()
     {
         WheelData currentWheel = wheels[currentWheelIndex];
-        
+
         currentWheel.isSpinning = false;
         currentWheel.isCompleted = true;
-        
-        if (currentWheel.stopButton != null)
-            currentWheel.stopButton.interactable = false;
-        
+
+        if (currentWheel.spinAudio != null)
+        {
+            StartCoroutine(FadeOutSpinSound(currentWheel.spinAudio, 0.4f));
+        }
+
+        currentWheel.stopButton.interactable = false;
         DetermineOutcome(currentWheel, currentWheelIndex);
+    }
+
+    IEnumerator FadeOutSpinSound(AudioSource audio, float duration)
+    {
+        float startVolume = audio.volume;
+        float t = 0f;
+
+        while (t < duration)
+        {
+            t += Time.deltaTime;
+            audio.volume = Mathf.Lerp(startVolume, 0f, t / duration);
+            yield return null;
+        }
+
+        audio.Stop();
+        audio.volume = startVolume;
     }
 
     void DetermineOutcome(WheelData wheel, int wheelIndex)
@@ -294,15 +327,15 @@ public class ThreeWheelFateManager : MonoBehaviour
         switch (outcome)
         {
             case WheelOutcome.Green:
-                message = "The stars smile upon you!";
+                message = "You win!";
                 textColor = Color.green;
                 break;
             case WheelOutcome.Yellow:
-                message = "A second chance awaits...";
+                message = "A little bit more..";
                 textColor = new Color(1f, 0.8f, 0.2f); // Yellow-orange
                 break;
             case WheelOutcome.Red:
-                message = "Fate turns cold...";
+                message = "Try another game.";
                 textColor = Color.red;
                 break;
         }
@@ -335,7 +368,7 @@ public class ThreeWheelFateManager : MonoBehaviour
                 // All wheels passed! Go to Final Scene
                 Debug.Log("ALL WHEELS PASSED - Going to Final Scene!");
                 SaveSystem.SaveGame("Final Scene", 4);
-                UnityEngine.SceneManagement.SceneManager.LoadScene("Final Scene");
+                StartCoroutine(GoToFinalSceneAfterSound(10f)); 
             }
         }
         else if (outcome == WheelOutcome.Yellow)
@@ -350,6 +383,17 @@ public class ThreeWheelFateManager : MonoBehaviour
             Debug.Log("Red outcome - Returning to Level 1");
             ReturnToLevel1();
         }
+    }
+    
+    IEnumerator GoToFinalSceneAfterSound(float delay)
+    {
+        if (allGreenAudio != null)
+            allGreenAudio.Play();
+
+        yield return new WaitForSeconds(delay);
+
+        SaveSystem.SaveGame("Final Scene", 4);
+        UnityEngine.SceneManagement.SceneManager.LoadScene("Final Scene");
     }
 
     void ReturnToLevel1()

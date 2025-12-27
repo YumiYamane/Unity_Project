@@ -9,15 +9,24 @@ public class ChoiceMessageUI : MonoBehaviour
     public GameObject panel;
     public TMP_Text messageText;
     public float displayTime = 4f;
+    
+    [Header("Audio")]
+    public AudioSource audioSource;
+    public AudioClip choiceAppearSound;
 
     void Awake()
     {
         Instance = this;
         panel.SetActive(false);
+        if (audioSource == null)
+            audioSource = GetComponent<AudioSource>();
     }
 
     public void Show(string message)
     {
+        if (audioSource != null && choiceAppearSound != null)
+            audioSource.PlayOneShot(choiceAppearSound);
+
         StopAllCoroutines();
         messageText.text = message;
         panel.SetActive(true);
