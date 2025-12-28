@@ -6,13 +6,11 @@
   <component name="ChangeListManager">
     <list default="true" id="b80190d2-ba0f-4520-a3c4-e7ff7dd8939d" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.My project/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.My project/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Level1 Falling Stars.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Level1 Falling Stars.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Materials/Water.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Materials/Water.mat" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Level2 Place of Reunion.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Level2 Place of Reunion.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Level3 Echo of the Light.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Level3 Echo of the Light.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level2/CaveEntrance.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level2/CaveEntrance.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level2/Level2Manager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level2/Level2Manager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/PauseManager.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/PauseManager.cs.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/FinalScene/FinalMessage.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/FinalScene/FinalMessage.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level3/ThreeWheelFateManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level3/ThreeWheelFateManager.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -193,7 +191,7 @@
       <workItem from="1766846189288" duration="5604000" />
       <workItem from="1766925092967" duration="4446000" />
       <workItem from="1766931184123" duration="5298000" />
-      <workItem from="1766941332247" duration="978000" />
+      <workItem from="1766941332247" duration="4704000" />
     </task>
     <servers />
   </component>

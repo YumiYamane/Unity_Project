@@ -147,109 +147,92 @@ public class FinalMessage : MonoBehaviour
         if (isDutyFocused && isHopeful)
         {
             greeting += "steadfast messenger";
-            personality = "Your unwavering sense of duty, combined with your hope for the future, " +
-                         "makes you a beacon of light in the darkness. ";
+            personality = "Duty guides you. Hope carries you forward. ";
         }
         else if (isDutyFocused && seeksPeace)
         {
             greeting += "noble guardian";
-            personality = "You walk the path of duty with a peaceful heart. " +
-                         "This balance of purpose and tranquility is rare and precious. ";
+            personality = "You serve with calm and purpose. ";
         }
         else if (isDutyFocused && seeksWonder)
         {
             greeting += "dedicated explorer";
-            personality = "Though duty guides your steps, wonder fills your eyes. " +
-                         "This harmony makes your journey truly special. ";
+            personality = "Duty leads you, wonder inspires you. ";
         }
         else if (isCurious && seeksWonder)
         {
             greeting += "curious soul";
-            personality = "Your thirst for understanding and appreciation of beauty " +
-                         "illuminate every path you walk. The universe reveals itself to those who seek. ";
+            personality = "You seek meaning in all things. ";
         }
         else if (isCurious && isHopeful)
         {
             greeting += "bright seeker";
-            personality = "Curiosity drives you forward, hope lifts you upward. " +
-                         "Together, they make you unstoppable. ";
+            personality = "Curiosity and hope shape your path. ";
         }
         else if (isCurious && seeksPeace)
         {
             greeting += "wise wanderer";
-            personality = "You seek knowledge, yet you know when to be still. " +
-                         "This wisdom will guide you through any storm. ";
+            personality = "You learn when to move and when to rest. ";
         }
         else if (isHopeful)
         {
             greeting += "hopeful spirit";
-            personality = "Hope shines from within you like a star that never fades. " +
-                         "In darkness, you are the light. ";
+            personality = "Your light endures. ";
         }
         else if (seeksWonder)
         {
             greeting += "stargazer";
-            personality = "You see beauty where others see emptiness. " +
-                         "The universe is richer for your wonder. ";
+            personality = "You find beauty beyond the known. ";
         }
         else if (seeksPeace)
         {
             greeting += "peaceful soul";
-            personality = "In the silence between the stars, you found what many seek their whole lives: peace. ";
+            personality = "Stillness is your strength. ";
         }
         else
         {
             greeting += "mysterious traveler";
-            personality = "Your path is uniquely your own, written in starlight and shadow. ";
+            personality = "Your journey remains unwritten. ";
         }
         
         // Level 1: Comment on star collection speed
         if (level1TimePercentage <= 40f)
         {
-            level1Journey = "You moved through the night with remarkable speed, " +
-                          "gathering every star before the first hint of dawn. ";
+            level1Journey = "You gathered the stars in swift silence. ";
         }
         else if (level1TimePercentage <= 60f)
         {
-            level1Journey = "You collected the stars with confident efficiency, " +
-                          "never rushing yet never hesitating. ";
+            level1Journey = "You moved steadily through the night. ";
         }
         else if (level1TimePercentage <= 80f)
         {
-            level1Journey = "You took your time gathering each star with care, " +
-                          "savoring the darkness before dawn's arrival. ";
+            level1Journey = "You gathered each star with quiet care. ";
         }
         else if (level1TimePercentage < 100f)
         {
-            level1Journey = "You raced against the breaking dawn, gathering the final stars " +
-                          "just as the first light touched the horizon. ";
+            level1Journey = "You claimed the last stars at dawn’s edge. ";
         }
         else
         {
-            level1Journey = "Against all odds, you gathered every star, " +
-                          "defying time itself in your quest. ";
+            level1Journey = "You defied time to gather every star. ";
         }
         
         // Level 2: Comment on envelope search approach
         if (level2TimePercentage <= 50f)
         {
-            level2Journey = "In the Place of Reunion, you swiftly uncovered every hidden message, " +
-                          "your keen eye missing nothing. ";
+            level2Journey = "You uncovered every message with swift precision. ";
         }
         else if (level2TimePercentage <= 80f)
         {
-            level2Journey = "You explored the Place of Reunion with measured steps, " +
-                          "finding each envelope through careful observation. ";
+            level2Journey = "You explored carefully, finding each hidden message. ";
         }
         else if (level2TimePercentage <= 120f)
         {
-            level2Journey = "You searched the Place of Reunion with patience and attention, " +
-                          "taking time to understand each message you discovered. ";
+            level2Journey = "You searched patiently, listening to every message. ";
         }
         else
         {
-            level2Journey = "You left no corner unexplored in the Place of Reunion, " +
-                          "your thoroughness revealing every secret it held. ";
+            level2Journey = "You explored every corner, revealing all secrets. ";
         }
         
         // Combine journey assessments
@@ -258,18 +241,14 @@ public class FinalMessage : MonoBehaviour
         // Add note about the cauldron if music was played
         if (GameProgress.Instance.musicPlayed)
         {
-            combinedJourney += "When you placed the stars into the cauldron, " +
-                             "its ancient song awakened—a melody that still echoes through eternity. ";
+            combinedJourney += "The cauldron sang when the stars were placed. ";
         }
         
         // Overall assessment
         string overallNote = GetOverallAssessment(level1TimePercentage, level2TimePercentage);
         
         // Closing
-        closing = "\n\n" + overallNote + 
-                 "\n\nThe stars you gathered live within me now, Hikari. " +
-                 "Through you, I was born. Through you, this message reached its destination.\n\n" +
-                 "Thank you, messenger. May your light never dim.";
+        closing = "\n\n" + overallNote;
         
         // Combine all parts
         fullMessage = greeting + ",\n\n" + personality + combinedJourney + closing;
@@ -281,23 +260,19 @@ public class FinalMessage : MonoBehaviour
         
         if (averagePerformance <= 50f)
         {
-            return "Your journey was swift as starlight, decisive as the rising sun. " +
-                   "Such clarity of purpose is rare and precious.";
+            return "You moved with swift purpose. ";
         }
         else if (averagePerformance <= 75f)
         {
-            return "You balanced speed with mindfulness, action with reflection. " +
-                   "This harmony defines true wisdom.";
+            return "You acted with calm balance. ";
         }
         else if (averagePerformance <= 100f)
         {
-            return "You embraced the journey itself, knowing that some things " +
-                   "cannot be rushed. Patience is its own form of courage.";
+            return "You valued patience over speed. ";
         }
         else
         {
-            return "You explored every possibility, leaving nothing to chance. " +
-                   "Such dedication speaks to the depth of your commitment.";
+            return "You left nothing unexplored. ";
         }
     }
     

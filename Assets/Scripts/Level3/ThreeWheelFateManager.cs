@@ -59,6 +59,10 @@ public class ThreeWheelFateManager : MonoBehaviour
 
     [Header("Timing")]
     public float resultDisplayTime = 3f;
+    
+    [Header("UI Audio")]
+    public AudioSource uiAudioSource;
+    public AudioClip buttonClickClip;
 
     private int currentWheelIndex = 0; // 0 = wheel1, 1 = wheel2, 2 = wheel3
     private WheelData[] wheels;
@@ -199,27 +203,28 @@ public class ThreeWheelFateManager : MonoBehaviour
 
     void ActivateWheel(WheelData wheel)
     {
-        // Make wheel bright and active
         SetWheelVisualState(wheel, true, false);
-        
+
         if (wheel.outcomeText != null)
         {
             wheel.outcomeText.text = "Spin the wheel of fate...";
             wheel.outcomeText.color = Color.white;
         }
-        
+
         if (wheel.spinButton != null)
         {
             wheel.spinButton.interactable = true;
             wheel.spinButton.onClick.RemoveAllListeners();
-            wheel.spinButton.onClick.AddListener(() => SpinCurrentWheel());
+            wheel.spinButton.onClick.AddListener(PlayButtonClick);
+            wheel.spinButton.onClick.AddListener(SpinCurrentWheel);
         }
-        
+
         if (wheel.stopButton != null)
         {
             wheel.stopButton.interactable = false;
             wheel.stopButton.onClick.RemoveAllListeners();
-            wheel.stopButton.onClick.AddListener(() => StopCurrentWheel());
+            wheel.stopButton.onClick.AddListener(PlayButtonClick);
+            wheel.stopButton.onClick.AddListener(StopCurrentWheel);
         }
     }
 
@@ -422,5 +427,13 @@ public class ThreeWheelFateManager : MonoBehaviour
                $"Wheel 1: {wheel1.outcome}\n" +
                $"Wheel 2: {wheel2.outcome}\n" +
                $"Wheel 3: {wheel3.outcome}";
+    }
+    
+    void PlayButtonClick()
+    {
+        if (uiAudioSource != null && buttonClickClip != null)
+        {
+            uiAudioSource.PlayOneShot(buttonClickClip);
+        }
     }
 }
