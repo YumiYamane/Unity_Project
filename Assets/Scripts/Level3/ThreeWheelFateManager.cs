@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections;
+using UnityEngine.SceneManagement;
 
 public class ThreeWheelFateManager : MonoBehaviour
 {
@@ -28,9 +29,6 @@ public class ThreeWheelFateManager : MonoBehaviour
         public float minPitch = 0.8f;
         public float maxPitch = 1.6f;
     }
-    
-    [Header("Audio")]
-    public AudioSource allGreenAudio;
 
     public enum WheelOutcome
     {
@@ -363,12 +361,17 @@ public class ThreeWheelFateManager : MonoBehaviour
                 // Show wheel 3 (wheels 1 & 2 become dimmed/completed)
                 SetupWheel3();
             }
-            else if (wheelIndex == 2)
+            else if (wheelIndex == 2 && outcome == WheelOutcome.Green)
             {
-                // All wheels passed! Go to Final Scene
-                Debug.Log("ALL WHEELS PASSED - Going to Final Scene!");
+                Debug.Log("ALL WHEELS GREEN - Perfect Fate!");
+
+                if (GameProgress.Instance != null)
+                {
+                    GameProgress.Instance.allWheelsGreen = true;
+                }
+
                 SaveSystem.SaveGame("Final Scene", 4);
-                StartCoroutine(GoToFinalSceneAfterSound(10f)); 
+                SceneManager.LoadScene("Final Scene");
             }
         }
         else if (outcome == WheelOutcome.Yellow)
@@ -383,17 +386,6 @@ public class ThreeWheelFateManager : MonoBehaviour
             Debug.Log("Red outcome - Returning to Level 1");
             ReturnToLevel1();
         }
-    }
-    
-    IEnumerator GoToFinalSceneAfterSound(float delay)
-    {
-        if (allGreenAudio != null)
-            allGreenAudio.Play();
-
-        yield return new WaitForSeconds(delay);
-
-        SaveSystem.SaveGame("Final Scene", 4);
-        UnityEngine.SceneManagement.SceneManager.LoadScene("Final Scene");
     }
 
     void ReturnToLevel1()

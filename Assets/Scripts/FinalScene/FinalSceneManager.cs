@@ -17,6 +17,9 @@ public class FinalSceneManager : MonoBehaviour
     public string mainMenuScene = "Main Menu";
     public float pageTransitionDuration = 0.5f;
     
+    [Header("Audio")]
+    public AudioSource allGreenWinAudio;
+    
     private bool onStatsPage = false;
     
     void Awake()
@@ -32,6 +35,13 @@ public class FinalSceneManager : MonoBehaviour
         
         if (statsPage != null)
             statsPage.SetActive(false);
+        
+        if (GameProgress.Instance != null &&
+            GameProgress.Instance.allWheelsGreen &&
+            allGreenWinAudio != null)
+        {
+            allGreenWinAudio.Play();
+        }
         
         CanvasGroup messageCanvas = messagePage.GetComponent<CanvasGroup>();
         if (messageCanvas == null)
@@ -109,6 +119,10 @@ public class FinalSceneManager : MonoBehaviour
     
     public void ReturnToMainMenu()
     {
+        if (GameProgress.Instance != null)
+        {
+            GameProgress.Instance.allWheelsGreen = false;
+        }
         StartCoroutine(ReturnToMainMenuCoroutine());
     }
     

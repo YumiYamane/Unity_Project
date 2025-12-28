@@ -266,6 +266,11 @@ public class Level2Manager : MonoBehaviour
             MusicManager.Instance.PauseMusic();
         }
         
+        if (CaveEntrance.Instance != null)
+        {
+            CaveEntrance.Instance.StopMusic();
+        }
+        
         // Make Hikari face the gamer and dance
         if (playerMovementScript != null)
         {

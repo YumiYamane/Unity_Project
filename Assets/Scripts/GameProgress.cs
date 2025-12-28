@@ -23,6 +23,8 @@ public class GameProgress : MonoBehaviour
     [Header("Overall Stats")]
     public float totalGameTime = 0f;
     public System.DateTime gameStartTime;
+    
+    public bool allWheelsGreen = false;
 
     void Awake()
     {
