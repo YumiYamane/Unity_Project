@@ -2188,7 +2188,7 @@ MonoBehaviour:
   backgroundMusicTracks:
   - {fileID: 8300000, guid: 4076b5510508fcb43a8e5532721647fb, type: 3}
   - {fileID: 8300000, guid: 763689edd852e1c438466558ac10fa39, type: 3}
-  defaultVolume: 0.5
+  defaultVolume: 0.2
 --- !u!4 &942696506
 Transform:
   m_ObjectHideFlags: 0

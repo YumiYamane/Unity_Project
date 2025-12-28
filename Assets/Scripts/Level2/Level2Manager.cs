@@ -249,6 +249,11 @@ public class Level2Manager : MonoBehaviour
                 controller.movementLocked = true;
         }
         
+        if (CaveEntrance.Instance != null)
+        {
+            CaveEntrance.Instance.StopMusic();
+        }
+        
         StartCoroutine(PlayCauldronSequence());
     }
     
@@ -259,17 +264,6 @@ public class Level2Manager : MonoBehaviour
         musicPlayed = true;
         
         Debug.Log("Playing cauldron sequence...");
-        
-        // Pause background music
-        if (MusicManager.Instance != null)
-        {
-            MusicManager.Instance.PauseMusic();
-        }
-        
-        if (CaveEntrance.Instance != null)
-        {
-            CaveEntrance.Instance.StopMusic();
-        }
         
         // Make Hikari face the gamer and dance
         if (playerMovementScript != null)
