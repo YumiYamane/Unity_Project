@@ -4536,7 +4536,7 @@ MonoBehaviour:
   spawnAreaSize: 5
   spawnInterval: 1
   spawnHeight: 5
-  meteorChance: 0.3
+  meteorChance: 0.15
 --- !u!1001 &1944785058
 PrefabInstance:
   m_ObjectHideFlags: 0
