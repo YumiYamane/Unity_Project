@@ -203,5 +203,17 @@ namespace Muryotaisu
                 yield return null;
             }
         }
+        
+        public void TeleportTo(Vector3 targetPosition)
+        {
+            if (controller == null)
+                controller = GetComponent<CharacterController>();
+
+            moveDirection = Vector3.zero;
+
+            controller.enabled = false;
+            transform.position = targetPosition;
+            controller.enabled = true;
+        }
     }
 }

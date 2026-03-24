@@ -19,12 +19,13 @@ public class FinalMessage : MonoBehaviour
     public float typingSpeed = 0.05f;
     public float level1TimeLimit = 180f;
     public float level2ExpectedTime = 120f;
+    public float level3ExpectedTime = 120f;
+    public int level3RequiredPoints = 10;
     
     private string fullMessage = "";
     
     void Start()
     {
-        // Setup buttons
         if (continueButton1 != null)
         {
             continueButton1.gameObject.SetActive(false);
@@ -42,7 +43,6 @@ public class FinalMessage : MonoBehaviour
     
     IEnumerator RevealMessage()
     {
-        // Fade in message page
         CanvasGroup canvasGroup = FinalSceneManager.Instance.messagePage.GetComponent<CanvasGroup>();
         if (canvasGroup == null)
             canvasGroup = FinalSceneManager.Instance.messagePage.AddComponent<CanvasGroup>();
@@ -58,10 +58,8 @@ public class FinalMessage : MonoBehaviour
         
         yield return new WaitForSeconds(0.5f);
         
-        // Generate personalized message
         GeneratePersonalizedMessage();
         
-        // Type out message
         messageText.text = "";
         foreach (char c in fullMessage)
         {
@@ -71,11 +69,8 @@ public class FinalMessage : MonoBehaviour
         
         yield return new WaitForSeconds(0.5f);
         
-        // Show first continue button
         if (continueButton1 != null)
-        {
             continueButton1.gameObject.SetActive(true);
-        }
     }
     
     void OnContinueToStats()
@@ -84,20 +79,15 @@ public class FinalMessage : MonoBehaviour
             continueButton1.interactable = false;
         
         if (FinalSceneManager.Instance != null)
-        {
             FinalSceneManager.Instance.TransitionToStatsPage();
-        }
     }
     
     public void DisplayStatsOnPage()
     {
         DisplayStats();
         
-        // Show second continue button after stats are displayed
         if (continueButton2 != null)
-        {
             continueButton2.gameObject.SetActive(true);
-        }
     }
     
     void OnFinalContinue()
@@ -106,9 +96,7 @@ public class FinalMessage : MonoBehaviour
             continueButton2.interactable = false;
         
         if (FinalSceneManager.Instance != null)
-        {
             FinalSceneManager.Instance.ReturnToMainMenu();
-        }
     }
     
     void GeneratePersonalizedMessage()
@@ -116,34 +104,37 @@ public class FinalMessage : MonoBehaviour
         if (GameProgress.Instance == null)
         {
             fullMessage = "Thank you for playing, dear messenger.\n\n" +
-                         "Your journey through the stars has been unique and beautiful.";
+                          "Your journey through the stars has been unique and beautiful.";
             return;
         }
         
         var choices = GameProgress.Instance.dialogueChoices;
         
-        // Analyze player's choices
         bool isDutyFocused = choices.Contains("duty");
         bool isCurious = choices.Contains("curiosity");
         bool isHopeful = choices.Contains("hopeful");
         bool seeksWonder = choices.Contains("wonder");
         bool seeksPeace = choices.Contains("peaceful");
         
-        // Performance analysis
         float level1Time = GameProgress.Instance.level1CompletionTime;
-        float level1TimePercentage = (level1Time / level1TimeLimit) * 100f;
+        float level1TimePercentage = level1TimeLimit > 0f ? (level1Time / level1TimeLimit) * 100f : 100f;
         
         float level2Time = GameProgress.Instance.level2CompletionTime;
-        float level2TimePercentage = (level2Time / level2ExpectedTime) * 100f;
+        float level2TimePercentage = level2ExpectedTime > 0f ? (level2Time / level2ExpectedTime) * 100f : 100f;
         
-        // Build personalized message
+        float level3Time = GameProgress.Instance.level3CompletionTime;
+        float level3TimePercentage = level3ExpectedTime > 0f ? (level3Time / level3ExpectedTime) * 100f : 100f;
+        
+        int level3Points = GameProgress.Instance.level3FinalPoints;
+        float level3Life = GameProgress.Instance.level3RemainingLife;
+        
         string greeting = "Dear ";
         string personality = "";
         string level1Journey = "";
         string level2Journey = "";
+        string level3Journey = "";
         string closing = "";
         
-        // Determine personality based on choices
         if (isDutyFocused && isHopeful)
         {
             greeting += "steadfast messenger";
@@ -195,85 +186,81 @@ public class FinalMessage : MonoBehaviour
             personality = "Your journey remains unwritten. ";
         }
         
-        // Level 1: Comment on star collection speed
         if (level1TimePercentage <= 40f)
-        {
             level1Journey = "You gathered the stars in swift silence. ";
-        }
         else if (level1TimePercentage <= 60f)
-        {
             level1Journey = "You moved steadily through the night. ";
-        }
         else if (level1TimePercentage <= 80f)
-        {
             level1Journey = "You gathered each star with quiet care. ";
-        }
         else if (level1TimePercentage < 100f)
-        {
             level1Journey = "You claimed the last stars at dawn’s edge. ";
-        }
         else
-        {
             level1Journey = "You defied time to gather every star. ";
-        }
         
-        // Level 2: Comment on envelope search approach
         if (level2TimePercentage <= 50f)
-        {
             level2Journey = "You uncovered every message with swift precision. ";
-        }
         else if (level2TimePercentage <= 80f)
-        {
             level2Journey = "You explored carefully, finding each hidden message. ";
-        }
         else if (level2TimePercentage <= 120f)
-        {
             level2Journey = "You searched patiently, listening to every message. ";
+        else
+            level2Journey = "You explored every corner, revealing all secrets. ";
+        
+        if (level3Life >= 4f)
+        {
+            level3Journey = "In the luminous maze, you moved with unwavering strength. ";
+        }
+        else if (level3Life >= 2.5f)
+        {
+            level3Journey = "In the luminous maze, you endured each trial and kept your light alive. ";
         }
         else
         {
-            level2Journey = "You explored every corner, revealing all secrets. ";
+            level3Journey = "In the luminous maze, you pressed forward even when your strength began to fade. ";
         }
         
-        // Combine journey assessments
-        string combinedJourney = level1Journey + level2Journey;
-        
-        // Add note about the cauldron if music was played
-        if (GameProgress.Instance.musicPlayed)
+        if (level3Points >= level3RequiredPoints)
         {
-            combinedJourney += "The cauldron sang when the stars were placed. ";
+            level3Journey += "You awakened the lights needed to open the path ahead. ";
         }
         
-        // Overall assessment
-        string overallNote = GetOverallAssessment(level1TimePercentage, level2TimePercentage);
+        if (level3TimePercentage <= 60f)
+        {
+            level3Journey += "You crossed its winding paths with remarkable certainty. ";
+        }
+        else if (level3TimePercentage <= 100f)
+        {
+            level3Journey += "You found the way forward through patience and resolve. ";
+        }
+        else
+        {
+            level3Journey += "You persisted until the cave answered your light. ";
+        }
         
-        // Closing
+        string combinedJourney = level1Journey + level2Journey + level3Journey;
+        
+        if (GameProgress.Instance.musicPlayed)
+            combinedJourney += "The cauldron sang when the stars were placed. ";
+        
+        string overallNote = GetOverallAssessment(level1TimePercentage, level2TimePercentage, level3TimePercentage);
+        
         closing = "\n\n" + overallNote;
         
-        // Combine all parts
         fullMessage = greeting + ",\n\n" + personality + combinedJourney + closing;
     }
     
-    string GetOverallAssessment(float level1Percentage, float level2Percentage)
+    string GetOverallAssessment(float level1Percentage, float level2Percentage, float level3Percentage)
     {
-        float averagePerformance = (level1Percentage + level2Percentage) / 2f;
+        float averagePerformance = (level1Percentage + level2Percentage + level3Percentage) / 3f;
         
         if (averagePerformance <= 50f)
-        {
-            return "You moved with swift purpose. ";
-        }
+            return "You moved with swift purpose.";
         else if (averagePerformance <= 75f)
-        {
-            return "You acted with calm balance. ";
-        }
+            return "You acted with calm balance.";
         else if (averagePerformance <= 100f)
-        {
-            return "You valued patience over speed. ";
-        }
+            return "You valued patience over speed.";
         else
-        {
-            return "You left nothing unexplored. ";
-        }
+            return "You left nothing unexplored.";
     }
     
     void DisplayStats()
@@ -286,7 +273,6 @@ public class FinalMessage : MonoBehaviour
         
         string stats = "";
         
-        // Level 1 stats
         stats += "Falling Stars\n\n";
         stats += $"Stars Collected: {GameProgress.Instance.starsCollected} / {GameProgress.Instance.totalStars}\n";
         
@@ -296,7 +282,6 @@ public class FinalMessage : MonoBehaviour
         
         stats += "\n";
         
-        // Level 2 stats
         stats += "Place of Reunion\n\n";
         stats += $"Envelopes Found: {GameProgress.Instance.envelopesFound} / {GameProgress.Instance.totalEnvelopes}\n";
         
@@ -305,26 +290,30 @@ public class FinalMessage : MonoBehaviour
         stats += $"Search Time: {l2Minutes}m {l2Seconds}s\n";
         
         if (GameProgress.Instance.musicPlayed)
-        {
             stats += "Cauldron Song: ♪ Awakened ♪\n";
-        }
         
         stats += "\n";
         
-        // Level 3 stats
-        stats += "Echo of the Light\n\n";
+        stats += "Luminous Maze\n\n";
         stats += $"Dialogue Choices: {GameProgress.Instance.dialogueChoices.Count}\n";
         stats += $"Your Path: {GameProgress.Instance.GetPlayerPersonality()}\n";
+        stats += $"Maze Points: {GameProgress.Instance.level3FinalPoints} / {level3RequiredPoints}\n";
+        stats += $"Remaining Life: {GameProgress.Instance.level3RemainingLife:0.0}\n";
+        
+        int l3Minutes = Mathf.FloorToInt(GameProgress.Instance.level3CompletionTime / 60f);
+        int l3Seconds = Mathf.FloorToInt(GameProgress.Instance.level3CompletionTime % 60f);
+        stats += $"Maze Time: {l3Minutes}m {l3Seconds}s\n";
         
         stats += "\n";
         
-        // Total time
         stats += "Total Journey\n\n";
-        float totalTime = GameProgress.Instance.level1CompletionTime + 
-                         GameProgress.Instance.level2CompletionTime;
-        int minutes = Mathf.FloorToInt(totalTime / 60f);
-        int seconds = Mathf.FloorToInt(totalTime % 60f);
-        stats += $"Time: {minutes}m {seconds}s\n";
+        float totalTime = GameProgress.Instance.level1CompletionTime +
+                          GameProgress.Instance.level2CompletionTime +
+                          GameProgress.Instance.level3CompletionTime;
+        
+        int totalMinutes = Mathf.FloorToInt(totalTime / 60f);
+        int totalSeconds = Mathf.FloorToInt(totalTime % 60f);
+        stats += $"Time: {totalMinutes}m {totalSeconds}s\n";
         
         statsText.text = stats;
     }

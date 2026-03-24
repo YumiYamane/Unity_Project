@@ -27,7 +27,7 @@ public class KoCuriosity : MonoBehaviour
             
         StartCoroutine(AnalyzePlayer());
     }
-
+    
     void Update()
     {
         if (isCircling)

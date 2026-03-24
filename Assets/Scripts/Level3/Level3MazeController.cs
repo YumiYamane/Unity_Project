@@ -1,0 +1,373 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using Muryotaisu;
+using TMPro;
+
+public class Level3MazeController : MonoBehaviour
+{
+    public static Level3MazeController Instance;
+
+    [Header("Maze State")]
+    public bool mazeStarted = false;
+    public bool mazeCompleted = false;
+
+    [Header("Gameplay")]
+    public int currentPoints = 0;
+    public int requiredPoints = 10;
+    public float maxLife = 5f;
+    public float currentLife = 5f;
+    public float timeLimit = 120f;
+    private float remainingTime;
+    
+    [Header("Hole Fall")]
+    public float holeFallDuration = 1f;
+    public float holeFallDepth = 5f;
+    private bool isRespawning = false;
+
+    [Header("Scene Flow")]
+    public string nextSceneName = "Final Scene";
+    public string currentSceneName = "Level3 Luminous Maze";
+
+    [Header("References")]
+    public GameObject mazeRoot;
+    public GameObject mazeUIRoot;
+    public MazeExit sameSceneMazeExit;
+    public Transform respawnPoint;
+    public MonoBehaviour playerMovementScript;
+
+    [Header("UI")]
+    public TMP_Text pointsText;
+    public TMP_Text lifeText;
+    public TMP_Text timerText;
+    public TMP_Text statusText;
+    public TMP_Text messageText;
+
+    private bool levelFailed = false;
+
+    void Awake()
+    {
+        Instance = this;
+    }
+
+    void Start()
+    {
+        remainingTime = timeLimit;
+        currentLife = maxLife;
+        currentPoints = 0;
+        mazeStarted = false;
+        mazeCompleted = false;
+        levelFailed = false;
+
+        if (mazeRoot != null)
+            mazeRoot.SetActive(false);
+
+        if (mazeUIRoot != null)
+            mazeUIRoot.SetActive(false);
+
+        if (statusText != null)
+            statusText.text = "";
+
+        UpdateUI();
+    }
+
+    void Update()
+    {
+        if (!mazeStarted || mazeCompleted || levelFailed) return;
+
+        remainingTime -= Time.deltaTime;
+
+        if (remainingTime <= 0f)
+        {
+            remainingTime = 0f;
+            UpdateUI();
+            StartCoroutine(FailMazeRoutine("Time is over..."));
+            return;
+        }
+
+        UpdateUI();
+    }
+
+    public void StartMazePhase()
+    {
+        if (mazeStarted) return;
+
+        mazeStarted = true;
+        mazeCompleted = false;
+        levelFailed = false;
+
+        currentPoints = 0;
+        currentLife = maxLife;
+        remainingTime = timeLimit;
+
+        if (mazeRoot != null)
+            mazeRoot.SetActive(true);
+
+        if (mazeUIRoot != null)
+            mazeUIRoot.SetActive(true);
+
+        if (statusText != null)
+            statusText.text = "Find blooming lights and power the exit.";
+
+        if (sameSceneMazeExit != null)
+            sameSceneMazeExit.ResetExit();
+
+        BloomingLight[] lights = FindObjectsOfType<BloomingLight>(true);
+        foreach (BloomingLight light in lights)
+        {
+            if (light != null)
+                light.ResetLight();
+        }
+
+        RespawnPlayer();
+
+        if (GameProgress.Instance != null)
+        {
+            GameProgress.Instance.level3DialogueComplete = true;
+            GameProgress.Instance.level3MazeUnlocked = true;
+        }
+
+        SaveSystem.SaveGame(currentSceneName, 3);
+        UpdateUI();
+
+        Debug.Log("Level 3 maze phase started.");
+    }
+
+    public void RegisterCorrectDig(int points)
+    {
+        if (!mazeStarted || mazeCompleted || levelFailed) return;
+
+        currentPoints += points;
+        RestoreLife(0.5f);
+
+        if (currentPoints >= requiredPoints)
+        {
+            currentPoints = requiredPoints;
+
+            if (sameSceneMazeExit != null)
+                sameSceneMazeExit.UnlockExit();
+
+            if (statusText != null)
+                statusText.text = "The cave exit is now powered!";
+        }
+
+        UpdateUI();
+    }
+
+    public void RegisterWrongDig(int pointLoss, float damage)
+    {
+        if (!mazeStarted || mazeCompleted || levelFailed) return;
+
+        currentPoints -= pointLoss;
+        if (currentPoints < 0)
+            currentPoints = 0;
+
+        DamagePlayer(damage);
+        UpdateUI();
+    }
+
+    public void DamagePlayer(float amount)
+    {
+        if (!mazeStarted || mazeCompleted || levelFailed) return;
+
+        currentLife -= amount;
+        if (currentLife <= 0f)
+        {
+            currentLife = 0f;
+            UpdateUI();
+            StartCoroutine(FailMazeRoutine("Hikari lost all life..."));
+            return;
+        }
+
+        UpdateUI();
+    }
+
+    public void RestoreLife(float amount)
+    {
+        currentLife += amount;
+        if (currentLife > maxLife)
+            currentLife = maxLife;
+    }
+
+    public void OnPlayerFellInHole(Transform playerTransform, float damage)
+    {
+        if (!mazeStarted || mazeCompleted || levelFailed) return;
+        if (playerTransform == null) return;
+
+        StartCoroutine(FallIntoHoleRoutine(playerTransform, damage));
+    }
+
+    private IEnumerator FallIntoHoleRoutine(Transform playerTransform, float damage)
+    {
+        if (isRespawning) yield break;
+        isRespawning = true;
+
+        DamagePlayer(damage);
+        UpdateUI();
+
+        if (levelFailed)
+        {
+            isRespawning = false;
+            yield break;
+        }
+
+        MuryotaisuController controller = null;
+
+        if (playerMovementScript != null)
+        {
+            controller = playerMovementScript as MuryotaisuController;
+
+            if (controller == null)
+                controller = playerMovementScript.GetComponent<MuryotaisuController>();
+        }
+
+        if (controller != null)
+            controller.movementLocked = true;
+
+        Vector3 startPos = playerTransform.position;
+        Vector3 endPos = startPos + Vector3.down * holeFallDepth;
+
+        float elapsed = 0f;
+
+        while (elapsed < holeFallDuration)
+        {
+            elapsed += Time.deltaTime;
+            float t = elapsed / holeFallDuration;
+            playerTransform.position = Vector3.Lerp(startPos, endPos, t);
+            yield return null;
+        }
+
+        yield return new WaitForSeconds(2f);
+
+        if (!levelFailed && !mazeCompleted)
+            RespawnPlayer();
+
+        isRespawning = false;
+    }
+
+    public void CompleteMaze()
+    {
+        if (!mazeStarted || mazeCompleted || levelFailed) return;
+
+        mazeCompleted = true;
+        mazeStarted = false;
+
+        if (statusText != null)
+            statusText.text = "The path beyond the cave opens...";
+        
+        if (GameProgress.Instance != null)
+        {
+            GameProgress.Instance.level3CompletionTime = Time.timeSinceLevelLoad;
+            GameProgress.Instance.level3FinalPoints = currentPoints;
+            GameProgress.Instance.level3RemainingLife = currentLife;
+        }
+
+        SaveSystem.SaveGame(nextSceneName, 4);
+        SceneManager.LoadScene(nextSceneName);
+    }
+
+    private IEnumerator FailMazeRoutine(string message)
+    {
+        if (levelFailed) yield break;
+
+        levelFailed = true;
+        mazeStarted = false;
+        
+        if (playerMovementScript != null)
+        {
+            MuryotaisuController controller = playerMovementScript as MuryotaisuController;
+            if (controller == null)
+                controller = playerMovementScript.GetComponent<MuryotaisuController>();
+
+            if (controller != null)
+                controller.movementLocked = true;
+        }
+
+        if (messageText != null)
+        {
+            messageText.gameObject.SetActive(true);
+            messageText.text = message + "\n\nRestarting...";
+            messageText.color = new Color(1f, 0.7f, 0.3f);
+        }
+
+        yield return new WaitForSeconds(3f);
+
+        ResetMazePhase();
+    }
+
+    public void ResetMazePhase()
+    {
+        messageText.gameObject.SetActive(false);
+        levelFailed = false;
+        mazeCompleted = false;
+        mazeStarted = false;
+
+        currentPoints = 0;
+        currentLife = maxLife;
+        remainingTime = timeLimit;
+
+        if (sameSceneMazeExit != null)
+            sameSceneMazeExit.ResetExit();
+
+        BloomingLight[] lights = FindObjectsOfType<BloomingLight>(true);
+        foreach (BloomingLight light in lights)
+        {
+            if (light != null)
+                light.ResetLight();
+        }
+
+        RespawnPlayer();
+
+        if (statusText != null)
+            statusText.text = "";
+
+        UpdateUI();
+        StartMazePhase();
+
+        Debug.Log("Maze phase reset.");
+    }
+
+    void UpdateUI()
+    {
+        if (pointsText != null)
+            pointsText.text = "Points: " + currentPoints + " / " + requiredPoints;
+
+        if (lifeText != null)
+            lifeText.text = "Life: " + currentLife.ToString("0.0") + " / " + maxLife.ToString("0.0");
+
+        if (timerText != null)
+        {
+            int minutes = Mathf.FloorToInt(remainingTime / 60f);
+            int seconds = Mathf.FloorToInt(remainingTime % 60f);
+
+            timerText.text = $"Time: {minutes:00}:{seconds:00}";
+
+            if (remainingTime < 30f)
+                timerText.color = Color.red;
+            else if (remainingTime < 60f)
+                timerText.color = Color.yellow;
+            else
+                timerText.color = new Color(1f, 1f, 1f);
+        }
+    }
+    
+    private void RespawnPlayer()
+    {
+        if (respawnPoint == null || playerMovementScript == null) return;
+
+        MuryotaisuController controller = playerMovementScript as MuryotaisuController;
+
+        if (controller == null)
+            controller = playerMovementScript.GetComponent<Muryotaisu.MuryotaisuController>();
+
+        if (controller != null)
+        {
+            controller.TeleportTo(respawnPoint.position);
+            controller.movementLocked = false;
+        }
+        else
+        {
+            playerMovementScript.transform.position = respawnPoint.position;
+        }
+    }
+}

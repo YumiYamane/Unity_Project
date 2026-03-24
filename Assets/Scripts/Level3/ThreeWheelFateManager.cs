@@ -368,15 +368,23 @@ public class ThreeWheelFateManager : MonoBehaviour
             }
             else if (wheelIndex == 2 && outcome == WheelOutcome.Green)
             {
-                Debug.Log("ALL WHEELS GREEN - Perfect Fate!");
-
+                Debug.Log("ALL WHEELS GREEN - Starting maze continuation!");
+        
                 if (GameProgress.Instance != null)
                 {
                     GameProgress.Instance.allWheelsGreen = true;
                 }
-
-                SaveSystem.SaveGame("Final Scene", 4);
-                SceneManager.LoadScene("Final Scene");
+        
+                wheelPanel.SetActive(false);
+        
+                if (Level3MazeController.Instance != null)
+                {
+                    Level3MazeController.Instance.StartMazePhase();
+                }
+                else
+                {
+                    Debug.LogError("Level3MazeController not found!");
+                }
             }
         }
         else if (outcome == WheelOutcome.Yellow)
@@ -391,6 +399,24 @@ public class ThreeWheelFateManager : MonoBehaviour
             Debug.Log("Red outcome - Returning to Level 1");
             ReturnToLevel1();
         }
+        
+        
+        // only for testing purposes
+        // if (GameProgress.Instance != null)
+        // {
+        //     GameProgress.Instance.allWheelsGreen = true;
+        // }
+        //
+        // wheelPanel.SetActive(false);
+        //
+        // if (Level3MazeController.Instance != null)
+        // {
+        //     Level3MazeController.Instance.StartMazePhase();
+        // }
+        // else
+        // {
+        //     Debug.LogError("Level3MazeController not found!");
+        // }
     }
 
     void ReturnToLevel1()
@@ -414,6 +440,9 @@ public class ThreeWheelFateManager : MonoBehaviour
             GameProgress.Instance.musicPlayed = false;
             GameProgress.Instance.dialogueChoices.Clear();
             GameProgress.Instance.level3CompletionTime = 0f;
+            GameProgress.Instance.level3DialogueComplete = false;
+            GameProgress.Instance.level3MazeUnlocked = false;
+            GameProgress.Instance.allWheelsGreen = false;
         }
         
         SaveSystem.SaveGame("Level2 Place of Reunion", 2);

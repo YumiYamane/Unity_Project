@@ -13119,7 +13119,7 @@ MonoBehaviour:
   cave: {fileID: 812778646}
   cauldronSound: {fileID: 8300000, guid: 01237d3003f5bce4880199db58ed110d, type: 3}
   playerMovementScript: {fileID: 1828989250}
-  nextSceneName: Level3 Echo of the Light
+  nextSceneName: Level3 Luminous Maze
   waitTimeAfterMusic: 26
   bridge: {fileID: 189652886}
   respawnPoint: {fileID: 326184393}

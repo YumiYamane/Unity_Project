@@ -16,9 +16,13 @@ public class GameProgress : MonoBehaviour
     public float level2CompletionTime = 0f;
     public bool musicPlayed = false; // Did player put stars in cauldron?
     
-    [Header("Level 3: Echo of the Light")]
+    [Header("Level 3: Luminous Maze")]
     public List<string> dialogueChoices = new List<string>();
     public float level3CompletionTime = 0f;
+    public bool level3DialogueComplete = false;
+    public bool level3MazeUnlocked = false;
+    public int level3FinalPoints = 0;
+    public float level3RemainingLife = 0f;
     
     [Header("Overall Stats")]
     public float totalGameTime = 0f;
@@ -178,6 +182,9 @@ public class GameProgress : MonoBehaviour
         
         dialogueChoices.Clear();
         level3CompletionTime = 0f;
+        level3DialogueComplete = false;
+        level3MazeUnlocked = false;
+        allWheelsGreen = false;
         
         totalGameTime = 0f;
         gameStartTime = System.DateTime.Now;

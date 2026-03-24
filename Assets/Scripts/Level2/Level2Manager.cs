@@ -27,7 +27,7 @@ public class Level2Manager : MonoBehaviour
     public MonoBehaviour playerMovementScript;
     
     [Header("Scene Transition")]
-    public string nextSceneName = "Level3 Echo of the Light";
+    public string nextSceneName = "Level3 Luminous Maze";
     public float waitTimeAfterMusic = 26f;
     
     private int envelopesRead = 0;

@@ -1,6 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using System.Collections;
 
 public class Level3Manager : MonoBehaviour
 {
@@ -9,11 +7,7 @@ public class Level3Manager : MonoBehaviour
     [Header("References")]
     public KoCuriosity koCuriosity;
     public DialogueManager dialogueManager;
-    
-    [Header("Scene Transition")]
-    public string nextSceneName = "Final Scene";
-    public float fadeOutDuration = 2f;
-    public float waitAfterDialogue = 1f;
+    public Level3MazeController mazeController;
     
     private bool dialogueComplete = false;
     
@@ -43,13 +37,46 @@ public class Level3Manager : MonoBehaviour
             dialogueManager = FindObjectOfType<DialogueManager>();
         }
         
+        if (mazeController == null)
+        {
+            mazeController = FindObjectOfType<Level3MazeController>();
+        }
+        
         // Connect Kō to start dialogue when ready
         if (koCuriosity != null)
         {
             koCuriosity.dialogueManager = dialogueManager;
         }
         
+        // Restore state from GameProgress
+        if (GameProgress.Instance != null)
+        {
+            dialogueComplete = GameProgress.Instance.level3DialogueComplete;
+        
+            if (GameProgress.Instance.level3MazeUnlocked)
+            {
+                Debug.Log("Level 3 maze already unlocked. Starting phase 2 directly.");
+        
+                if (mazeController != null)
+                {
+                    mazeController.StartMazePhase();
+                }
+        
+                return;
+            }
+        }
+        
         Debug.Log("Level 3 started - Kō will analyze player, then start dialogue");
+        
+        //only for testing, remove later
+        // if (mazeController == null)
+        // {
+        //     mazeController = FindObjectOfType<Level3MazeController>();
+        // }
+        // if (mazeController != null)
+        // {
+        //     mazeController.StartMazePhase();
+        // }
     }
     
     public void OnDialogueComplete()
@@ -59,8 +86,13 @@ public class Level3Manager : MonoBehaviour
         
         Debug.Log("Level 3 dialogue complete! Opening Fate Wheels...");
         
-        // AUTO-SAVE before fate wheels
-        SaveSystem.SaveGame("Level3 Echo of the Light", 3);
+        if (GameProgress.Instance != null)
+        {
+            GameProgress.Instance.level3DialogueComplete = true;
+        }
+
+        // Save after phase 1 is complete
+        SaveSystem.SaveGame("Level3 Luminous Maze", 3);
         
         // Show the three-wheel fate system
         if (ThreeWheelFateManager.Instance != null)
@@ -69,46 +101,31 @@ public class Level3Manager : MonoBehaviour
         }
         else
         {
-            Debug.LogError("ThreeWheelFateManager not found! Falling back to direct scene transition.");
-            // Fallback: go directly to final scene
-            SaveSystem.SaveGame(nextSceneName, 4);
-            SceneManager.LoadScene(nextSceneName);
+            Debug.LogError("ThreeWheelFateManager not found!");
         }
     }
-    
-    IEnumerator TransitionToFinalScene()
+
+    public void OnFateWheelsPassed()
     {
-        Debug.Log("Starting transition to Final Scene...");
+        Debug.Log("Fate wheels passed! Unlocking maze phase...");
         
-        yield return new WaitForSeconds(waitAfterDialogue);
-        
-        // Fade out effect (optional)
-        CanvasGroup canvasGroup = null;
-        if (dialogueManager != null && dialogueManager.dialogueBox != null)
+        if (GameProgress.Instance != null)
         {
-            canvasGroup = dialogueManager.dialogueBox.GetComponent<CanvasGroup>();
-            if (canvasGroup == null)
-            {
-                canvasGroup = dialogueManager.dialogueBox.AddComponent<CanvasGroup>();
-            }
+            GameProgress.Instance.level3DialogueComplete = true;
+            GameProgress.Instance.level3MazeUnlocked = true;
+            GameProgress.Instance.allWheelsGreen = true;
         }
-        
-        if (canvasGroup != null)
+
+        SaveSystem.SaveGame("Level3 Luminous Maze", 3);
+
+        if (mazeController != null)
         {
-            float elapsed = 0f;
-            while (elapsed < fadeOutDuration)
-            {
-                elapsed += Time.deltaTime;
-                canvasGroup.alpha = 1f - (elapsed / fadeOutDuration);
-                yield return null;
-            }
-            canvasGroup.alpha = 0f;
+            mazeController.StartMazePhase();
         }
-        
-        yield return new WaitForSeconds(0.5f);
-        
-        Debug.Log($"Loading scene: {nextSceneName}");
-        SceneManager.LoadScene(nextSceneName);
+        else
+        {
+            Debug.LogError("Level3MazeController not found!");
+        }
     }
     
     public bool IsDialogueComplete()

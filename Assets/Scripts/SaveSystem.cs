@@ -21,6 +21,12 @@ public class SaveData
     
     // Level 3 data
     public string[] dialogueChoices;
+    public bool level3DialogueComplete;
+    public bool level3MazeUnlocked;
+    public bool allWheelsGreen;
+    public float level3Time;
+    public int level3FinalPoints;
+    public float level3RemainingLife;
     
     // Game state
     public bool hasActiveSave;
@@ -51,6 +57,12 @@ public static class SaveSystem
             data.musicPlayed = GameProgress.Instance.musicPlayed;
             
             data.dialogueChoices = GameProgress.Instance.dialogueChoices.ToArray();
+            data.level3DialogueComplete = GameProgress.Instance.level3DialogueComplete;
+            data.level3MazeUnlocked = GameProgress.Instance.level3MazeUnlocked;
+            data.allWheelsGreen = GameProgress.Instance.allWheelsGreen;
+            data.level3Time = GameProgress.Instance.level3CompletionTime;
+            data.level3FinalPoints = GameProgress.Instance.level3FinalPoints;
+            data.level3RemainingLife = GameProgress.Instance.level3RemainingLife;
         }
         
         string json = JsonUtility.ToJson(data, true);
@@ -101,6 +113,12 @@ public static class SaveSystem
                 GameProgress.Instance.dialogueChoices.Add(choice);
             }
         }
+        GameProgress.Instance.level3DialogueComplete = data.level3DialogueComplete;
+        GameProgress.Instance.level3MazeUnlocked = data.level3MazeUnlocked;
+        GameProgress.Instance.allWheelsGreen = data.allWheelsGreen;
+        GameProgress.Instance.level3CompletionTime = data.level3Time;
+        GameProgress.Instance.level3FinalPoints = data.level3FinalPoints;
+        GameProgress.Instance.level3RemainingLife = data.level3RemainingLife;
         
         Debug.Log("GameProgress restored from save data");
     }
