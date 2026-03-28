@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a14a4abda4f4c449a0bd146273913e7, type: 3}
+  m_Name: Player Settings
+  m_EditorClassIdentifier: 
+  <MovementSettings>k__BackingField:
+    <Speed>k__BackingField: 3
+    <TurnSpeed>k__BackingField: 0.1
+    <SprintMultiplier>k__BackingField: 1
+    <GroundAccelerationFactor>k__BackingField: 0.5
+    <GroundDecelerationFactor>k__BackingField: 0.5
+    <AerialAccelerationFactor>k__BackingField: 0.5
+    <AerialDecelerationFactor>k__BackingField: 0.5
+    <GravityScale>k__BackingField: 4
+    <JumpStrength>k__BackingField: 15
+    <CoyoteTime>k__BackingField: 0.2
+  <InputSettings>k__BackingField:
+    <JumpBufferTime>k__BackingField: 0.2

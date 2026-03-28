@@ -33,8 +33,6 @@ public class BloomingLight : MonoBehaviour
             if (missEffect != null)
                 Instantiate(missEffect, transform.position, Quaternion.identity);
         }
-
-        gameObject.SetActive(false);
     }
 
     public void ResetLight()
