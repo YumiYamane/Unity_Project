@@ -34,6 +34,10 @@ namespace CharacterMovement
         private bool _lastNearGround;
         private bool _wasGroundedLastFrame;
         private bool _isInitialized;
+        
+        public bool movementLocked = false;
+        private CharacterController controller;
+        private Vector3 moveDirection = Vector3.zero;
 
         public void Initialize(MovementSettings settings)
         {
@@ -71,6 +75,8 @@ namespace CharacterMovement
 
         public void Jump(float strengthMultiplier = 1)
         {
+            if (movementLocked) return;
+            
             ApplyForce(Vector3.up * _settings.JumpStrength * strengthMultiplier, false, true);
             Jumped.Invoke();
             _jumpCount++;
@@ -78,6 +84,11 @@ namespace CharacterMovement
 
         public void SetMoveInput(Vector2 input)
         {
+            if (movementLocked)
+            {
+                _inputVector = Vector2.zero;
+                return;
+            }
             _inputVector = input;
         }
 
@@ -91,11 +102,23 @@ namespace CharacterMovement
             if (!_isInitialized) return;
 
             _groundBuffer.Update();
+            
+            if (movementLocked)
+            {
+                _inputVector = Vector2.zero;
+                _lookVector = Vector2.zero;
+                _moveVector = Vector3.zero;
+
+                _inertiaVector = Vector3.zero; 
+                _velocity = Vector3.zero;
+                _jumpCount = 0;
+                return;
+            }
+            
             ApplyAcceleration();
             AccumulateInertia();
             AccumulateGravity();
             Move();
-            Look();
         }
 
 
@@ -124,14 +147,29 @@ namespace CharacterMovement
 
         private void ApplyAcceleration()
         {
+            if (Camera.main == null)
+                return;
+
+            Vector3 camForward = Camera.main.transform.forward;
+            Vector3 camRight = Camera.main.transform.right;
+
+            camForward.y = 0;
+            camRight.y = 0;
+
+            camForward.Normalize();
+            camRight.Normalize();
+
+            Vector3 inputDirection = (camForward * _inputVector.y + camRight * _inputVector.x).normalized;
+
             if (_inputVector != Vector2.zero)
             {
                 float factor = 1 - (_groundBuffer.IsGroundedThisFrame
                     ? _settings.GroundAccelerationFactor
                     : _settings.AerialAccelerationFactor);
+
                 _moveVector = Vector3.Lerp(
                     _moveVector,
-                    _inputVector.X0Z() * (_settings.Speed * _speedMultiplier),
+                    inputDirection * (_settings.Speed * _speedMultiplier),
                     1 - Mathf.Pow(factor, 60 * Time.deltaTime)
                 );
             }
@@ -140,12 +178,15 @@ namespace CharacterMovement
                 float factor = 1 - (_groundBuffer.IsGroundedThisFrame
                     ? _settings.GroundDecelerationFactor
                     : _settings.AerialDecelerationFactor);
+
                 _moveVector = Vector3.Lerp(
                     _moveVector,
-                    _inputVector.X0Z() * (_settings.Speed * _speedMultiplier),
+                    Vector3.zero,
                     1 - Mathf.Pow(factor, 60 * Time.deltaTime)
                 );
-                if (_moveVector.sqrMagnitude < 0.005f) _moveVector = Vector2.zero;
+
+                if (_moveVector.sqrMagnitude < 0.005f)
+                    _moveVector = Vector3.zero;
             }
         }
 
@@ -186,37 +227,34 @@ namespace CharacterMovement
         {
             _velocity = _moveVector + _inertiaVector;
 
-            if (_velocity != Vector3.zero)
-                _characterController.Move(_characterController.transform.rotation * _velocity * Time.deltaTime);
-        }
+            // Rotate toward movement direction (only horizontal)
+            Vector3 horizontalMove = _moveVector;
+            horizontalMove.y = 0;
 
-        private void Look()
-        {
-            _characterController.transform.Rotate(Vector3.up, _settings.TurnSpeed * _lookVector.x, Space.Self);
-            
-            if (_head)
+            if (horizontalMove.sqrMagnitude > 0.001f)
             {
-                _head.Rotate(Vector3.right, _settings.TurnSpeed * -_lookVector.y, Space.Self);
-                ClampHeadRotation();
+                Quaternion targetRotation = Quaternion.LookRotation(horizontalMove);
+                transform.rotation = Quaternion.Slerp(
+                    transform.rotation,
+                    targetRotation,
+                    _settings.TurnSpeed * Time.deltaTime
+                );
             }
-        }
 
-        private void ClampHeadRotation()
+            if (_velocity != Vector3.zero)
+                _characterController.Move(_velocity * Time.deltaTime);
+        }
+        
+        public void TeleportTo(Vector3 targetPosition)
         {
-            var cameraAngle = Vector3.SignedAngle(_characterController.transform.forward,
-                _head.forward,
-                _characterController.transform.right
-            );
-            if (cameraAngle > 90)
-                _head.localRotation = Quaternion.LookRotation(
-                    Vector3.down,
-                    Vector3.forward
-                );
-            else if (cameraAngle < -90)
-                _head.localRotation = Quaternion.LookRotation(
-                    Vector3.up,
-                    Vector3.back
-                );
+            if (controller == null)
+                controller = GetComponent<CharacterController>();
+
+            moveDirection = Vector3.zero;
+
+            controller.enabled = false;
+            transform.position = targetPosition;
+            controller.enabled = true;
         }
 
         private void OnDestroy()

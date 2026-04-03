@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <MovementSettings>k__BackingField:
     <Speed>k__BackingField: 3
-    <TurnSpeed>k__BackingField: 0.1
+    <TurnSpeed>k__BackingField: 3
     <SprintMultiplier>k__BackingField: 1
     <GroundAccelerationFactor>k__BackingField: 0.5
     <GroundDecelerationFactor>k__BackingField: 0.5

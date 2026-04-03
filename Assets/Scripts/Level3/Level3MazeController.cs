@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using Muryotaisu;
+using CharacterMovement;
 using TMPro;
 
 public class Level3MazeController : MonoBehaviour
@@ -211,14 +211,14 @@ public class Level3MazeController : MonoBehaviour
             yield break;
         }
 
-        MuryotaisuController controller = null;
+        CharacterMovementController controller = null;
 
         if (playerMovementScript != null)
         {
-            controller = playerMovementScript as MuryotaisuController;
+            controller = playerMovementScript as CharacterMovementController;
 
             if (controller == null)
-                controller = playerMovementScript.GetComponent<MuryotaisuController>();
+                controller = playerMovementScript.GetComponent<CharacterMovementController>();
         }
 
         if (controller != null)
@@ -275,9 +275,9 @@ public class Level3MazeController : MonoBehaviour
         
         if (playerMovementScript != null)
         {
-            MuryotaisuController controller = playerMovementScript as MuryotaisuController;
+            CharacterMovementController controller = playerMovementScript as CharacterMovementController;
             if (controller == null)
-                controller = playerMovementScript.GetComponent<MuryotaisuController>();
+                controller = playerMovementScript.GetComponent<CharacterMovementController>();
 
             if (controller != null)
                 controller.movementLocked = true;
@@ -355,10 +355,10 @@ public class Level3MazeController : MonoBehaviour
     {
         if (respawnPoint == null || playerMovementScript == null) return;
 
-        MuryotaisuController controller = playerMovementScript as MuryotaisuController;
+        CharacterMovementController controller = playerMovementScript as CharacterMovementController;
 
         if (controller == null)
-            controller = playerMovementScript.GetComponent<Muryotaisu.MuryotaisuController>();
+            controller = playerMovementScript.GetComponent<CharacterMovementController>();
 
         if (controller != null)
         {
