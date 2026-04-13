@@ -352,71 +352,71 @@ public class ThreeWheelFateManager : MonoBehaviour
         // Wait to show result
         yield return new WaitForSeconds(resultDisplayTime);
         
-        // Handle outcome based on color
-        if (outcome == WheelOutcome.Green)
-        {
-            // Green: proceed to next wheel or final scene
-            if (wheelIndex == 0)
-            {
-                // Show wheel 2 (wheel 1 becomes dimmed/completed)
-                SetupWheel2();
-            }
-            else if (wheelIndex == 1)
-            {
-                // Show wheel 3 (wheels 1 & 2 become dimmed/completed)
-                SetupWheel3();
-            }
-            else if (wheelIndex == 2 && outcome == WheelOutcome.Green)
-            {
-                Debug.Log("ALL WHEELS GREEN - Starting maze continuation!");
-        
-                if (GameProgress.Instance != null)
-                {
-                    GameProgress.Instance.allWheelsGreen = true;
-                }
-        
-                wheelPanel.SetActive(false);
-        
-                if (Level3MazeController.Instance != null)
-                {
-                    Level3MazeController.Instance.StartMazePhase();
-                }
-                else
-                {
-                    Debug.LogError("Level3MazeController not found!");
-                }
-            }
-        }
-        else if (outcome == WheelOutcome.Yellow)
-        {
-            // Yellow: return to Level 2
-            Debug.Log("Yellow outcome - Returning to Level 2");
-            ReturnToLevel2();
-        }
-        else if (outcome == WheelOutcome.Red)
-        {
-            // Red: return to Level 1
-            Debug.Log("Red outcome - Returning to Level 1");
-            ReturnToLevel1();
-        }
+        // // Handle outcome based on color
+        // if (outcome == WheelOutcome.Green)
+        // {
+        //     // Green: proceed to next wheel or final scene
+        //     if (wheelIndex == 0)
+        //     {
+        //         // Show wheel 2 (wheel 1 becomes dimmed/completed)
+        //         SetupWheel2();
+        //     }
+        //     else if (wheelIndex == 1)
+        //     {
+        //         // Show wheel 3 (wheels 1 & 2 become dimmed/completed)
+        //         SetupWheel3();
+        //     }
+        //     else if (wheelIndex == 2 && outcome == WheelOutcome.Green)
+        //     {
+        //         Debug.Log("ALL WHEELS GREEN - Starting maze continuation!");
+        //
+        //         if (GameProgress.Instance != null)
+        //         {
+        //             GameProgress.Instance.allWheelsGreen = true;
+        //         }
+        //
+        //         wheelPanel.SetActive(false);
+        //
+        //         if (Level3MazeController.Instance != null)
+        //         {
+        //             Level3MazeController.Instance.StartMazePhase();
+        //         }
+        //         else
+        //         {
+        //             Debug.LogError("Level3MazeController not found!");
+        //         }
+        //     }
+        // }
+        // else if (outcome == WheelOutcome.Yellow)
+        // {
+        //     // Yellow: return to Level 2
+        //     Debug.Log("Yellow outcome - Returning to Level 2");
+        //     ReturnToLevel2();
+        // }
+        // else if (outcome == WheelOutcome.Red)
+        // {
+        //     // Red: return to Level 1
+        //     Debug.Log("Red outcome - Returning to Level 1");
+        //     ReturnToLevel1();
+        // }
         
         
         // only for testing purposes
-        // if (GameProgress.Instance != null)
-        // {
-        //     GameProgress.Instance.allWheelsGreen = true;
-        // }
-        //
-        // wheelPanel.SetActive(false);
-        //
-        // if (Level3MazeController.Instance != null)
-        // {
-        //     Level3MazeController.Instance.StartMazePhase();
-        // }
-        // else
-        // {
-        //     Debug.LogError("Level3MazeController not found!");
-        // }
+        if (GameProgress.Instance != null)
+        {
+            GameProgress.Instance.allWheelsGreen = true;
+        }
+        
+        wheelPanel.SetActive(false);
+        
+        if (Level3MazeController.Instance != null)
+        {
+            Level3MazeController.Instance.StartMazePhase();
+        }
+        else
+        {
+            Debug.LogError("Level3MazeController not found!");
+        }
     }
 
     void ReturnToLevel1()

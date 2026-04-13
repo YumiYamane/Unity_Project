@@ -232,13 +232,13 @@ public class Level2Manager : MonoBehaviour
     public void TryPlaceStars()
     {
         if (levelComplete) return;
-        
+    
         if (envelopesRead < totalEnvelopes)
         {
             Debug.Log("You need to find all envelopes first!");
             return;
         }
-        
+    
         if (playerMovementScript != null)
         {
             MuryotaisuController controller = playerMovementScript as MuryotaisuController;
@@ -248,85 +248,45 @@ public class Level2Manager : MonoBehaviour
             if (controller != null)
                 controller.movementLocked = true;
         }
-        
-        if (CaveEntrance.Instance != null)
-        {
-            CaveEntrance.Instance.StopMusic();
-        }
-        
-        StartCoroutine(PlayCauldronSequence());
+
+        StartCoroutine(FinishLevel2());
     }
     
-    private IEnumerator PlayCauldronSequence()
+    private IEnumerator FinishLevel2()
     {
         if (levelComplete) yield break;
         levelComplete = true;
-        musicPlayed = true;
-        
-        Debug.Log("Playing cauldron sequence...");
-        
-        // Make Hikari face the gamer and dance
-        if (playerMovementScript != null)
-        {
-            MuryotaisuController controller =
-                playerMovementScript.GetComponent<MuryotaisuController>();
 
-            if (controller != null)
-                controller.FaceCameraAndDance();
-        }
+        Debug.Log("Level 2 complete - transitioning to Level 3...");
         
-        // Play music
-        if (audioSource != null && cauldronSound != null)
-        {
-            audioSource.PlayOneShot(cauldronSound);
-        }
-        
-        // Record that music was played
-        if (GameProgress.Instance != null)
-        {
-            GameProgress.Instance.SetMusicPlayed();
-        }
-        
-        // Wait for music to finish
-        yield return new WaitForSeconds(waitTimeAfterMusic);
-        
-        // Resume background music
+        // Small pause for effect
+        yield return new WaitForSeconds(2f);
+
+        // Resume background music if it was stopped
         if (MusicManager.Instance != null)
         {
             MusicManager.Instance.ResumeMusic();
         }
-        
+
         // Calculate completion time
         float completionTime = Time.time - startTime;
-        
-        // Record Level 2 stats in GameProgress
+
+        // Record Level 2 stats
         if (GameProgress.Instance != null)
         {
             GameProgress.Instance.RecordLevel2Stats(
                 envelopesRead,
                 totalEnvelopes,
                 completionTime,
-                musicPlayed
+                false // musicPlayed is now false
             );
-            
+
             Debug.Log($"Level 2 Complete! Time: {completionTime:F1}s, Envelopes: {envelopesRead}/{totalEnvelopes}");
         }
-        
-        // AUTO-SAVE before transitioning
-        SaveSystem.SaveGame(nextSceneName, 3); // Level 3 is next
-        
-        // Load next scene
+
+        // Save before transition
+        SaveSystem.SaveGame(nextSceneName, 3);
+
         SceneManager.LoadScene(nextSceneName);
-    }
-    
-    // Public getter for UI or other scripts
-    public int GetEnvelopesRead()
-    {
-        return envelopesRead;
-    }
-    
-    public bool IsLevelComplete()
-    {
-        return levelComplete;
     }
 }

@@ -18,65 +18,65 @@ public class Level3Manager : MonoBehaviour
     
     void Start()
     {
-        // // RESTORE PROGRESS IF RESUMING
-        // SaveData save = SaveSystem.LoadGame();
-        // if (save != null && save.currentLevel == 3 && GameProgress.Instance != null)
-        // {
-        //     Debug.Log("Restoring Level 3 progress...");
-        //     SaveSystem.RestoreGameProgress(save);
-        // }
-        //
-        // // Auto-find components if not assigned
-        // if (koCuriosity == null)
-        // {
-        //     koCuriosity = FindObjectOfType<KoCuriosity>();
-        // }
-        //
-        // if (dialogueManager == null)
-        // {
-        //     dialogueManager = FindObjectOfType<DialogueManager>();
-        // }
-        //
-        // if (mazeController == null)
-        // {
-        //     mazeController = FindObjectOfType<Level3MazeController>();
-        // }
-        //
-        // // Connect Kō to start dialogue when ready
-        // if (koCuriosity != null)
-        // {
-        //     koCuriosity.dialogueManager = dialogueManager;
-        // }
-        //
-        // // Restore state from GameProgress
-        // if (GameProgress.Instance != null)
-        // {
-        //     dialogueComplete = GameProgress.Instance.level3DialogueComplete;
-        //
-        //     if (GameProgress.Instance.level3MazeUnlocked)
-        //     {
-        //         Debug.Log("Level 3 maze already unlocked. Starting phase 2 directly.");
-        //
-        //         if (mazeController != null)
-        //         {
-        //             mazeController.StartMazePhase();
-        //         }
-        //
-        //         return;
-        //     }
-        // }
-        //
-        // Debug.Log("Level 3 started - Kō will analyze player, then start dialogue");
+        // RESTORE PROGRESS IF RESUMING
+        SaveData save = SaveSystem.LoadGame();
+        if (save != null && save.currentLevel == 3 && GameProgress.Instance != null)
+        {
+            Debug.Log("Restoring Level 3 progress...");
+            SaveSystem.RestoreGameProgress(save);
+        }
         
-        //only for testing, remove later
+        // Auto-find components if not assigned
+        if (koCuriosity == null)
+        {
+            koCuriosity = FindObjectOfType<KoCuriosity>();
+        }
+        
+        if (dialogueManager == null)
+        {
+            dialogueManager = FindObjectOfType<DialogueManager>();
+        }
+        
         if (mazeController == null)
         {
             mazeController = FindObjectOfType<Level3MazeController>();
         }
-        if (mazeController != null)
+        
+        // Connect Kō to start dialogue when ready
+        if (koCuriosity != null)
         {
-            mazeController.StartMazePhase();
+            koCuriosity.dialogueManager = dialogueManager;
         }
+        
+        // Restore state from GameProgress
+        if (GameProgress.Instance != null)
+        {
+            dialogueComplete = GameProgress.Instance.level3DialogueComplete;
+        
+            if (GameProgress.Instance.level3MazeUnlocked)
+            {
+                Debug.Log("Level 3 maze already unlocked. Starting phase 2 directly.");
+        
+                if (mazeController != null)
+                {
+                    mazeController.StartMazePhase();
+                }
+        
+                return;
+            }
+        }
+        
+        Debug.Log("Level 3 started - Kō will analyze player, then start dialogue");
+        
+        //only for testing, remove later
+        // if (mazeController == null)
+        // {
+        //     mazeController = FindObjectOfType<Level3MazeController>();
+        // }
+        // if (mazeController != null)
+        // {
+        //     mazeController.StartMazePhase();
+        // }
     }
     
     public void OnDialogueComplete()

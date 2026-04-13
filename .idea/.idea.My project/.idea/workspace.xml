@@ -6,33 +6,14 @@
   <component name="ChangeListManager">
     <list default="true" id="b80190d2-ba0f-4520-a3c4-e7ff7dd8939d" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.My project/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.My project/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Lecture6.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Lecture6/Graphics.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Lecture6/Graphics/OldManCharacter.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Lecture6/Graphics/OldManCharacter/Animations.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Lecture6/Graphics/OldManCharacter/Animations/Ch39_nonPBR@Idle(1).fbx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Lecture6/Graphics/OldManCharacter/Animations/Ch39_nonPBR@Idle(1).fbx.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Lecture6/Graphics/OldManCharacter/Animations/Ch39_nonPBR@Left Strafe Walk.fbx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Lecture6/Graphics/OldManCharacter/Animations/Ch39_nonPBR@Left Strafe Walk.fbx.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Lecture6/Graphics/OldManCharacter/Animations/Ch39_nonPBR@Rifle Aiming Idle.fbx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Lecture6/Graphics/OldManCharacter/Animations/Ch39_nonPBR@Rifle Aiming Idle.fbx.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Lecture6/Graphics/OldManCharacter/Animations/Ch39_nonPBR@Walking Backwards.fbx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Lecture6/Graphics/OldManCharacter/Animations/Ch39_nonPBR@Walking Backwards.fbx.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Lecture6/Graphics/OldManCharacter/Animations/Ch39_nonPBR@Walking.fbx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Lecture6/Graphics/OldManCharacter/Animations/Ch39_nonPBR@Walking.fbx.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Lecture6/Graphics/OldManCharacter/Animations/TopBody.mask" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Lecture6/Graphics/OldManCharacter/Animations/TopBody.mask.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Lecture6/Graphics/OldManCharacter/Ch39_nonPBR(2).fbx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Lecture6/Graphics/OldManCharacter/Ch39_nonPBR(2).fbx.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Lecture6/Graphics/Shared.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Lecture6/Graphics/Shared/Animation.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Lecture6/Graphics/Shared/Animation/Character Animator Controller.controller" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Lecture6/Graphics/Shared/Animation/Character Animator Controller.controller.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Mryotaisu/Scripts/CharacterAnimationController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Mryotaisu/Scripts/CharacterAnimationController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Mryotaisu/Scripts/CharacterMovement/CharacterMovementController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Mryotaisu/Scripts/CharacterMovement/CharacterMovementController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Level3 Luminous Maze.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Level3 Luminous Maze.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level3/Level3MazeController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level3/Level3MazeController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Settings/Player Settings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Settings/Player Settings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Mryotaisu/Animators/Character Animator Controller.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Mryotaisu/Animators/Character Animator Controller.controller" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Mryotaisu/Animators/Walk.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Mryotaisu/Animators/Walk.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Level4 Echo of the Light.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Level4 Echo of the Light.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Interaction/PlayerInteractor.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Interaction/PlayerInteractor.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level2/Level2Manager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level2/Level2Manager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level3/KoCuriosity.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level3/KoCuriosity.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level3/Level3Manager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level3/Level3Manager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level3/ThreeWheelFateManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level3/ThreeWheelFateManager.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -236,7 +217,15 @@
       <workItem from="1774635262951" duration="2446000" />
       <workItem from="1774676486795" duration="5002000" />
       <workItem from="1775146870346" duration="5430000" />
-      <workItem from="1775191162956" duration="2078000" />
+      <workItem from="1775191162956" duration="2407000" />
+      <workItem from="1775453377789" duration="625000" />
+      <workItem from="1775664580487" duration="4018000" />
+      <workItem from="1775709686350" duration="3229000" />
+      <workItem from="1775884659064" duration="1496000" />
+      <workItem from="1775887409595" duration="3194000" />
+      <workItem from="1775997435256" duration="3647000" />
+      <workItem from="1776009246962" duration="752000" />
+      <workItem from="1776015596929" duration="4971000" />
     </task>
     <servers />
   </component>

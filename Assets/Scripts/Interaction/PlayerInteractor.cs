@@ -39,6 +39,24 @@ public class PlayerInteractor : MonoBehaviour, IInteractor
                     });
             });
     }
+    
+    public void OpenJewelryBox(JewelryBoxInteractable jewelryBox)
+    {
+        _handIK.weight = 1;
+
+        _handIK.data.target.DOMove(jewelryBox.transform.position, 0.5f)
+            .SetEase(Ease.OutCubic)
+            .OnComplete(() =>
+            {
+                _handIK.data.target.DOMove(
+                        _handIK.data.tip.position, 0.3f)
+                    .SetEase(Ease.OutCubic)
+                    .OnComplete(() =>
+                    {
+                        _handIK.weight = 0;
+                    });
+            });
+    }
 
     private void OnTriggerEnter(Collider other)
     {
