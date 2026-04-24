@@ -14,11 +14,10 @@ public class PlayerInteractor : MonoBehaviour, IInteractor
         _currentPriorityInteractable?.Interact(this);
     }
 
-    public void PickUp(PickUp pickUp)
+    public void PickUp(PickUp pickUp, System.Action onComplete = null)
     {
-        // TODO: Pick up the item using algorithm
         _handIK.weight = 1;
-
+    
         _handIK.data.target.DOMove(pickUp.transform.position, 0.5f)
             .SetEase(Ease.OutCubic)
             .OnComplete(() =>
@@ -34,6 +33,7 @@ public class PlayerInteractor : MonoBehaviour, IInteractor
                     .SetEase(Ease.OutCubic)
                     .OnComplete(() =>
                     {
+                        onComplete?.Invoke();
                         Destroy(pickUp.gameObject);
                         _handIK.weight = 0;
                     });

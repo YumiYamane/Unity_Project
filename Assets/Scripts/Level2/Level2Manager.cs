@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
-using Muryotaisu;
+using CharacterMovement;
 using TMPro;
 
 public class Level2Manager : MonoBehaviour
@@ -130,9 +130,9 @@ public class Level2Manager : MonoBehaviour
     
         if (playerMovementScript != null)
         {
-            MuryotaisuController controller = playerMovementScript as MuryotaisuController;
+            CharacterMovementController controller = playerMovementScript as CharacterMovementController;
             if (controller == null)
-                controller = playerMovementScript.GetComponent<MuryotaisuController>();
+                controller = playerMovementScript.GetComponent<CharacterMovementController>();
 
             if (controller != null)
                 controller.movementLocked = true;
@@ -241,9 +241,9 @@ public class Level2Manager : MonoBehaviour
     
         if (playerMovementScript != null)
         {
-            MuryotaisuController controller = playerMovementScript as MuryotaisuController;
+            CharacterMovementController controller = playerMovementScript as CharacterMovementController;
             if (controller == null)
-                controller = playerMovementScript.GetComponent<MuryotaisuController>();
+                controller = playerMovementScript.GetComponent<CharacterMovementController>();
 
             if (controller != null)
                 controller.movementLocked = true;

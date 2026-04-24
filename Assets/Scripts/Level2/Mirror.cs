@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
-using Muryotaisu;
+using CharacterMovement;
 
 public class Mirror : MonoBehaviour
 {
@@ -36,7 +36,7 @@ public class Mirror : MonoBehaviour
     IEnumerator MirrorSequence(GameObject player)
     {
         // Lock movement
-        var controller = player.GetComponent<MuryotaisuController>();
+        var controller = player.GetComponent<CharacterMovementController>();
         if (controller != null)
             controller.movementLocked = true;
 

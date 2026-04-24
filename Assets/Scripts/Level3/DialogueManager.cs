@@ -3,7 +3,7 @@ using UnityEngine.UI;
 using TMPro;
 using System.Collections;
 using System.Collections.Generic;
-using Muryotaisu;
+using CharacterMovement;
 
 public class DialogueManager : MonoBehaviour
 {
@@ -134,9 +134,9 @@ public class DialogueManager : MonoBehaviour
         
         if (playerMovementScript != null)
         {
-            MuryotaisuController controller = playerMovementScript as MuryotaisuController;
+            CharacterMovementController controller = playerMovementScript as CharacterMovementController;
             if (controller == null)
-                controller = playerMovementScript.GetComponent<MuryotaisuController>();
+                controller = playerMovementScript.GetComponent<CharacterMovementController>();
 
             if (controller != null)
                 controller.movementLocked = true;
@@ -253,9 +253,9 @@ public class DialogueManager : MonoBehaviour
         dialogueBox.SetActive(false);
         if (playerMovementScript != null)
         {
-            MuryotaisuController controller = playerMovementScript as MuryotaisuController;
+            CharacterMovementController controller = playerMovementScript as CharacterMovementController;
             if (controller == null)
-                controller = playerMovementScript.GetComponent<MuryotaisuController>();
+                controller = playerMovementScript.GetComponent<CharacterMovementController>();
         
             if (controller != null)
                 controller.movementLocked = false;

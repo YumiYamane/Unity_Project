@@ -1,6 +1,6 @@
 using UnityEngine;
 using System.Collections;
-using Muryotaisu;
+using CharacterMovement;
 
 public class River : MonoBehaviour
 {
@@ -19,7 +19,7 @@ public class River : MonoBehaviour
 
     IEnumerator DrownSequence(GameObject player)
     {
-        var controller = player.GetComponent<MuryotaisuController>();
+        var controller = player.GetComponent<CharacterMovementController>();
         CharacterController charController = player.GetComponent<CharacterController>();
 
         if (controller != null)

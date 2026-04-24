@@ -3,13 +3,22 @@ using UnityEngine;
 public class PickUp : MonoBehaviour
 {
     [SerializeField] private InteractableComponent _interactable;
+    [SerializeField] private AudioClip _collectSound;
+    [SerializeField] private AudioSource _audioSource;
+    
     private BloomingLight _light;
+    private Envelope _envelope;
     
     private void Awake()
     {
         _light = GetComponent<BloomingLight>();
-        if (_light == null)
-            Debug.LogWarning("No BloomingLight found on " + gameObject.name);
+        _envelope = GetComponent<Envelope>();
+
+        if (_audioSource == null)
+            _audioSource = GetComponent<AudioSource>();
+
+        if (_light == null && _envelope == null)
+            Debug.LogWarning("No BloomingLight or Envelope found on " + gameObject.name);
     }
 
     private void OnEnable()
@@ -24,12 +33,18 @@ public class PickUp : MonoBehaviour
 
     private void OnInteracted(IInteractor interactor)
     {
-        Debug.Log("Interaction works");
-            
         if (interactor is not PlayerInteractor playerInteractor)
             return;
-            
-        playerInteractor.PickUp(this);
-        _light.Dig();
+
+        if (_audioSource != null && _collectSound != null)
+            _audioSource.PlayOneShot(_collectSound);
+
+        if (_envelope != null)
+            playerInteractor.PickUp(this, () => _envelope.Collect());
+        else
+        {
+            playerInteractor.PickUp(this);
+            _light?.Dig();
+        }
     }
 }

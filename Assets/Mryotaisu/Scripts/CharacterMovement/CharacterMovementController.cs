@@ -38,12 +38,15 @@ namespace CharacterMovement
         public bool movementLocked = false;
         private CharacterController controller;
         private Vector3 moveDirection = Vector3.zero;
+        
+        // Wind
+        private Vector3 _windDir = Vector3.zero;
+        private float _windStrength = 0f;
 
         public void Initialize(MovementSettings settings)
         {
             _settings = settings;
             _groundBuffer = new GroundBuffer(_characterController, _settings.CoyoteTime);
-
             _isInitialized = true;
         }
 
@@ -108,7 +111,6 @@ namespace CharacterMovement
                 _inputVector = Vector2.zero;
                 _lookVector = Vector2.zero;
                 _moveVector = Vector3.zero;
-
                 _inertiaVector = Vector3.zero; 
                 _velocity = Vector3.zero;
                 _jumpCount = 0;
@@ -121,11 +123,9 @@ namespace CharacterMovement
             Move();
         }
 
-
         private void FixedUpdate()
         {
             if (!_isInitialized) return;
-
             CheckLanding();
         }
 
@@ -227,7 +227,7 @@ namespace CharacterMovement
         {
             _velocity = _moveVector + _inertiaVector;
 
-            // Rotate toward movement direction (only horizontal)
+            // Rotate toward intended movement direction, not wind-deflected direction
             Vector3 horizontalMove = _moveVector;
             horizontalMove.y = 0;
 
@@ -243,6 +243,26 @@ namespace CharacterMovement
 
             if (_velocity != Vector3.zero)
                 _characterController.Move(_velocity * Time.deltaTime);
+
+            // Apply wind directly, same as gravity — bypasses inertia damping
+            if (_windStrength > 0.1f)
+            {
+                Vector3 windEffect = _windDir.normalized * _windStrength;
+                windEffect.y = 0;
+                _characterController.Move(windEffect * Time.deltaTime);
+            }
+        }
+
+        public void EnterWind(Vector3 dir, float strength)
+        {
+            _windDir = dir;
+            _windStrength = strength;
+        }
+
+        public void ExitWind()
+        {
+            _windDir = Vector3.zero;
+            _windStrength = 0f;
         }
         
         public void TeleportTo(Vector3 targetPosition)

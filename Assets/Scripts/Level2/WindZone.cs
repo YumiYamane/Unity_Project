@@ -1,4 +1,5 @@
 using UnityEngine;
+using CharacterMovement;
 
 [RequireComponent(typeof(Collider))]
 public class WindZone : MonoBehaviour
@@ -23,7 +24,7 @@ public class WindZone : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            var controller = other.GetComponent<Muryotaisu.MuryotaisuController>();
+            var controller = other.GetComponent<CharacterMovementController>();
             if (controller != null)
                 controller.EnterWind(windDirection.normalized, windStrength);
 
@@ -36,7 +37,7 @@ public class WindZone : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            var controller = other.GetComponent<Muryotaisu.MuryotaisuController>();
+            var controller = other.GetComponent<CharacterMovementController>();
             if (controller != null)
                 controller.ExitWind();
 
