@@ -2164,6 +2164,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 770699291}
   m_CullTransparentMesh: 1
+--- !u!1 &783861443 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7929272767570083310, guid: 896c9d7654049724c951af2f44f5e96b, type: 3}
+  m_PrefabInstance: {fileID: 1732684686}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &783861447
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 783861443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4a7d256823e43642818d11c0ef28aae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  collectedColors: []
+  collectEffect: {fileID: 7097213659380836345, guid: 7100c11b6daef964b95e0738ea82fdc3, type: 3}
+  collectSound: {fileID: 8300000, guid: 2f387c34043ee0f4ea0e41cf520c7dce, type: 3}
+  level1Manager: {fileID: 1277696698}
 --- !u!1 &819972082 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1435467742513656, guid: 9b6eba5dea9e77a4abd8f45df1ffffb6, type: 3}
@@ -3134,15 +3155,11 @@ MonoBehaviour:
   levelTimeLimit: 120
   starSpawner: {fileID: 1913879868}
   playerMovementScript: {fileID: 1732684687}
+  starCollector: {fileID: 783861447}
   colorCounterText: {fileID: 198740104}
   timerText: {fileID: 920492605}
   messageText: {fileID: 160390676}
   fadePanel: {fileID: 770699293}
-  directionalLight: {fileID: 0}
-  nightStartIntensity: 0
-  dayIntensity: 1
-  nightColor: {r: 0, g: 0, b: 0, a: 0}
-  dayColor: {r: 1, g: 1, b: 1, a: 1}
   windZone: {fileID: 0}
   fadeDuration: 2
   waitBeforeNextLevel: 2
@@ -4220,13 +4237,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 3987446843342423246, guid: 896c9d7654049724c951af2f44f5e96b, type: 3}
+      propertyPath: m_Radius
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 908898826041082085, guid: 896c9d7654049724c951af2f44f5e96b, type: 3}
-      insertIndex: 1
-      addedObject: {fileID: 2006004973}
-    m_AddedComponents: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7929272767570083310, guid: 896c9d7654049724c951af2f44f5e96b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 783861447}
   m_SourcePrefab: {fileID: 100100000, guid: 896c9d7654049724c951af2f44f5e96b, type: 3}
 --- !u!114 &1732684687 stripped
 MonoBehaviour:
@@ -4637,12 +4658,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2006004972}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.004952126, z: -0, w: -0.9999878}
-  m_LocalPosition: {x: 0.02227053, y: 1, z: 2.3098927}
+  m_LocalRotation: {x: -0, y: -0.9999878, z: -0, w: 0.004952126}
+  m_LocalPosition: {x: 0.42772946, y: 1, z: -13.239893}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1732684693}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2006004974
 MonoBehaviour:
@@ -4953,3 +4974,4 @@ SceneRoots:
   - {fileID: 1277696699}
   - {fileID: 4679314826243106970}
   - {fileID: 1732684686}
+  - {fileID: 2006004973}

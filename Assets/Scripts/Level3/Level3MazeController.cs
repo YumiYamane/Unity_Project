@@ -112,8 +112,7 @@ public class Level3MazeController : MonoBehaviour
         if (sameSceneMazeExit != null)
             sameSceneMazeExit.ResetExit();
 
-        BloomingLight[] lights = FindObjectsOfType<BloomingLight>(true);
-        foreach (BloomingLight light in lights)
+        foreach (BloomingLight light in BloomingLight.All)
         {
             if (light != null)
                 light.ResetLight();
@@ -309,8 +308,7 @@ public class Level3MazeController : MonoBehaviour
         if (sameSceneMazeExit != null)
             sameSceneMazeExit.ResetExit();
 
-        BloomingLight[] lights = FindObjectsOfType<BloomingLight>(true);
-        foreach (BloomingLight light in lights)
+        foreach (BloomingLight light in BloomingLight.All)
         {
             if (light != null)
                 light.ResetLight();

@@ -39,6 +39,7 @@ public static class SaveSystem
     // Save current game state
     public static void SaveGame(string sceneName, int level)
     {
+        Debug.Log(Application.persistentDataPath);
         SaveData data = new SaveData();
         data.currentScene = sceneName;
         data.currentLevel = level;

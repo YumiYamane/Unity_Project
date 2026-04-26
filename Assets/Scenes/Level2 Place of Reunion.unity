@@ -10639,8 +10639,8 @@ Transform:
   m_GameObject: {fileID: 1646513680}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.08, y: 2.37, z: -0.23}
-  m_LocalScale: {x: 24.796843, y: 4.5886, z: 13.938589}
+  m_LocalPosition: {x: 2.04, y: 2.37, z: -0.23}
+  m_LocalScale: {x: 20.562452, y: 4.5886, z: 13.938589}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -13082,15 +13082,22 @@ MonoBehaviour:
   messageText: {fileID: 101086069}
   cauldron: {fileID: 1288181179}
   cave: {fileID: 812778646}
-  cauldronSound: {fileID: 8300000, guid: 01237d3003f5bce4880199db58ed110d, type: 3}
   playerMovementScript: {fileID: 218871683}
+  allEnvelopes:
+  - {fileID: 5924197393690903062}
+  - {fileID: 375724032}
+  - {fileID: 766254552}
+  - {fileID: 1939042896}
+  - {fileID: 1785227793}
+  - {fileID: 47579630}
+  audioSource: {fileID: 2044089218}
+  cauldronSound: {fileID: 8300000, guid: 01237d3003f5bce4880199db58ed110d, type: 3}
+  levelFailSound: {fileID: 8300000, guid: df19a420b7ea7754897be867b238fdc0, type: 3}
+  caveRevealSound: {fileID: 8300000, guid: 88b3c838d0d312042ac2a3ee691ab22b, type: 3}
   nextSceneName: Level3 Luminous Maze
   waitTimeAfterMusic: 26
   bridge: {fileID: 189652886}
   respawnPoint: {fileID: 326184393}
-  audioSource: {fileID: 2044089218}
-  levelFailSound: {fileID: 8300000, guid: df19a420b7ea7754897be867b238fdc0, type: 3}
-  caveRevealSound: {fileID: 8300000, guid: 88b3c838d0d312042ac2a3ee691ab22b, type: 3}
 --- !u!82 &2044089218
 AudioSource:
   m_ObjectHideFlags: 0
@@ -13767,6 +13774,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a260043a106e63241898b206b50a0eee, type: 3}
+--- !u!114 &5924197393690903062 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4092850285108437291, guid: a260043a106e63241898b206b50a0eee, type: 3}
+  m_PrefabInstance: {fileID: 5924197393690903061}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e511d14f39bcd5245a9d3ee3b8e001e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -12,7 +12,7 @@ public class Level2Manager : MonoBehaviour
     public int totalEnvelopes = 5;
     
     [Header("Timer")]
-    public float levelTimeLimit = 150f; // 2.5 minutes
+    public float levelTimeLimit = 150f;
     private float timeRemaining;
 
     [Header("UI")]
@@ -23,47 +23,53 @@ public class Level2Manager : MonoBehaviour
     [Header("References")]
     public Cauldron cauldron;
     public GameObject cave;
-    public AudioClip cauldronSound;
     public MonoBehaviour playerMovementScript;
+    [SerializeField] private Envelope[] allEnvelopes; 
+    
+    [Header("Audio")]
+    public AudioSource audioSource;
+    public AudioClip cauldronSound;
+    public AudioClip levelFailSound;
+    public AudioClip caveRevealSound;
     
     [Header("Scene Transition")]
     public string nextSceneName = "Level3 Luminous Maze";
     public float waitTimeAfterMusic = 26f;
     
-    private int envelopesRead = 0;
-    private float startTime;
-    private bool levelComplete = false;
-    private bool levelFailed = false;
-    private bool musicPlayed = false;
-    
     [Header("Progress Unlocks")]
-    public GameObject bridge; // Revealed after 2nd envelope
+    public GameObject bridge;
     
     [Header("Respawn")]
     public Transform respawnPoint;
     
-    [Header("Audio")]
-    public AudioSource audioSource;
-    public AudioClip levelFailSound;
-    public AudioClip caveRevealSound;
-    
-    private Envelope[] allEnvelopes;
+    private int envelopesRead = 0;
+    private float startTime;
+    private bool levelComplete = false;
+    private bool levelFailed = false;
     
     void Awake()
     {
-        Instance = this;
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+            return;
+        }
     }
     
     void Start()
     {
-        allEnvelopes = FindObjectsOfType<Envelope>(true); // include inactive
+        if (allEnvelopes == null || allEnvelopes.Length == 0)
+            Debug.LogError("Envelopes not assigned in Level2Manager Inspector!");
 
         timeRemaining = levelTimeLimit;
         UpdateTimerUI();
         UpdateEnvelopeUI();
         startTime = Time.time;
         
-        // RESTORE PROGRESS IF RESUMING
         SaveData save = SaveSystem.LoadGame();
         if (save != null && save.currentLevel == 2 && GameProgress.Instance != null)
         {
@@ -71,23 +77,17 @@ public class Level2Manager : MonoBehaviour
             SaveSystem.RestoreGameProgress(save);
         }
         
-        // Initialize GameProgress
         if (GameProgress.Instance != null)
         {
             GameProgress.Instance.totalEnvelopes = totalEnvelopes;
             GameProgress.Instance.envelopesFound = 0;
         }
         
-        // Make sure cave is hidden at start
         if (cave != null)
-        {
             cave.SetActive(false);
-        }
         
         if (bridge != null)
-        {
             bridge.SetActive(false);
-        }
     }
     
     void Update()
@@ -110,7 +110,6 @@ public class Level2Manager : MonoBehaviour
 
         int minutes = Mathf.FloorToInt(timeRemaining / 60f);
         int seconds = Mathf.FloorToInt(timeRemaining % 60f);
-
         timerText.text = $"Time Until Forgetting: {minutes:00}:{seconds:00}";
 
         if (timeRemaining < 30f)
@@ -126,8 +125,6 @@ public class Level2Manager : MonoBehaviour
         if (levelFailed || levelComplete) yield break;
         levelFailed = true;
     
-        Debug.Log("Level 1 Failed - Daybreak arrived!");
-    
         if (playerMovementScript != null)
         {
             CharacterMovementController controller = playerMovementScript as CharacterMovementController;
@@ -138,11 +135,8 @@ public class Level2Manager : MonoBehaviour
                 controller.movementLocked = true;
         }
         
-        // Play failure sound
         if (audioSource != null && levelFailSound != null)
-        {
             audioSource.PlayOneShot(levelFailSound);
-        }
 
         if (messageText != null)
         {
@@ -152,7 +146,6 @@ public class Level2Manager : MonoBehaviour
         }
 
         yield return new WaitForSeconds(3f);
-
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
     
@@ -161,23 +154,14 @@ public class Level2Manager : MonoBehaviour
         envelopesRead++;
         Debug.Log($"Envelope read! Total: {envelopesRead}/{totalEnvelopes}");
         
-        // Update GameProgress
         if (GameProgress.Instance != null)
-        {
             GameProgress.Instance.AddEnvelope();
-        }
         
-        // Reveal bridge after 2nd envelope
         if (envelopesRead == 2 && bridge != null)
-        {
             bridge.SetActive(true);
-        }
         
-        // Check if all envelopes found
         if (envelopesRead >= totalEnvelopes)
-        {
             ActivateCauldron();
-        }
         
         UpdateEnvelopeUI();
     }
@@ -185,9 +169,7 @@ public class Level2Manager : MonoBehaviour
     void UpdateEnvelopeUI()
     {
         if (envelopeCounterText == null) return;
-
-        envelopeCounterText.text =
-            $"Envelopes:\n{envelopesRead} / {totalEnvelopes}";
+        envelopeCounterText.text = $"Envelopes:\n{envelopesRead} / {totalEnvelopes}";
     }
     
     public void ResetEnvelopes()
@@ -197,16 +179,13 @@ public class Level2Manager : MonoBehaviour
         if (GameProgress.Instance != null)
             GameProgress.Instance.envelopesFound = 0;
 
-        // Reset envelope visibility
         foreach (var env in allEnvelopes)
         {
-            // Only reset envelopes that belong to this level
             if (env != null)
                 env.gameObject.SetActive(env.envelopeIndex == 0);
         }
 
         UpdateEnvelopeUI();
-
         Debug.Log("Envelopes reset and reactivated.");
     }
     
@@ -216,9 +195,7 @@ public class Level2Manager : MonoBehaviour
         {
             cave.SetActive(true);
             if (audioSource != null && caveRevealSound != null)
-            {
                 audioSource.PlayOneShot(caveRevealSound);
-            }
             Debug.Log("Cave is revealed!");
         }
         
@@ -259,34 +236,24 @@ public class Level2Manager : MonoBehaviour
 
         Debug.Log("Level 2 complete - transitioning to Level 3...");
         
-        // Small pause for effect
         yield return new WaitForSeconds(2f);
 
-        // Resume background music if it was stopped
         if (MusicManager.Instance != null)
-        {
             MusicManager.Instance.ResumeMusic();
-        }
 
-        // Calculate completion time
         float completionTime = Time.time - startTime;
 
-        // Record Level 2 stats
         if (GameProgress.Instance != null)
         {
             GameProgress.Instance.RecordLevel2Stats(
                 envelopesRead,
                 totalEnvelopes,
                 completionTime,
-                false // musicPlayed is now false
+                false
             );
-
-            Debug.Log($"Level 2 Complete! Time: {completionTime:F1}s, Envelopes: {envelopesRead}/{totalEnvelopes}");
         }
 
-        // Save before transition
         SaveSystem.SaveGame(nextSceneName, 3);
-
         SceneManager.LoadScene(nextSceneName);
     }
 }

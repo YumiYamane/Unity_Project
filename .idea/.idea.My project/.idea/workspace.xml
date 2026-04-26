@@ -6,20 +6,26 @@
   <component name="ChangeListManager">
     <list default="true" id="b80190d2-ba0f-4520-a3c4-e7ff7dd8939d" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.My project/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.My project/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Mryotaisu/Scripts/CharacterMovement/CharacterMovementController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Mryotaisu/Scripts/CharacterMovement/CharacterMovementController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Envelope.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Envelope.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Level1 Falling Stars.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Level1 Falling Stars.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Level2 Place of Reunion.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Level2 Place of Reunion.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Level3 Luminous Maze.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Level3 Luminous Maze.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Level4 Echo of the Light.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Level4 Echo of the Light.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Interaction/PickUp.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Interaction/PickUp.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Interaction/PlayerInteractor.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Interaction/PlayerInteractor.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level1/Level1Manager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level1/Level1Manager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level1/StarCollector.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level1/StarCollector.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level2/Envelope.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level2/Envelope.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level2/Level2Manager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level2/Level2Manager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level2/Mirror.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level2/Mirror.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level2/River.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level2/River.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level2/WindZone.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level2/WindZone.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level3/DialogueManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level3/DialogueManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level3/BloomingLight.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level3/BloomingLight.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level3/Level3Manager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level3/Level3Manager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level3/Level3MazeController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level3/Level3MazeController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level3/PlayerDigController.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level3/PlayerDigController.cs.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Level4/Level4Manager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Level4/Level4Manager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/PlayerMovement.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/PlayerMovement.cs.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/SaveSystem.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/SaveSystem.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/TimeOfDayController.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/TimeOfDayController.cs.meta" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -239,6 +245,9 @@
       <workItem from="1777023783574" duration="1069000" />
       <workItem from="1777043361277" duration="216000" />
       <workItem from="1777046561849" duration="1370000" />
+      <workItem from="1777184439246" duration="3666000" />
+      <workItem from="1777198695338" duration="1280000" />
+      <workItem from="1777217450396" duration="5236000" />
     </task>
     <servers />
   </component>

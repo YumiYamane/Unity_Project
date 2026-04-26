@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class BloomingLight : MonoBehaviour
@@ -11,6 +12,18 @@ public class BloomingLight : MonoBehaviour
     public GameObject missEffect;
 
     private bool alreadyUsed = false;
+    
+    public static List<BloomingLight> All = new List<BloomingLight>();
+
+    void OnEnable()
+    {
+        All.Add(this);
+    }
+
+    void OnDisable()
+    {
+        All.Remove(this);
+    }
 
     public void Dig()
     {

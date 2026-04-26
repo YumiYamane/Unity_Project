@@ -35,6 +35,8 @@ public class PickUp : MonoBehaviour
     {
         if (interactor is not PlayerInteractor playerInteractor)
             return;
+        
+        _interactable.enabled = false;
 
         if (_audioSource != null && _collectSound != null)
             _audioSource.PlayOneShot(_collectSound);
@@ -46,5 +48,16 @@ public class PickUp : MonoBehaviour
             playerInteractor.PickUp(this);
             _light?.Dig();
         }
+    }
+    
+    public void ResetPickUp()
+    {
+        _interactable.enabled = true;
+        var envelope = GetComponent<Envelope>();
+        if (envelope != null)
+            envelope.ResetEnvelope(); 
+            
+        transform.SetParent(null);
+        gameObject.SetActive(false); 
     }
 }

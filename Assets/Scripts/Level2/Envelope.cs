@@ -19,6 +19,7 @@ public class Envelope : MonoBehaviour
     public GameObject mirrorPrefab; // Only used by BAD envelopes
     
     private bool waitingForClose = false;
+    private bool _collected = false;
     
     [Header("Choice Linking")]
     public Envelope pairedEnvelope;
@@ -31,6 +32,9 @@ public class Envelope : MonoBehaviour
 
     public void Collect()
     {
+        if (_collected) return;
+        _collected = true;
+        
         EnvelopeUI.Instance.Show(noteText);
         Level2Manager.Instance.ReadEnvelope(noteText);
 
@@ -95,5 +99,12 @@ public class Envelope : MonoBehaviour
     {
         if (mirrorPrefab != null)
             Instantiate(mirrorPrefab, transform.position + Vector3.forward * 1f, Quaternion.identity);
+    }
+    
+    public void ResetEnvelope()
+    {
+        _collected = false;
+        waitingForClose = false;
+        EnvelopeUI.OnEnvelopeClosed -= OnEnvelopeClosed;
     }
 }

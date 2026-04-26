@@ -39117,8 +39117,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dialogueManager: {fileID: 1763494299}
+  ko: {fileID: 928644932}
   finalSceneName: Final Scene
-  ko: {fileID: 0}
 --- !u!82 &626087682
 AudioSource:
   m_ObjectHideFlags: 0

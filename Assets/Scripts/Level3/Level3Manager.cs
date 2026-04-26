@@ -5,20 +5,34 @@ public class Level3Manager : MonoBehaviour
     public static Level3Manager Instance;
     
     [Header("References")]
-    public KoCuriosity koCuriosity;
-    public DialogueManager dialogueManager;
-    public Level3MazeController mazeController;
+    [SerializeField] private KoCuriosity koCuriosity;           
+    [SerializeField] private DialogueManager dialogueManager;   
+    [SerializeField] private Level3MazeController mazeController; 
     
     private bool dialogueComplete = false;
     
     void Awake()
     {
-        Instance = this;
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+            return;
+        }
     }
     
     void Start()
     {
-        // RESTORE PROGRESS IF RESUMING
+        if (koCuriosity == null)
+            Debug.LogError("KoCuriosity not assigned in Level3Manager Inspector!");
+        if (dialogueManager == null)
+            Debug.LogError("DialogueManager not assigned in Level3Manager Inspector!");
+        if (mazeController == null)
+            Debug.LogError("Level3MazeController not assigned in Level3Manager Inspector!");
+
         SaveData save = SaveSystem.LoadGame();
         if (save != null && save.currentLevel == 3 && GameProgress.Instance != null)
         {
@@ -26,29 +40,9 @@ public class Level3Manager : MonoBehaviour
             SaveSystem.RestoreGameProgress(save);
         }
         
-        // Auto-find components if not assigned
-        if (koCuriosity == null)
-        {
-            koCuriosity = FindObjectOfType<KoCuriosity>();
-        }
-        
-        if (dialogueManager == null)
-        {
-            dialogueManager = FindObjectOfType<DialogueManager>();
-        }
-        
-        if (mazeController == null)
-        {
-            mazeController = FindObjectOfType<Level3MazeController>();
-        }
-        
-        // Connect Kō to start dialogue when ready
         if (koCuriosity != null)
-        {
             koCuriosity.dialogueManager = dialogueManager;
-        }
         
-        // Restore state from GameProgress
         if (GameProgress.Instance != null)
         {
             dialogueComplete = GameProgress.Instance.level3DialogueComplete;
@@ -58,25 +52,13 @@ public class Level3Manager : MonoBehaviour
                 Debug.Log("Level 3 maze already unlocked. Starting phase 2 directly.");
         
                 if (mazeController != null)
-                {
                     mazeController.StartMazePhase();
-                }
         
                 return;
             }
         }
         
         Debug.Log("Level 3 started - Kō will analyze player, then start dialogue");
-        
-        //only for testing, remove later
-        // if (mazeController == null)
-        // {
-        //     mazeController = FindObjectOfType<Level3MazeController>();
-        // }
-        // if (mazeController != null)
-        // {
-        //     mazeController.StartMazePhase();
-        // }
     }
     
     public void OnDialogueComplete()
@@ -87,22 +69,14 @@ public class Level3Manager : MonoBehaviour
         Debug.Log("Level 3 dialogue complete! Opening Fate Wheels...");
         
         if (GameProgress.Instance != null)
-        {
             GameProgress.Instance.level3DialogueComplete = true;
-        }
 
-        // Save after phase 1 is complete
         SaveSystem.SaveGame("Level3 Luminous Maze", 3);
         
-        // Show the three-wheel fate system
         if (ThreeWheelFateManager.Instance != null)
-        {
             ThreeWheelFateManager.Instance.ShowWheel();
-        }
         else
-        {
             Debug.LogError("ThreeWheelFateManager not found!");
-        }
     }
 
     public void OnFateWheelsPassed()
@@ -119,13 +93,9 @@ public class Level3Manager : MonoBehaviour
         SaveSystem.SaveGame("Level3 Luminous Maze", 3);
 
         if (mazeController != null)
-        {
             mazeController.StartMazePhase();
-        }
         else
-        {
-            Debug.LogError("Level3MazeController not found!");
-        }
+            Debug.LogError("Level3MazeController not assigned!");
     }
     
     public bool IsDialogueComplete()

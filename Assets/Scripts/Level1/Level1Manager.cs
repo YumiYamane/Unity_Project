@@ -6,13 +6,16 @@ using UnityEngine.SceneManagement;
 
 public class Level1Manager : MonoBehaviour
 {
+    public static Level1Manager Instance;
+
     [Header("Level Settings")]
     public int totalColorsToCollect = 5;
-    public float levelTimeLimit = 180f; // 3 minutes to collect before sunrise
+    public float levelTimeLimit = 180f;
     
     [Header("References")]
     public StarSpawner starSpawner;
     public MonoBehaviour playerMovementScript;
+    [SerializeField] private StarCollector starCollector; 
     
     [Header("UI")]
     public TMP_Text colorCounterText;
@@ -20,22 +23,11 @@ public class Level1Manager : MonoBehaviour
     public TMP_Text messageText;
     public CanvasGroup fadePanel;
     
-    [Header("Day/Night Cycle - Night to Day")]
-    public Light directionalLight; // The sun
-    public float nightStartIntensity = 0.1f; // Dark at start
-    public float dayIntensity = 1f; // Bright at end
-    public Color nightColor = new Color(0.2f, 0.2f, 0.4f); // Dark blue
-    public Color dayColor = Color.white; // Bright white
-    
-    [Header("Environment")]
-    public WindZone windZone;
-    
     [Header("Scene Transition")]
     public float fadeDuration = 2f;
     public float waitBeforeNextLevel = 2f;
     public string nextSceneName = "Level2 Place of Reunion";
     
-    private StarCollector starCollector;
     private float timeRemaining;
     private float startTime;
     private bool levelComplete = false;
@@ -43,37 +35,38 @@ public class Level1Manager : MonoBehaviour
     
     [Header("Audio")]
     public AudioSource audioSource;
-
     public AudioClip meteorHitSound;
     public AudioClip levelCompleteSound;
     public AudioClip levelFailSound;
 
+    void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+            return;
+        }
+    }
+
     void Start()
     {
-        // Auto-find components
-        starCollector = FindObjectOfType<StarCollector>();
         if (starCollector == null)
-        {
-            Debug.LogError("StarCollector not found in scene!");
-        }
-        
+            Debug.LogError("StarCollector not assigned in Level1Manager Inspector!");
+
         if (starSpawner == null)
-        {
-            starSpawner = FindObjectOfType<StarSpawner>();
-        }
-        
+            Debug.LogError("StarSpawner not assigned in Level1Manager Inspector!");
+
         timeRemaining = levelTimeLimit;
         startTime = Time.time;
         
-        // RESTORE PROGRESS IF RESUMING
         SaveData save = SaveSystem.LoadGame();
         if (save != null && save.currentLevel == 1)
-        {
             Debug.Log("Restoring Level 1 progress...");
-            // Level 1 always starts fresh, but we track it's a resume
-        }
         
-        // Initialize UI
         UpdateColorCounter();
         UpdateTimer();
         
@@ -83,15 +76,6 @@ public class Level1Manager : MonoBehaviour
         if (messageText != null)
             messageText.gameObject.SetActive(false);
         
-        // Set up NIGHT at start
-        if (directionalLight != null)
-        {
-            directionalLight.intensity = nightStartIntensity;
-            directionalLight.color = nightColor;
-            directionalLight.transform.rotation = Quaternion.Euler(-120f, -30f, 0f);
-        }
-        
-        // Initialize GameProgress
         if (GameProgress.Instance != null)
         {
             GameProgress.Instance.totalStars = totalColorsToCollect;
@@ -103,14 +87,9 @@ public class Level1Manager : MonoBehaviour
     {
         if (levelComplete || levelFailed) return;
         
-        // Update timer
         timeRemaining -= Time.deltaTime;
         UpdateTimer();
         
-        // Update night→day cycle based on time
-        UpdateDayNightCycle();
-        
-        // Check if daybreak arrived (failure)
         if (timeRemaining <= 0)
         {
             timeRemaining = 0;
@@ -118,50 +97,23 @@ public class Level1Manager : MonoBehaviour
         }
     }
     
-    void UpdateDayNightCycle()
-    {
-        // Calculate progress (0 = night, 1 = day)
-        float progress = 1f - (timeRemaining / levelTimeLimit);
-        
-        if (directionalLight != null)
-        {
-            // Gradually brighten (sunrise)
-            directionalLight.intensity = Mathf.Lerp(nightStartIntensity, dayIntensity, progress);
-            directionalLight.color = Color.Lerp(nightColor, dayColor, progress);
-            
-            // Rotate sun upward (sunrise)
-            directionalLight.transform.rotation = Quaternion.Euler(
-                Mathf.Lerp(-120f, -30f, progress),
-                -30f,
-                0f
-            );
-        }
-    }
-    
     public void OnStarCollected(string color)
     {
         if (levelComplete || levelFailed) return;
         
-        // Update GameProgress
         if (GameProgress.Instance != null)
-        {
             GameProgress.Instance.AddStar();
-        }
         
         UpdateColorCounter();
         
-        // Check if all colors collected
         if (starCollector.collectedColors.Count >= totalColorsToCollect)
-        {
             StartCoroutine(LevelCompleteSequence());
-        }
     }
     
     public void OnMeteorCollected()
     {
         if (levelComplete || levelFailed) return;
 
-        // Reset star progress
         if (starCollector != null)
             starCollector.collectedColors.Clear();
 
@@ -205,19 +157,12 @@ public class Level1Manager : MonoBehaviour
             int seconds = Mathf.FloorToInt(timeRemaining % 60f);
             timerText.text = $"Time Until Dawn: {minutes:00}:{seconds:00}";
             
-            // Change color as dawn approaches
             if (timeRemaining < 30f)
-            {
                 timerText.color = Color.Lerp(Color.red, Color.white, Mathf.PingPong(Time.time * 2f, 1f));
-            }
             else if (timeRemaining < 60f)
-            {
                 timerText.color = Color.yellow;
-            }
             else
-            {
-                timerText.color = new Color(0.7f, 0.9f, 1f); // Light blue
-            }
+                timerText.color = new Color(0.7f, 0.9f, 1f);
         }
     }
     
@@ -241,20 +186,14 @@ public class Level1Manager : MonoBehaviour
                 controller.movementLocked = true;
         }
         
-        // Play success sound
         if (audioSource != null && levelCompleteSound != null)
-        {
             audioSource.PlayOneShot(levelCompleteSound);
-        }
     
-        // Stop spawning stars
         if (starSpawner != null)
             starSpawner.StopSpawning();
     
-        // Calculate completion time
         float completionTime = Time.time - startTime;
     
-        // Record stats in GameProgress
         if (GameProgress.Instance != null)
         {
             GameProgress.Instance.RecordLevel1Stats(
@@ -264,18 +203,8 @@ public class Level1Manager : MonoBehaviour
             );
         }
     
-        // AUTO-SAVE before transitioning
-        SaveSystem.SaveGame(nextSceneName, 2); // Level 2 is next
+        SaveSystem.SaveGame(nextSceneName, 2);
     
-        // Show success message
-        // if (messageText != null)
-        // {
-        //     messageText.gameObject.SetActive(true);
-        //     messageText.text = "All Stars Collected!\n\nYou've gathered them before dawn!";
-        //     messageText.color = Color.cyan;
-        // }
-    
-        // Fade out to black (going to next level)
         if (fadePanel != null)
         {
             float t = 0f;
@@ -289,8 +218,6 @@ public class Level1Manager : MonoBehaviour
         }
     
         yield return new WaitForSeconds(waitBeforeNextLevel);
-    
-        // Load next scene
         SceneManager.LoadScene(nextSceneName);
     }
     
@@ -311,17 +238,12 @@ public class Level1Manager : MonoBehaviour
                 controller.movementLocked = true;
         }
         
-        // Play failure sound
         if (audioSource != null && levelFailSound != null)
-        {
             audioSource.PlayOneShot(levelFailSound);
-        }
     
-        // Stop spawning
         if (starSpawner != null)
             starSpawner.StopSpawning();
     
-        // Show failure message (NO FADE PANEL - just message)
         if (messageText != null)
         {
             messageText.gameObject.SetActive(true);
@@ -329,10 +251,7 @@ public class Level1Manager : MonoBehaviour
             messageText.color = new Color(1f, 0.7f, 0.3f);
         }
     
-        // Wait to show message
         yield return new WaitForSeconds(3f);
-    
-        // Restart SAME level
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }

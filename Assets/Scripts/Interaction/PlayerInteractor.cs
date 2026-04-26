@@ -17,9 +17,14 @@ public class PlayerInteractor : MonoBehaviour, IInteractor
     public void PickUp(PickUp pickUp, System.Action onComplete = null)
     {
         _handIK.weight = 1;
+        
+        Vector3 originalPosition = pickUp.transform.position;
+        Quaternion originalRotation = pickUp.transform.rotation;
+        Transform originalParent = pickUp.transform.parent;
     
         _handIK.data.target.DOMove(pickUp.transform.position, 0.5f)
             .SetEase(Ease.OutCubic)
+            .SetUpdate(true)
             .OnComplete(() =>
             {
                 pickUp.transform.SetParent(_handIK.data.tip);
@@ -31,10 +36,41 @@ public class PlayerInteractor : MonoBehaviour, IInteractor
                 var pocketLocalPos = _handIK.transform.InverseTransformPoint(_pocket.position);
                 _handIK.data.target.DOLocalMove(pocketLocalPos, 0.5f)
                     .SetEase(Ease.OutCubic)
+                    .SetUpdate(true)
                     .OnComplete(() =>
                     {
                         onComplete?.Invoke();
-                        Destroy(pickUp.gameObject);
+                        
+                        if (pickUp.GetComponent<Envelope>() == null)
+                        {
+                            Destroy(pickUp.gameObject);
+                        }
+                        else
+                        {
+                            pickUp.transform.SetParent(originalParent);
+                            pickUp.transform.SetPositionAndRotation(originalPosition, originalRotation);
+                            pickUp.gameObject.SetActive(false);
+                        }
+                        
+                        _handIK.weight = 0;
+                    });
+            });
+    }
+    
+    public void PlayPickUpAnimation(Vector3 targetPosition)
+    {
+        Debug.Log("PlayPickUpAnimation called at " + targetPosition);
+        _handIK.weight = 1;
+
+        _handIK.data.target.DOMove(targetPosition, 0.3f)
+            .SetEase(Ease.OutCubic)
+            .OnComplete(() =>
+            {
+                var pocketLocalPos = _handIK.transform.InverseTransformPoint(_pocket.position);
+                _handIK.data.target.DOLocalMove(pocketLocalPos, 0.3f)
+                    .SetEase(Ease.OutCubic)
+                    .OnComplete(() =>
+                    {
                         _handIK.weight = 0;
                     });
             });

@@ -12,12 +12,21 @@ public class StarCollector : MonoBehaviour
     public AudioClip collectSound;
     
     [Header("References")]
-    public Level1Manager level1Manager; // Reference to manager
+    public Level1Manager level1Manager; 
+    
+    private PlayerInteractor _playerInteractor;
+    
+    private void Awake()
+    {
+        _playerInteractor = GetComponent<PlayerInteractor>();
+    }
     
     void OnTriggerEnter(Collider other)
     {
+        Debug.Log("Star trigger entered");
         if (other.CompareTag("Star"))
         {
+            _playerInteractor?.PlayPickUpAnimation(other.transform.position);
             // Get star color
             string color = other.GetComponent<Renderer>().material.name;
             
