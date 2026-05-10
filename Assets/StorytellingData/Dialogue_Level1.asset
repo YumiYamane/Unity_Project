@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffd443127dd1a254ca366c03b853c2c6, type: 3}
+  m_Name: Dialogue_Level1
+  m_EditorClassIdentifier: 
+  sceneName: 
+  lines:
+  - speaker: 0
+    text: The sky opens. A thousand stars begin to fall - each one a fragment of
+      a feeling, a memory, a wish not yet spoken.
+    pauseAfter: 4
+    typewriterSpeedOverride: 0
+  - speaker: 1
+    text: These stars... they belong to the message. I have to gather them before
+      they disappear into the dark.
+    pauseAfter: 4
+    typewriterSpeedOverride: 0
+  - speaker: 0
+    text: Catch every color. Nothing should be left behind.
+    pauseAfter: 3
+    typewriterSpeedOverride: 0
