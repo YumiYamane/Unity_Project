@@ -17,7 +17,7 @@ public class JewelryBox : MonoBehaviour
     public GameObject interactPrompt;
 
     [Header("Animation")]
-    public float openAngle = 80f;
+    public float openAngle = -80f;
     public float openSpeed = 2f;
 
     [Header("Timing")]
@@ -31,7 +31,7 @@ public class JewelryBox : MonoBehaviour
         if (lidPivot != null)
         {
             closedRotation = lidPivot.localRotation;
-            openRotation = closedRotation * Quaternion.Euler(0f, 0f, openAngle);
+            openRotation = closedRotation * Quaternion.Euler(openAngle, 0f, 0f);
         }
 
         if (interactPrompt != null)
