@@ -4500,6 +4500,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   drownDelay: 2
+  windZone: {fileID: 1646513681}
 --- !u!1 &590548761 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1593950697155818, guid: d2cd02263a1e8084abf81f1324b929be, type: 3}
@@ -13257,11 +13258,10 @@ MonoBehaviour:
   - {fileID: 1785227793}
   - {fileID: 47579630}
   audioSource: {fileID: 2044089218}
-  cauldronSound: {fileID: 8300000, guid: 01237d3003f5bce4880199db58ed110d, type: 3}
+  starsPlaceSound: {fileID: 8300000, guid: adbf46df61b64ed46a5d17d3d9e975f1, type: 3}
   levelFailSound: {fileID: 8300000, guid: df19a420b7ea7754897be867b238fdc0, type: 3}
   caveRevealSound: {fileID: 8300000, guid: 88b3c838d0d312042ac2a3ee691ab22b, type: 3}
   nextSceneName: Level3 Luminous Maze
-  waitTimeAfterMusic: 26
   bridge: {fileID: 189652886}
   respawnPoint: {fileID: 326184393}
 --- !u!82 &2044089218

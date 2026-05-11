@@ -28,13 +28,12 @@ public class Level2Manager : MonoBehaviour
     
     [Header("Audio")]
     public AudioSource audioSource;
-    public AudioClip cauldronSound;
+    public AudioClip starsPlaceSound;
     public AudioClip levelFailSound;
     public AudioClip caveRevealSound;
     
     [Header("Scene Transition")]
     public string nextSceneName = "Level3 Luminous Maze";
-    public float waitTimeAfterMusic = 26f;
     
     [Header("Progress Unlocks")]
     public GameObject bridge;
@@ -182,7 +181,10 @@ public class Level2Manager : MonoBehaviour
         foreach (var env in allEnvelopes)
         {
             if (env != null)
+            {
+                env.ResetEnvelope();
                 env.gameObject.SetActive(env.envelopeIndex == 0);
+            }
         }
 
         UpdateEnvelopeUI();
@@ -215,6 +217,9 @@ public class Level2Manager : MonoBehaviour
             Debug.Log("You need to find all envelopes first!");
             return;
         }
+        
+        if (audioSource != null && starsPlaceSound != null)
+            audioSource.PlayOneShot(starsPlaceSound);
     
         if (playerMovementScript != null)
         {
@@ -236,7 +241,7 @@ public class Level2Manager : MonoBehaviour
 
         Debug.Log("Level 2 complete - transitioning to Level 3...");
         
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(3f);
 
         if (MusicManager.Instance != null)
             MusicManager.Instance.ResumeMusic();
@@ -248,8 +253,7 @@ public class Level2Manager : MonoBehaviour
             GameProgress.Instance.RecordLevel2Stats(
                 envelopesRead,
                 totalEnvelopes,
-                completionTime,
-                false
+                completionTime
             );
         }
 

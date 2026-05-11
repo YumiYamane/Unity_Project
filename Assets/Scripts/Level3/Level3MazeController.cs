@@ -43,11 +43,28 @@ public class Level3MazeController : MonoBehaviour
     public TMP_Text statusText;
     public TMP_Text messageText;
 
+    [Header("Audio")]
+    public AudioSource audioSource;
+    public AudioClip levelFailSound;
+    public AudioClip holeFallSound;
+    public AudioClip correctLightSound;
+    public AudioClip wrongLightSound;
+    public AudioClip exitPoweredSound;
+
     private bool levelFailed = false;
+    private bool exitAlreadyPowered = false;
 
     void Awake()
     {
-        Instance = this;
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+            return;
+        }
     }
 
     void Start()
@@ -58,6 +75,7 @@ public class Level3MazeController : MonoBehaviour
         mazeStarted = false;
         mazeCompleted = false;
         levelFailed = false;
+        exitAlreadyPowered = false;
 
         if (mazeRoot != null)
             mazeRoot.SetActive(false);
@@ -118,8 +136,6 @@ public class Level3MazeController : MonoBehaviour
                 light.ResetLight();
         }
 
-        RespawnPlayer();
-
         if (GameProgress.Instance != null)
         {
             GameProgress.Instance.level3DialogueComplete = true;
@@ -138,19 +154,36 @@ public class Level3MazeController : MonoBehaviour
 
         currentPoints += points;
         RestoreLife(0.5f);
-
+        
+        if (audioSource != null && correctLightSound != null)
+            audioSource.PlayOneShot(correctLightSound);
+        
         if (currentPoints >= requiredPoints)
-        {
             currentPoints = requiredPoints;
+
+        if (currentPoints >= requiredPoints && !exitAlreadyPowered)
+        {
+            exitAlreadyPowered = true;
 
             if (sameSceneMazeExit != null)
                 sameSceneMazeExit.UnlockExit();
+
+            // Play exit powered sound after the blooming light sound finishes
+            if (exitPoweredSound != null)
+                StartCoroutine(PlayExitPoweredAfterDelay(correctLightSound != null ? correctLightSound.length : 1f));
 
             if (statusText != null)
                 statusText.text = "The cave exit is now powered!";
         }
 
         UpdateUI();
+    }
+
+    private IEnumerator PlayExitPoweredAfterDelay(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        if (audioSource != null && exitPoweredSound != null)
+            audioSource.PlayOneShot(exitPoweredSound);
     }
 
     public void RegisterWrongDig(int pointLoss, float damage)
@@ -160,6 +193,9 @@ public class Level3MazeController : MonoBehaviour
         currentPoints -= pointLoss;
         if (currentPoints < 0)
             currentPoints = 0;
+
+        if (audioSource != null && wrongLightSound != null)
+            audioSource.PlayOneShot(wrongLightSound);
 
         DamagePlayer(damage);
         UpdateUI();
@@ -200,6 +236,10 @@ public class Level3MazeController : MonoBehaviour
     {
         if (isRespawning) yield break;
         isRespawning = true;
+
+        // Play fall sound at the start of the fall
+        if (audioSource != null && holeFallSound != null)
+            audioSource.PlayOneShot(holeFallSound);
 
         DamagePlayer(damage);
         UpdateUI();
@@ -271,6 +311,9 @@ public class Level3MazeController : MonoBehaviour
 
         levelFailed = true;
         mazeStarted = false;
+
+        if (audioSource != null && levelFailSound != null)
+            audioSource.PlayOneShot(levelFailSound);
         
         if (playerMovementScript != null)
         {
@@ -300,6 +343,7 @@ public class Level3MazeController : MonoBehaviour
         levelFailed = false;
         mazeCompleted = false;
         mazeStarted = false;
+        exitAlreadyPowered = false;
 
         currentPoints = 0;
         currentLife = maxLife;

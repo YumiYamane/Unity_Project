@@ -7,6 +7,7 @@ public class River : MonoBehaviour
     public float drownDelay = 2f;
 
     private bool isDrowning = false;
+    public WindZone windZone;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -34,6 +35,10 @@ public class River : MonoBehaviour
         // TEMPORARILY DISABLE CharacterController
         if (charController != null)
             charController.enabled = false;
+        
+        controller?.ExitWind();
+        if (windZone != null && windZone.windAudio != null)
+            windZone.windAudio.Stop();
         
         player.transform.position = Level2Manager.Instance.respawnPoint.position;
 

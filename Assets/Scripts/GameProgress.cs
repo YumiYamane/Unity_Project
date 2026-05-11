@@ -75,12 +75,11 @@ public class GameProgress : MonoBehaviour
     // LEVEL 2 METHODS
     // ============================================
     
-    public void RecordLevel2Stats(int envelopes, int total, float time, bool playedMusic = false)
+    public void RecordLevel2Stats(int envelopes, int total, float time)
     {
         envelopesFound = envelopes;
         totalEnvelopes = total;
         level2CompletionTime = time;
-        musicPlayed = playedMusic;
         
         Debug.Log($"Level 2 Stats Recorded: {envelopes}/{total} envelopes in {time:F1}s");
     }
