@@ -41,16 +41,9 @@ public class PlayerInteractor : MonoBehaviour, IInteractor
                     {
                         onComplete?.Invoke();
                         
-                        if (pickUp.GetComponent<Envelope>() == null)
-                        {
-                            Destroy(pickUp.gameObject);
-                        }
-                        else
-                        {
-                            pickUp.transform.SetParent(originalParent);
-                            pickUp.transform.SetPositionAndRotation(originalPosition, originalRotation);
-                            pickUp.gameObject.SetActive(false);
-                        }
+                        pickUp.transform.SetParent(originalParent);
+                        pickUp.transform.SetPositionAndRotation(originalPosition, originalRotation);
+                        pickUp.gameObject.SetActive(false);
                         
                         _handIK.weight = 0;
                     });

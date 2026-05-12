@@ -15,12 +15,12 @@ public class BloomingLight : MonoBehaviour
     
     public static List<BloomingLight> All = new List<BloomingLight>();
 
-    void OnEnable()
+    void Awake()
     {
         All.Add(this);
     }
-
-    void OnDisable()
+    
+    void OnDestroy()
     {
         All.Remove(this);
     }
@@ -52,5 +52,6 @@ public class BloomingLight : MonoBehaviour
     {
         alreadyUsed = false;
         gameObject.SetActive(true);
+        GetComponent<PickUp>()?.ResetPickUp();
     }
 }

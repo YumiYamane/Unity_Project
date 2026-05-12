@@ -240,16 +240,7 @@ public class Level3MazeController : MonoBehaviour
         // Play fall sound at the start of the fall
         if (audioSource != null && holeFallSound != null)
             audioSource.PlayOneShot(holeFallSound);
-
-        DamagePlayer(damage);
-        UpdateUI();
-
-        if (levelFailed)
-        {
-            isRespawning = false;
-            yield break;
-        }
-
+        
         CharacterMovementController controller = null;
 
         if (playerMovementScript != null)
@@ -258,10 +249,13 @@ public class Level3MazeController : MonoBehaviour
 
             if (controller == null)
                 controller = playerMovementScript.GetComponent<CharacterMovementController>();
+            
+            if (controller != null)
+                controller.movementLocked = true;
         }
 
-        if (controller != null)
-            controller.movementLocked = true;
+        DamagePlayer(damage);
+        UpdateUI();
 
         Vector3 startPos = playerTransform.position;
         Vector3 endPos = startPos + Vector3.down * holeFallDepth;
@@ -277,6 +271,12 @@ public class Level3MazeController : MonoBehaviour
         }
 
         yield return new WaitForSeconds(2f);
+        
+        if (levelFailed)
+        {
+            isRespawning = false;
+            yield break;
+        }
 
         if (!levelFailed && !mazeCompleted)
             RespawnPlayer();
@@ -315,7 +315,7 @@ public class Level3MazeController : MonoBehaviour
         if (audioSource != null && levelFailSound != null)
             audioSource.PlayOneShot(levelFailSound);
         
-        if (playerMovementScript != null)
+        if (!isRespawning && playerMovementScript != null)
         {
             CharacterMovementController controller = playerMovementScript as CharacterMovementController;
             if (controller == null)
@@ -332,7 +332,7 @@ public class Level3MazeController : MonoBehaviour
             messageText.color = new Color(1f, 0.7f, 0.3f);
         }
 
-        yield return new WaitForSeconds(3f);
+        yield return new WaitForSeconds(5f);
 
         ResetMazePhase();
     }
@@ -351,7 +351,7 @@ public class Level3MazeController : MonoBehaviour
 
         if (sameSceneMazeExit != null)
             sameSceneMazeExit.ResetExit();
-
+        
         foreach (BloomingLight light in BloomingLight.All)
         {
             if (light != null)

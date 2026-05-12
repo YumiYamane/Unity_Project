@@ -58,6 +58,5 @@ public class PickUp : MonoBehaviour
             envelope.ResetEnvelope(); 
             
         transform.SetParent(null);
-        gameObject.SetActive(false); 
     }
 }

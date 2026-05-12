@@ -6534,7 +6534,7 @@ MonoBehaviour:
   holeFallSound: {fileID: 8300000, guid: 6f80dbed29659db43a2eb7bb71255648, type: 3}
   correctLightSound: {fileID: 8300000, guid: 26247555e6f42a64384ed2c6efc71241, type: 3}
   wrongLightSound: {fileID: 8300000, guid: 7c085e0c3f696a340a55e15ee1cf497a, type: 3}
-  exitPoweredSound: {fileID: 8300000, guid: 88b3c838d0d312042ac2a3ee691ab22b, type: 3}
+  exitPoweredSound: {fileID: 8300000, guid: ef5abbe075f29f84ba6faf5e8c14151c, type: 3}
 --- !u!4 &313625251
 Transform:
   m_ObjectHideFlags: 0

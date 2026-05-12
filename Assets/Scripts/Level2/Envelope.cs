@@ -106,5 +106,10 @@ public class Envelope : MonoBehaviour
         _collected = false;
         waitingForClose = false;
         EnvelopeUI.OnEnvelopeClosed -= OnEnvelopeClosed;
+        
+        if (envelopeIndex != 0)
+            gameObject.SetActive(false);
+        else
+            gameObject.SetActive(true);
     }
 }
