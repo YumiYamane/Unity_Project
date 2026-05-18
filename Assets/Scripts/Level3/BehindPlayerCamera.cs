@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class BehindPlayerCamera : MonoBehaviour
 {
@@ -78,5 +79,36 @@ public class BehindPlayerCamera : MonoBehaviour
         Vector3 lookTarget = target.position + Vector3.up * 1.5f;
         Quaternion targetRot = Quaternion.LookRotation(lookTarget - transform.position);
         transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, followSpeed * Time.deltaTime);
+    }
+    
+    public void AnimateFollow(Vector3 startWorldPos, Vector3 endWorldPos, float duration)
+    {
+        StartCoroutine(AnimateFollowRoutine(startWorldPos, endWorldPos, duration));
+    }
+
+    private IEnumerator AnimateFollowRoutine(Vector3 startWorldPos, Vector3 endWorldPos, float duration)
+    {
+        target = null;
+
+        Vector3 camStart = transform.position;
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.SmoothStep(0f, 1f, elapsed / duration);
+
+            // Move camera downward alongside the falling point
+            Vector3 followPoint = Vector3.Lerp(startWorldPos, endWorldPos, t);
+
+            // Keep camera behind and slightly above the follow point
+            transform.position = followPoint + new Vector3(0f, 1.5f, -2.5f);
+
+            // Look at the falling point
+            Quaternion targetRot = Quaternion.Euler(80f, currentYaw, 0f);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, 10f * Time.deltaTime);
+
+            yield return null;
+        }
     }
 }

@@ -35,6 +35,8 @@ public class Level3MazeController : MonoBehaviour
     public MazeExit sameSceneMazeExit;
     public Transform respawnPoint;
     public MonoBehaviour playerMovementScript;
+    public RagdollController playerRagdoll;
+    public BehindPlayerCamera cam;
 
     [Header("UI")]
     public TMP_Text pointsText;
@@ -50,6 +52,7 @@ public class Level3MazeController : MonoBehaviour
     public AudioClip correctLightSound;
     public AudioClip wrongLightSound;
     public AudioClip exitPoweredSound;
+    public AudioClip respawnSound;
 
     private bool levelFailed = false;
     private bool exitAlreadyPowered = false;
@@ -199,6 +202,30 @@ public class Level3MazeController : MonoBehaviour
 
         DamagePlayer(damage);
         UpdateUI();
+        
+        if (playerRagdoll != null)
+            StartCoroutine(WrongDigRagdollRoutine());
+    }
+    
+    private IEnumerator WrongDigRagdollRoutine()
+    {
+        CharacterMovementController controller = playerMovementScript as CharacterMovementController;
+        if (controller == null && playerMovementScript != null)
+            controller = playerMovementScript.GetComponent<CharacterMovementController>();
+        if (controller != null)
+            controller.movementLocked = true;
+        
+        yield return new WaitForSeconds(1f); 
+        
+        playerRagdoll.SetRagdoll(true);
+
+        yield return new WaitForSeconds(3f); 
+        
+        if (levelFailed || mazeCompleted) yield break;
+        
+        playerRagdoll.SetRagdoll(false);
+        if (controller != null)
+            controller.movementLocked = false;
     }
 
     public void DamagePlayer(float amount)
@@ -231,6 +258,13 @@ public class Level3MazeController : MonoBehaviour
 
         StartCoroutine(FallIntoHoleRoutine(playerTransform, damage));
     }
+    
+    private IEnumerator PlayClipped(AudioClip clip, float duration)
+    {
+        audioSource.PlayOneShot(clip);
+        yield return new WaitForSeconds(duration);
+        audioSource.Stop();
+    }
 
     private IEnumerator FallIntoHoleRoutine(Transform playerTransform, float damage)
     {
@@ -239,7 +273,7 @@ public class Level3MazeController : MonoBehaviour
 
         // Play fall sound at the start of the fall
         if (audioSource != null && holeFallSound != null)
-            audioSource.PlayOneShot(holeFallSound);
+            StartCoroutine(PlayClipped(holeFallSound, 3f));
         
         CharacterMovementController controller = null;
 
@@ -256,20 +290,23 @@ public class Level3MazeController : MonoBehaviour
 
         DamagePlayer(damage);
         UpdateUI();
-
-        Vector3 startPos = playerTransform.position;
-        Vector3 endPos = startPos + Vector3.down * holeFallDepth;
-
-        float elapsed = 0f;
-
-        while (elapsed < holeFallDuration)
+        
+        playerTransform.position += Vector3.forward * 1.2f;
+        
+        if (playerRagdoll != null)
+            playerRagdoll.SetRagdoll(true);
+        
+        StartCoroutine(DriveRootDown(playerTransform));
+        
+        if (cam != null)
         {
-            elapsed += Time.deltaTime;
-            float t = elapsed / holeFallDuration;
-            playerTransform.position = Vector3.Lerp(startPos, endPos, t);
-            yield return null;
+            Vector3 fallStart = playerTransform.position;
+            Vector3 fallEnd = playerTransform.position + Vector3.down * holeFallDepth;
+            cam.AnimateFollow(fallStart, fallEnd, holeFallDuration);
         }
 
+        yield return new WaitForSeconds(holeFallDuration);
+        
         yield return new WaitForSeconds(2f);
         
         if (levelFailed)
@@ -279,9 +316,22 @@ public class Level3MazeController : MonoBehaviour
         }
 
         if (!levelFailed && !mazeCompleted)
+        {
             RespawnPlayer();
+        }
 
         isRespawning = false;
+    }
+    
+    private IEnumerator DriveRootDown(Transform playerTransform)
+    {
+        float elapsed = 0f;
+        while (elapsed < holeFallDuration)
+        {
+            playerTransform.position += Vector3.down * 9.8f * Time.deltaTime;
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
     }
 
     public void CompleteMaze()
@@ -396,6 +446,15 @@ public class Level3MazeController : MonoBehaviour
     private void RespawnPlayer()
     {
         if (respawnPoint == null || playerMovementScript == null) return;
+        
+        if (audioSource != null && respawnSound != null)
+            audioSource.PlayOneShot(respawnSound);
+        
+        if (cam != null)
+            cam.target = playerMovementScript.transform;
+        
+        if (playerRagdoll != null)
+            playerRagdoll.SetRagdoll(false);
 
         CharacterMovementController controller = playerMovementScript as CharacterMovementController;
 

@@ -19,6 +19,9 @@ public class JewelryBox : MonoBehaviour
     [Header("Animation")]
     public float openAngle = -80f;
     public float openSpeed = 2f;
+    
+    [Header("Audio")]
+    public AudioClip lidOpenSound;
 
     [Header("Timing")]
     public float songDuration = 26f;
@@ -101,6 +104,9 @@ public class JewelryBox : MonoBehaviour
     IEnumerator OpenLid()
     {
         if (lidPivot == null) yield break;
+        
+        if (audioSource != null && lidOpenSound != null)
+            audioSource.PlayOneShot(lidOpenSound);
 
         float t = 0f;
         Quaternion startRot = lidPivot.localRotation;
